@@ -15,16 +15,16 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"org.chemthunder.sarcous.core.Sarcous"
+          "xyz.chemthunder.sarcous.core.Sarcous"
 		],
 		"client": [
-			"org.chemthunder.sarcous.core.SarcousClient"
+          "xyz.chemthunder.sarcous.core.SarcousClient"
 		],
 		"fabric-datagen": [
-			"org.chemthunder.sarcous.datagen.SarcousDataGenerator"
+          "xyz.chemthunder.sarcous.datagen.SarcousDataGenerator"
 		],
 		"cardinal-components": [
-			"org.chemthunder.sarcous.core.cca.SarcousCCA"
+          "xyz.chemthunder.sarcous.core.cca.SarcousCCA"
 		]
 	},
 	"mixins": [

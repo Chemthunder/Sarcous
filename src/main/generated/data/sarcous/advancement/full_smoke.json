@@ -1,5 +1,5 @@
 {
-  "parent": "sarcous:smoke",
+  "parent": "sarcous:root",
   "criteria": {
     "e": {
       "trigger": "sarcous:full_smoke"
@@ -17,7 +17,7 @@
       "count": 1,
       "id": "sarcous:rollie"
     },
-    "title": "Lung Cancer Fears Thee"
+    "title": "Just to Take the Edge Off"
   },
   "requirements": [
     [
