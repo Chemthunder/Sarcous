@@ -4,10 +4,14 @@ import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import xyz.chemthunder.sarcous.core.Sarcous;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 
 /**
@@ -37,12 +41,13 @@ public interface SarcousAttachmentTypes {
                     .initializer(() -> 0.0)
     );
 
-    // Entity
-    AttachmentType<Integer> EXHALE_TIME = register("exhale_time",
+    // World
+    AttachmentType<List<BlockPos>> DEPOSITS = register("desposits",
             builder -> builder
-                    .persistent(Codec.INT)
-                    .syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.all())
-                    .initializer(() -> 0)
+                    .persistent(BlockPos.CODEC.listOf())
+                    .syncWith(ByteBufCodecs.fromCodec(BlockPos.CODEC.listOf()), AttachmentSyncPredicate.all())
+                    .copyOnDeath()
+                    .initializer(ArrayList::new)
     );
 
     static void init() {}

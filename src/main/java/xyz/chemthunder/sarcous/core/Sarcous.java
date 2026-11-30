@@ -2,12 +2,14 @@ package xyz.chemthunder.sarcous.core;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import xyz.chemthunder.sarcous.core.event.DataLoggingEvent;
+import xyz.chemthunder.sarcous.core.event.PopDepositEvent;
 import xyz.chemthunder.sarcous.core.event.PoweredBlockEntityInteractionEvents;
 import xyz.chemthunder.sarcous.core.index.*;
 import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
@@ -39,15 +41,16 @@ public class Sarcous implements ModInitializer {
 		SarcousGameRules.init();
 		SarcousDataComponentTypes.init();
 		SarcousPlayerTriggers.init();
+		SarcousSoundEvents.init();
 
 		PoweredBlockEntityInteractionEvents.init();
 
 		ServerLifecycleEvents.SERVER_STARTED.register(new DataLoggingEvent());
 
+		PlayerBlockBreakEvents.AFTER.register(new PopDepositEvent());
+
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloader(id(FuelInputCollector.path), new FuelInputCollector());
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloader(id(DrillOutputCollector.path), new DrillOutputCollector());
-
-		LOGGER.info("blood.... mmmm....");
 	}
 
 	public static Identifier id(String path) {

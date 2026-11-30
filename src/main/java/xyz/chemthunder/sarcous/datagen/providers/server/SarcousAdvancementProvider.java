@@ -69,5 +69,23 @@ public class SarcousAdvancementProvider extends FabricAdvancementProvider {
                 .build(Sarcous.id("full_smoke"));
 
         consumer.accept(fullSmoke);
+
+        AdvancementHolder geolocatorPing = Advancement.Builder.advancement()
+                .parent(root)
+                .display(
+                        SarcousItems.GEOLOCATOR,
+                        Component.literal("Mole Behavior"),
+                        Component.literal("Use a Geolocator to sniff out the location of a nearby deposit."),
+                        null,
+                        AdvancementType.TASK,
+                        true,
+                        true,
+                        false
+                )
+                .addCriterion("e", SarcousPlayerTriggers.PING.createCriterion(PlayerTrigger.TriggerInstance.tick().triggerInstance()))
+                .requirements(AdvancementRequirements.allOf(Collections.singleton("e")))
+                .build(Sarcous.id("geolocator_ping"));
+
+        consumer.accept(geolocatorPing);
     }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "sarcous:block/test_machine"
+    "all": "sarcous:block/sarkite_deposit"
   }
 }

@@ -1,0 +1,22 @@
+{
+  "parent": "sarcous:root",
+  "criteria": {
+    "e": {
+      "trigger": "sarcous:geolocator_ping"
+    }
+  },
+  "display": {
+    "description": "Use a Geolocator to sniff out the location of a nearby deposit.",
+    "icon": {
+      "count": 1,
+      "id": "sarcous:geolocator"
+    },
+    "title": "Mole Behavior"
+  },
+  "requirements": [
+    [
+      "e"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

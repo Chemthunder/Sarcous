@@ -1,6 +1,6 @@
 {
-  "block": "minecraft:gold_block",
-  "output": "minecraft:gold_nugget",
+  "block": "sarcous:sarkite_deposit",
+  "output": "minecraft:iron_ingot",
   "sound": {
     "sound_id": "minecraft:block.nether_gold_ore.break"
   }

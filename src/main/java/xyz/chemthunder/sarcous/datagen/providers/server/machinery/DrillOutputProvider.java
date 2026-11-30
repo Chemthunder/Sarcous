@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import xyz.chemthunder.sarcous.api.data.DrillOutput;
 import xyz.chemthunder.sarcous.core.Sarcous;
+import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
 import xyz.chemthunder.sarcous.core.infrastructure.data.DrillOutputCollector;
 
 import java.util.concurrent.CompletableFuture;
@@ -28,7 +29,7 @@ public class DrillOutputProvider extends FabricCodecDataProvider<DrillOutput> {
     }
 
     protected void configure(BiConsumer<Identifier, DrillOutput> provider, HolderLookup.Provider lookup) {
-        offerDrillOutput(provider, Blocks.GOLD_BLOCK, Items.GOLD_NUGGET, SoundEvents.NETHER_GOLD_ORE_BREAK);
+        offerDrillOutput(provider, SarcousBlocks.SARKITE_DEPOSIT, Items.IRON_INGOT, SoundEvents.NETHER_GOLD_ORE_BREAK);
     }
 
     private static void offerDrillOutput(BiConsumer<Identifier, DrillOutput> provider, Block block, Item output, SoundEvent event) {

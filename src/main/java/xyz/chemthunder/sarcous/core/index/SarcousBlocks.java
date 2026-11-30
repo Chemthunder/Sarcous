@@ -27,26 +27,16 @@ public interface SarcousBlocks {
     Map<EnergyTier, Block> STOCKPILES = registerTiered("stockpile", StockpileBlock::new);
     Map<EnergyTier, Block> DRILLS = registerTiered("drill", DrillBlock::new);
 
-    Block TEST_MACHINE = plugin.registerWithItem(
-            "test_machine",
-            TestMachineBlock::new,
+    Block SARKITE_DEPOSIT = plugin.registerWithItem("sarkite_deposit",
+            Block::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK)
-    );
-
-    Block TEST_DEPOSIT = plugin.registerWithItem(
-            "test_deposit",
-            TestDepositBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK)
-    );
-
-    Block GEOTHERMIC_GENERATOR = plugin.registerWithItem("geothermic_generator",
-            GeneratorBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                    .sound(SoundType.NETHER_GOLD_ORE)
+                    .noTerrainParticles()
     );
 
     Block ASHTRAY = plugin.register("ashtray",
             AshtrayBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.ACACIA_TRAPDOOR)
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
                     .sound(SoundType.GLASS)
                     .instabreak()
     );

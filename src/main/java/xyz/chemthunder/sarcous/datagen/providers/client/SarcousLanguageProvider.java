@@ -25,6 +25,7 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(SarcousItems.COLLECTORS_CARVER, "Collector's Carver");
         translationBuilder.add(SarcousItems.ROLLIE, "Rollie");
         translationBuilder.add(SarcousItems.ASHTRAY, "Ashtray");
+        translationBuilder.add(SarcousItems.GEOLOCATOR, "Geolocator");
 
         translationBuilder.add(SarcousMobEffects.HYPOVOLEMIA.value(), "Hypovolemia");
 

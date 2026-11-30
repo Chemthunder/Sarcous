@@ -11,6 +11,7 @@ public interface SarcousPlayerTriggers {
     CriterionTriggerRegistrant plugin = new CriterionTriggerRegistrant(Sarcous.MOD_ID);
 
     PlayerTrigger FULL_SMOKE = plugin.register("full_smoke", new PlayerTrigger());
+    PlayerTrigger PING = plugin.register("geolocator_ping", new PlayerTrigger());
 
     static void init() {}
 }

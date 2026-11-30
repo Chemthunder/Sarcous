@@ -101,21 +101,6 @@ public class PoweredBlockEntityInteractionEvents {
                             }
                         }
                     }
-                } else {
-                    if (state.is(SarcousBlocks.GEOTHERMIC_GENERATOR)) {
-                        if (stack.is(Items.LAVA_BUCKET)) {
-                            power.incrementFuel();
-                            player.swing(hand);
-                            stack.split(1);
-                            player.addItem(new ItemStack(Items.BUCKET));
-                            playBlockSound(
-                                    SoundEvents.BUCKET_EMPTY_LAVA,
-                                    world,
-                                    pos
-                            );
-                            return InteractionResult.SUCCESS;
-                        }
-                    }
                 }
             }
             return InteractionResult.PASS;

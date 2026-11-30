@@ -22,16 +22,6 @@ public interface SarcousBlockEntityTypes {
             StockpileBlockEntity::new
     ).addBlocks(SarcousBlocks.STOCKPILES.values()).build());
 
-    BlockEntityType<TestMachineBlockEntity> TEST_MACHINE = plugin.register("test_machine", FabricBlockEntityTypeBuilder.create(
-            TestMachineBlockEntity::new,
-            SarcousBlocks.TEST_MACHINE
-    ).build());
-
-    BlockEntityType<GeneratorBlockEntity> GENERATOR = plugin.register("generator", FabricBlockEntityTypeBuilder.create(
-            GeneratorBlockEntity::new,
-            SarcousBlocks.GEOTHERMIC_GENERATOR
-    ).build());
-
     BlockEntityType<AirPurifierBlockEntity> AIR_PURIFIER = plugin.register("air_purifier", FabricBlockEntityTypeBuilder.create(
             AirPurifierBlockEntity::new,
             SarcousBlocks.AIR_PURIFIER

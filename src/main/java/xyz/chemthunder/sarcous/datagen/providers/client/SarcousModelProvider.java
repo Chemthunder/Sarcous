@@ -19,8 +19,7 @@ public class SarcousModelProvider extends FabricModelProvider {
     }
 
     public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
-        blockStateModelGenerator.createTrivialCube(SarcousBlocks.TEST_MACHINE);
-        blockStateModelGenerator.createTrivialCube(SarcousBlocks.TEST_DEPOSIT);
+        blockStateModelGenerator.createTrivialCube(SarcousBlocks.SARKITE_DEPOSIT);
 
         blockStateModelGenerator.createTrivialBlock(SarcousBlocks.AIR_PURIFIER, TexturedModel.CUBE_TOP_BOTTOM);
 

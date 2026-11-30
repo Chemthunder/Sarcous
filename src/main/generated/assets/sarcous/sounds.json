@@ -1,0 +1,8 @@
+{
+  "item.geolocate": {
+    "sounds": [
+      "sarcous:item/geolocate"
+    ],
+    "subtitle": "sounds.sarcous.item.geolocate"
+  }
+}
