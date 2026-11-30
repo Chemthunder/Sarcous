@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "all": "sarcous:block/coalburning_stockpile"
+    "bottom": "sarcous:block/coalburning_stockpile_bottom",
+    "side": "sarcous:block/coalburning_stockpile_side",
+    "top": "sarcous:block/coalburning_stockpile_top"
   }
 }

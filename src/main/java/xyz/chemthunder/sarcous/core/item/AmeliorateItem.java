@@ -2,6 +2,8 @@ package xyz.chemthunder.sarcous.core.item;
 
 import net.acoyt.acornlib.api.util.NetworkingUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
@@ -29,6 +31,15 @@ public class AmeliorateItem extends Item {
                 if (!entity.hasAttached(SarcousAttachmentTypes.OVERCLOCKED)) {
                     entity.setAttached(SarcousAttachmentTypes.OVERCLOCKED, true);
                     NetworkingUtils.sendForAllPlayers(level, new SyncOverclockedPayload(pos));
+
+                    level.playLocalSound(
+                            pos,
+                            SoundEvents.HONEYCOMB_WAX_ON,
+                            SoundSource.BLOCKS,
+                            1,
+                            1,
+                            true
+                    );
                     return InteractionResult.SUCCESS;
                 }
             }

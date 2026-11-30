@@ -24,7 +24,7 @@ public class SarcousModelProvider extends FabricModelProvider {
         blockStateModelGenerator.createTrivialBlock(SarcousBlocks.AIR_PURIFIER, TexturedModel.CUBE_TOP_BOTTOM);
 
         SarcousBlocks.DRILLS.forEach((tier, block) -> blockStateModelGenerator.createTrivialCube(block));
-        SarcousBlocks.STOCKPILES.forEach((tier, block) -> blockStateModelGenerator.createTrivialCube(block));
+        SarcousBlocks.STOCKPILES.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
     }
 
     public void generateItemModels(ItemModelGenerators itemModelGenerator) {
