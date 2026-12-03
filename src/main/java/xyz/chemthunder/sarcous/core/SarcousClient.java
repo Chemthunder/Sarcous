@@ -12,6 +12,7 @@ import xyz.chemthunder.sarcous.core.client.event.*;
 import xyz.chemthunder.sarcous.core.client.item.RollieBlackeningSource;
 import xyz.chemthunder.sarcous.core.index.SarcousBlockEntityTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
+import xyz.chemthunder.sarcous.core.index.SarcousParticleTypes;
 import xyz.chemthunder.sarcous.core.networking.SarcousNetworking;
 
 /**
@@ -30,6 +31,7 @@ public class SarcousClient implements ClientModInitializer {
 
         SarcousBlockEntityTypes.clinit();
         SarcousBlocks.clinit();
+        SarcousParticleTypes.clinit();
 
         HudElementRegistry.addFirst(Sarcous.id("pollution"), new BarometricPollutionEvent());
 

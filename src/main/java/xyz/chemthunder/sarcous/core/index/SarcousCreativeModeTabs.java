@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import xyz.chemthunder.sarcous.core.Sarcous;
+import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
 
 /**
  * @author Chemthunder
@@ -25,7 +26,7 @@ public interface SarcousCreativeModeTabs {
 
     static void init() {
         plugin.register(GROUP_KEY.identifier().getPath(), FabricItemGroup.builder()
-                .icon(() -> new ItemStack(Items.ROTTEN_FLESH))
+                .icon(SarcousBlocks.STOCKPILES.get(EnergyTier.COALBURNER).asItem()::getDefaultInstance)
                 .title(Component.literal(MiscUtils.formatString(Sarcous.MOD_ID)).withColor(0xFFff0000))
                 .build());
 
@@ -34,7 +35,9 @@ public interface SarcousCreativeModeTabs {
 
     private static void addEntries(FabricItemGroupEntries entries) {
         for (Block block : SarcousBlocks.plugin.toRegister) {
-            entries.accept(block);
+            if (block != SarcousBlocks.SARKITE_WALL_TORCH) {
+                entries.accept(block);
+            }
         }
 
         for (Item item : SarcousItems.plugin.toRegister) {

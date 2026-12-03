@@ -14,18 +14,17 @@ import xyz.chemthunder.sarcous.core.block.entity.*;
 public interface SarcousBlockEntityTypes {
     BlockEntityTypeRegistrant plugin = new BlockEntityTypeRegistrant(Sarcous.MOD_ID);
 
-    BlockEntityType<DrillBlockEntity> DRILL = plugin.register("drill", FabricBlockEntityTypeBuilder.create(
-            DrillBlockEntity::new
-    ).addBlocks(SarcousBlocks.DRILLS.values()).build());
+    BlockEntityType<HarvesterBlockEntity> HARVESTER = plugin.register("harvester", FabricBlockEntityTypeBuilder.create(
+            HarvesterBlockEntity::new
+    ).addBlocks(SarcousBlocks.HARVESTERS.values()).build());
 
     BlockEntityType<StockpileBlockEntity> STOCKPILE = plugin.register("stockpile", FabricBlockEntityTypeBuilder.create(
             StockpileBlockEntity::new
     ).addBlocks(SarcousBlocks.STOCKPILES.values()).build());
 
-    BlockEntityType<AirPurifierBlockEntity> AIR_PURIFIER = plugin.register("air_purifier", FabricBlockEntityTypeBuilder.create(
-            AirPurifierBlockEntity::new,
-            SarcousBlocks.AIR_PURIFIER
-    ).build());
+    BlockEntityType<FanBlockEntity> FAN = plugin.register("fan", FabricBlockEntityTypeBuilder.create(
+            FanBlockEntity::new
+    ).addBlocks(SarcousBlocks.FANS.values()).build());
 
     static void init() {}
 

@@ -32,6 +32,13 @@ public interface SarcousAttachmentTypes {
                     .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
     );
 
+    AttachmentType<Integer> OVERCLOCKED_USAGES = register("overclocked_usages",
+            builder -> builder
+                    .persistent(Codec.INT)
+                    .syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.all())
+                    .initializer(() -> 400)
+    );
+
     // Chunk
     AttachmentType<Double> POLLUTION_LEVEL = register("pollution_leve",
             builder -> builder

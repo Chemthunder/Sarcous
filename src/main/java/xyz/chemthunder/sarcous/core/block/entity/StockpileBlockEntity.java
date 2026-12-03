@@ -11,9 +11,12 @@ import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import xyz.chemthunder.sarcous.api.block.entity.PoweredBlockEntity;
+import xyz.chemthunder.sarcous.core.Sarcous;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousBlockEntityTypes;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -25,33 +28,44 @@ public class StockpileBlockEntity extends PoweredBlockEntity {
         this.delayRerouteTime = (3 * 20);
     }
 
-    public void tick(Level world, BlockPos pos, BlockState state) {
+    public void tick(Level level, BlockPos pos, BlockState state) {
         if (this.isPowered()) {
-            AABB detect = new AABB(pos).inflate(15);
+            AABB detect = new AABB(pos).inflate(4);
 
             this.tickPowerConsumption();
 
-            for (ItemEntity droppedItem : world.getEntitiesOfClass(ItemEntity.class, detect, (item -> true))) {
-                if (droppedItem.getBlockX() != pos.getX() && droppedItem.getBlockZ() != pos.getY()) {
-                    ItemStack filter = this.getAttached(SarcousAttachmentTypes.STOCKPILE_FILTER);
+            List<ItemEntity> droppedItems = new ArrayList<>(level.getEntitiesOfClass(ItemEntity.class, detect));
+            List<ItemEntity> filtered = new ArrayList<>(droppedItems);
 
-                    if (world.getBlockEntity(pos.below()) instanceof RandomizableContainerBlockEntity container) {
-                        for (int i = 0; i < container.getContainerSize(); i++) {
-                            ItemStack slot = container.getItem(i);
+            if (this.hasAttached(SarcousAttachmentTypes.STOCKPILE_FILTER)) {
+                ItemStack filter = this.getAttached(SarcousAttachmentTypes.STOCKPILE_FILTER);
 
-                            if (slot.isEmpty()) {
-                                if (filter != null) {
-                                    if (droppedItem.getItem().is(filter.getItem())) {
-                                        absorb(container, world, droppedItem, i);
-                                        return;
-                                    }
-                                }
-                                absorb(container, world, droppedItem, i);
-                                break;
-                            }
+                if (filter != null) {
+                    List<ItemEntity> toRemove = new ArrayList<>();
+
+                    for (ItemEntity itemEntity : filtered) {
+                        if (!itemEntity.getItem().is(filter.getItem())) {
+                            toRemove.add(itemEntity);
                         }
-                    } else {
-                        droppedItem.setPos(pos.below().getCenter());
+                    }
+
+                    filtered.removeAll(toRemove);
+                }
+            }
+
+            for (ItemEntity item : filtered) {
+                if (level.getBlockEntity(pos.below()) instanceof RandomizableContainerBlockEntity container) {
+                    for (int i = 0; i < container.getContainerSize(); i++) {
+                        ItemStack slot = container.getItem(i);
+
+                        if (slot.isEmpty()) {
+                            absorb(container, level, item, i);
+                            break;
+                        }
+                    }
+                } else {
+                    if (item.getBlockX() != pos.getX() || item.getBlockY() != pos.getY()) {
+                        item.setPos(pos.below().getCenter());
                     }
                 }
             }

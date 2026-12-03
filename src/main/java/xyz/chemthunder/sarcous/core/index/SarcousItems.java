@@ -15,6 +15,22 @@ import xyz.chemthunder.sarcous.core.item.RollieItem;
 public interface SarcousItems {
     ItemRegistrant plugin = new ItemRegistrant(Sarcous.MOD_ID);
 
+    Item RAW_SARKITE = plugin.register("raw_sarkite", Item::new, new Item.Properties()
+            .fireResistant()
+    );
+
+    Item RAW_SARKITE_NUGGET = plugin.register("raw_sarkite_nugget", Item::new, new Item.Properties()
+            .fireResistant()
+    );
+
+    Item SARKITE_INGOT = plugin.register("sarkite_ingot", Item::new, new Item.Properties()
+            .fireResistant()
+    );
+
+    Item SARKITE_NUGGET = plugin.register("sarkite_nugget", Item::new, new Item.Properties()
+            .fireResistant()
+    );
+
     Item COLLECTORS_CARVER = plugin.register("collectors_carver", CollectorsCarverItem::new, new Item.Properties()
             .stacksTo(1)
             .attributes(CollectorsCarverItem.attributes())

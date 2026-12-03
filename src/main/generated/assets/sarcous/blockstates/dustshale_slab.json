@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "sarcous:block/dustshale_slab"
+    },
+    "type=double": {
+      "model": "sarcous:block/dustshale"
+    },
+    "type=top": {
+      "model": "sarcous:block/dustshale_slab_top"
+    }
+  }
+}

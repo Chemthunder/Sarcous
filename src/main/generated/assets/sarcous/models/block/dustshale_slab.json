@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "sarcous:block/dustshale",
+    "side": "sarcous:block/dustshale",
+    "top": "sarcous:block/dustshale"
+  }
+}

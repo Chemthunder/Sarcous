@@ -8,11 +8,12 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
  * @author Chemthunder
  */
 public enum EnergyTier implements StringRepresentable {
-    COALBURNER("coalburning"), // powered by inputting coal
-    GEOTHERMIC("geothermic"), // powered by generators
-    BILEFUEL("bilefueled"); // powered by bile
+    COALBURNER("coalburning", "metallic"), // powered by inputting coal
+    GEOTHERMIC("geothermic", "sarkite"), // powered by generators
+    BILEFUEL("bilefueled", "fleshful"); // powered by bile
 
     private final String id;
+    private final String alternative;
 
     public static final Codec<EnergyTier> CODEC = StringRepresentable.fromEnum(EnergyTier::values);
 
@@ -21,12 +22,17 @@ public enum EnergyTier implements StringRepresentable {
             EnergyTier.class
     );
 
-    EnergyTier(String id) {
+    EnergyTier(String id, String alternative) {
         this.id = id;
+        this.alternative = alternative;
     }
 
     public String getSerializedName() {
         return this.id;
+    }
+
+    public String getAlternative() {
+        return this.alternative;
     }
 
     public double multiplyDouble(double input) {

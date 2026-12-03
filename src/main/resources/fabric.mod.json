@@ -3,15 +3,17 @@
 	"id": "sarcous",
 	"version": "${version}",
 	"name": "Sarcous",
-	"description": "Rip & Tear Until It's Done.",
+	"description": "Tech Must Progress.",
 	"authors": [
 		"Chemthunder"
 	],
 	"contributors": [
-		"flngus"
+		"flngus",
+		"PhantomPickle_",
+		"Avogodo_"
 	],
 	"license": "ARR",
-	"icon": "n",
+	"icon": "missing please fill this in later!",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
@@ -27,6 +29,7 @@
           "xyz.chemthunder.sarcous.core.cca.SarcousCCA"
 		]
 	},
+	"accessWidener": "sarcous.classtweaker",
 	"mixins": [
 		"sarcous.mixins.json"
 	],

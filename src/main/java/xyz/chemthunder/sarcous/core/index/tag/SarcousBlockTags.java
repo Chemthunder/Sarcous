@@ -13,4 +13,5 @@ public interface SarcousBlockTags {
     TagBuilder<Block> tag = new TagBuilder<>(Sarcous.MOD_ID, Registries.BLOCK);
 
     TagKey<Block> DEPOSITS = tag.register("deposits");
+    TagKey<Block> OVERCLOCKABLE = tag.register("overclockable");
 }

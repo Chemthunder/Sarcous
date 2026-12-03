@@ -10,6 +10,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
+import xyz.chemthunder.sarcous.core.infrastructure.MachineryUtil;
 
 import java.util.Random;
 
@@ -35,14 +36,11 @@ public abstract class PoweredBlockEntity extends BlockEntity {
 
                 if (this.level != null) {
                     if (this.getBlockState().getValue(EnergyTier.PROPERTY) == EnergyTier.COALBURNER) {
-                        if (new Random().nextInt(1, 3) == 2) {
-                            ChunkAccess chunk = level.getChunk(worldPosition);
-                            double pollution = chunk.getAttachedOrCreate(SarcousAttachmentTypes.POLLUTION_LEVEL);
-                            chunk.setAttached(SarcousAttachmentTypes.POLLUTION_LEVEL, pollution + 1);
-                        }
+                        MachineryUtil.pollute(worldPosition, level);
                     }
                 }
 
+                this.finishTick();
                 this.setChanged();
             }
         }
@@ -64,6 +62,10 @@ public abstract class PoweredBlockEntity extends BlockEntity {
                 }
             }
         }
+    }
+
+    public void finishTick() {
+
     }
 
     protected void loadAdditional(ValueInput view) {

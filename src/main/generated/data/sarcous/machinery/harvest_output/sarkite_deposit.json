@@ -1,0 +1,18 @@
+{
+  "block": "sarcous:sarkite_deposit",
+  "output": [
+    "sarcous:dustshale",
+    "sarcous:dustshale",
+    "sarcous:dustshale",
+    "sarcous:dustshale",
+    "sarcous:raw_sarkite_nugget",
+    "sarcous:raw_sarkite_nugget",
+    "sarcous:raw_sarkite_nugget",
+    "sarcous:raw_sarkite",
+    "minecraft:resin_clump",
+    "minecraft:resin_clump"
+  ],
+  "sound": {
+    "sound_id": "minecraft:block.nether_gold_ore.break"
+  }
+}

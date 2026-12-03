@@ -2,6 +2,7 @@ package xyz.chemthunder.sarcous.core.item;
 
 import net.acoyt.acornlib.api.util.NetworkingUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -10,6 +11,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
+import xyz.chemthunder.sarcous.core.index.tag.SarcousBlockTags;
 import xyz.chemthunder.sarcous.core.networking.clientbound.SyncOverclockedPayload;
 
 /**
@@ -27,7 +29,7 @@ public class AmeliorateItem extends Item {
         if (level.getBlockEntity(pos) != null) {
             BlockEntity entity = level.getBlockEntity(pos);
 
-            if (entity != null) {
+            if (entity != null && level.getBlockState(pos).is(SarcousBlockTags.OVERCLOCKABLE)) {
                 if (!entity.hasAttached(SarcousAttachmentTypes.OVERCLOCKED)) {
                     entity.setAttached(SarcousAttachmentTypes.OVERCLOCKED, true);
                     NetworkingUtils.sendForAllPlayers(level, new SyncOverclockedPayload(pos));

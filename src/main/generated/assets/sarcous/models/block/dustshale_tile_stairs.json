@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "sarcous:block/dustshale_tiles",
+    "side": "sarcous:block/dustshale_tiles",
+    "top": "sarcous:block/dustshale_tiles"
+  }
+}

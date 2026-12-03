@@ -33,6 +33,10 @@ repositories {
 	}
 }
 
+loom {
+	accessWidenerPath = "src/main/resources/sarcous.classtweaker"
+}
+
 fabricApi {
 	configureDataGeneration {
 		client = true

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_post",
+  "textures": {
+    "bars": "sarcous:block/sarkite_bars",
+    "edge": "sarcous:block/sarkite_bars"
+  }
+}

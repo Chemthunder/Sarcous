@@ -19,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -27,6 +28,7 @@ import org.joml.Matrix3x2fStack;
 import xyz.chemthunder.sarcous.api.block.PonderedBlock;
 import xyz.chemthunder.sarcous.api.block.entity.PoweredBlockEntity;
 import xyz.chemthunder.sarcous.core.Sarcous;
+import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -78,6 +80,20 @@ public class PonderEvents {
                     }
 
                     output.addAll(ponder.getPonderedText(state, target, world, player));
+
+                    if (world.getBlockEntity(target) != null) {
+                        BlockEntity be = world.getBlockEntity(target);
+
+                        if (be != null) {
+                            if (be.getAttachedOrElse(SarcousAttachmentTypes.OVERCLOCKED, false)) {
+                                output.add(Component.literal("OVERCLOCKED").withStyle(ChatFormatting.BOLD).withColor(0xFFfcba03).append(Component.literal(".").withStyle(ChatFormatting.DARK_GRAY)));
+
+                                output.add(Component.empty()
+                                        .append(Component.literal("Remaining Ticks: ").withStyle(ChatFormatting.DARK_GRAY))
+                                        .append(Component.literal(be.getAttachedOrCreate(SarcousAttachmentTypes.OVERCLOCKED_USAGES) + "").withColor(0xFFfcba03)));
+                            }
+                        }
+                    }
 
                     tooltip = output;
                     renderedBlock = state.getBlock().asItem();

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "sarcous:block/sarkite_lantern"
+    },
+    "hanging=true": {
+      "model": "sarcous:block/sarkite_lantern_hanging"
+    }
+  }
+}

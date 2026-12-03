@@ -1,0 +1,29 @@
+{
+  "values": [
+    "sarcous:coalburning_stockpile",
+    "sarcous:coalburning_harvester",
+    "sarcous:metallic_fan",
+    "sarcous:dustshale",
+    "sarcous:dustshale_slab",
+    "sarcous:dustshale_stair",
+    "sarcous:dustshale_wall",
+    "sarcous:dustshale_bricks",
+    "sarcous:dustshale_brick_slab",
+    "sarcous:dustshale_brick_stairs",
+    "sarcous:dustshale_brick_wall",
+    "sarcous:dustshale_tiles",
+    "sarcous:dustshale_tile_slab",
+    "sarcous:dustshale_tile_stairs",
+    "sarcous:dustshale_tile_wall",
+    "sarcous:sarkite_torch",
+    "sarcous:sarkite_wall_torch",
+    "sarcous:sarkite_grate",
+    "sarcous:sarkite_bars",
+    "sarcous:sarkite_lantern",
+    "sarcous:sarkite_chain",
+    "sarcous:raw_sarkite_block",
+    "sarcous:sarkite_block",
+    "sarcous:cut_sarkite_block",
+    "sarcous:ashtray"
+  ]
+}

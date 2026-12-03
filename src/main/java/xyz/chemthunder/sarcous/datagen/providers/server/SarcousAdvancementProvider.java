@@ -33,7 +33,7 @@ public class SarcousAdvancementProvider extends FabricAdvancementProvider {
     public void generateAdvancement(HolderLookup.Provider registryLookup, Consumer<AdvancementHolder> consumer) {
         AdvancementHolder root = Advancement.Builder.advancement()
                 .display(
-                        SarcousBlocks.DRILLS.get(EnergyTier.COALBURNER).asItem(),
+                        SarcousBlocks.HARVESTERS.get(EnergyTier.COALBURNER).asItem(),
                         Component.literal("Sarcous"),
                         Component.literal("Tech Must Progress"),
                         Sarcous.id("gui/advancements/backgrounds/sarcous"),

@@ -16,9 +16,7 @@
   },
   "client": [
     "client.AvatarRendererMixin",
-    "client.BlockEntityRenderDispatcherMixin",
     "client.BlockEntityRenderStateMixin",
-    "client.EffectsInInventoryMixin",
     "client.FogRendererMixin",
     "client.GuiMixin"
   ]
