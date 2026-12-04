@@ -33,3 +33,6 @@ f235555e624d29dbbf3f872ab530d0b0f8ae2821 data/sarcous/loot_table/blocks/sarkite_
 635194933a4ae15afeeb57826005eb934b70b4f6 data/sarcous/loot_table/blocks/sarkite_torch.json
 bdc516268c681887782546b6cccc496c0856dd9e data/sarcous/loot_table/blocks/sarkite_wall.json
 fc5c02567a526bda0131fc2f2c469e88b3b106bb data/sarcous/loot_table/blocks/schist.json
+812b02676e01c889f0fdc1f8541e434592b47e7a data/sarcous/loot_table/blocks/schist_slab.json
+30a7b7af27ec4cac9d8d2580be470936bc64f139 data/sarcous/loot_table/blocks/schist_stairs.json
+5e8c25d82f4bbee24e61410cc55296713f264653 data/sarcous/loot_table/blocks/schist_wall.json

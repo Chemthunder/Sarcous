@@ -1,7 +1,7 @@
 // 1.21.11	-999999999-01-01T00:00:00	Sarcous/Tags for minecraft:block
-7cb6e76399a99659ed2bd8447b71899cbb7640ee data/minecraft/tags/block/mineable/pickaxe.json
-7cb6e76399a99659ed2bd8447b71899cbb7640ee data/minecraft/tags/block/needs_iron_tool.json
-b110d786348276f3da75cc31bfa52b8f2a1d325b data/minecraft/tags/block/slabs.json
-6f1332ede797c2dc6192ee54a83749f4a32b2928 data/minecraft/tags/block/walls.json
+9795b9e06c77af0bce9aa0ef619e7e5a820bf5dc data/minecraft/tags/block/mineable/pickaxe.json
+9795b9e06c77af0bce9aa0ef619e7e5a820bf5dc data/minecraft/tags/block/needs_iron_tool.json
+ec3abce4d6fd55217f1a58bd3fcde6593ac9c17e data/minecraft/tags/block/slabs.json
+130589192e26ef23424e13fffb5bac492316bd51 data/minecraft/tags/block/walls.json
 1009fdc6eea10e1d6cc1938c9d7783e295ccb090 data/sarcous/tags/block/deposits.json
 f383c3ddac88bed0c96b94f6ad163b3a91e8b68c data/sarcous/tags/block/overclockable.json

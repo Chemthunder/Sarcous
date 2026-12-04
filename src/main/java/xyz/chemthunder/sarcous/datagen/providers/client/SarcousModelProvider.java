@@ -27,6 +27,7 @@ public class SarcousModelProvider extends FabricModelProvider {
         blockStateModelGenerator.createTrivialCube(SarcousBlocks.COAL_DEPOSIT);
         blockStateModelGenerator.createTrivialCube(SarcousBlocks.GOLD_DEPOSIT);
         blockStateModelGenerator.createTrivialCube(SarcousBlocks.IRON_DEPOSIT);
+        blockStateModelGenerator.createTrivialCube(SarcousBlocks.COPPER_DEPOSIT);
 
         blockStateModelGenerator.family(SarcousBlocks.DUSTSHALE)
                 .stairs(SarcousBlocks.DUSTSHALE_STAIRS)
@@ -57,6 +58,11 @@ public class SarcousModelProvider extends FabricModelProvider {
                 .stairs(SarcousBlocks.CUT_SARKITE_STAIRS)
                 .slab(SarcousBlocks.CUT_SARKITE_SLAB)
                 .wall(SarcousBlocks.CUT_SARKITE_WALL);
+
+        blockStateModelGenerator.family(SarcousBlocks.SCHIST)
+                .stairs(SarcousBlocks.SCHIST_STAIRS)
+                .slab(SarcousBlocks.SCHIST_SLAB)
+                .wall(SarcousBlocks.SCHIST_WALL);
 
         blockStateModelGenerator.createNormalTorch(SarcousBlocks.SARKITE_TORCH, SarcousBlocks.SARKITE_WALL_TORCH);
 

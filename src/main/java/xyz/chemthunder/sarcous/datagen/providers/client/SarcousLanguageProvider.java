@@ -63,6 +63,11 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(SarcousBlocks.DUSTSHALE_TILE_STAIRS, "Dustshale Tile Stairs");
         translationBuilder.add(SarcousBlocks.DUSTSHALE_TILE_WALL, "Dustshale Tile Wall");
 
+        translationBuilder.add(SarcousBlocks.SCHIST, "Schist");
+        translationBuilder.add(SarcousBlocks.SCHIST_SLAB, "Schist Slab");
+        translationBuilder.add(SarcousBlocks.SCHIST_STAIRS, "Schist Stairs");
+        translationBuilder.add(SarcousBlocks.SCHIST_WALL, "Schist Wall");
+
         translationBuilder.add(SarcousBlocks.RAW_SARKITE_BLOCK, "Block of Raw Sarkite");
         translationBuilder.add(SarcousBlocks.RAW_SARKITE_SLAB, "Raw Sarkite Slab");
         translationBuilder.add(SarcousBlocks.RAW_SARKITE_STAIRS, "Raw Sarkite Stairs");
@@ -82,8 +87,6 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(SarcousBlocks.SARKITE_LANTERN, "Sarkite Lantern");
         translationBuilder.add(SarcousBlocks.SARKITE_CHAIN, "Sarkite Chains");
         translationBuilder.add(SarcousBlocks.SARKITE_BARS, "Sarkite Bars");
-
-        translationBuilder.add(SarcousBlocks.SCHIST, "Schist");
 
         translateTiered(translationBuilder, "Harvester", SarcousBlocks.HARVESTERS);
         translateTiered(translationBuilder, "Stockpile", SarcousBlocks.STOCKPILES);
