@@ -6,9 +6,11 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.color.item.ItemTintSources;
-import xyz.chemthunder.sarcous.core.client.event.*;
+import xyz.chemthunder.sarcous.core.client.event.BarometricPollutionEvent;
+import xyz.chemthunder.sarcous.core.client.event.GeolocatorPingEvents;
+import xyz.chemthunder.sarcous.core.client.event.PollutionFadeInEvent;
+import xyz.chemthunder.sarcous.core.client.event.PonderEvents;
 import xyz.chemthunder.sarcous.core.client.item.RollieBlackeningSource;
 import xyz.chemthunder.sarcous.core.index.SarcousBlockEntityTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
@@ -26,7 +28,6 @@ public class SarcousClient implements ClientModInitializer {
         SarcousNetworking.clientbound();
 
         PonderEvents.init();
-        NoSmokingEvents.init();
         GeolocatorPingEvents.init();
 
         SarcousBlockEntityTypes.clinit();

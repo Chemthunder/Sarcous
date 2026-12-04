@@ -10,10 +10,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import xyz.chemthunder.sarcous.api.block.entity.PoweredBlockEntity;
-import xyz.chemthunder.sarcous.core.Sarcous;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousBlockEntityTypes;
+import xyz.chemthunder.sarcous.core.util.blockEntity.PoweredBlockEntity;
 
 import java.util.ArrayList;
 import java.util.List;

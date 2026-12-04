@@ -25,10 +25,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
-import xyz.chemthunder.sarcous.api.block.PonderedBlock;
-import xyz.chemthunder.sarcous.api.block.entity.PoweredBlockEntity;
 import xyz.chemthunder.sarcous.core.Sarcous;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
+import xyz.chemthunder.sarcous.core.util.blockEntity.PoweredBlockEntity;
+import xyz.chemthunder.sarcous.core.util.interfaces.PonderedBlock;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -17,7 +17,6 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.EasingType;
 import net.minecraft.util.Mth;
@@ -86,7 +85,7 @@ public class GeolocatorPingEvents {
                 for (BlockPos blockPos : local.getAttachedOrElse(SarcousAttachmentTypes.DEPOSITS, new ArrayList<>())) {
                     PlaneModel plane = new PlaneModel(modelSet.bakeLayer(AcornModelLayerLocations.PLANE));
 
-                    Vec3 pointVec = blockPos.getCenter();
+                    Vec3 pointVec = new Vec3(blockPos).add(0.5, 0, 0.5);
                     float pointSize = EasingType.OUT_CUBIC.apply(scale) * 0.5F;
 
                     pose.pushPose();

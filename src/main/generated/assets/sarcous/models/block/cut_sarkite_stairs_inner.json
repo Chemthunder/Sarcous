@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "sarcous:block/cut_sarkite_block",
+    "side": "sarcous:block/cut_sarkite_block",
+    "top": "sarcous:block/cut_sarkite_block"
+  }
+}

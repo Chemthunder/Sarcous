@@ -1,0 +1,18 @@
+{
+  "block": "sarcous:gold_deposit",
+  "output": [
+    "minecraft:diorite",
+    "minecraft:diorite",
+    "minecraft:diorite",
+    "minecraft:diorite",
+    "sarcous:raw_gold_nugget",
+    "sarcous:raw_gold_nugget",
+    "sarcous:raw_gold_nugget",
+    "minecraft:raw_gold",
+    "sarcous:lapis_chunk",
+    "sarcous:lapis_chunk"
+  ],
+  "sound": {
+    "sound_id": "minecraft:block.nether_ore.break"
+  }
+}

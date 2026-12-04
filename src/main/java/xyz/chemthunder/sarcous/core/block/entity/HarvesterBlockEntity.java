@@ -11,13 +11,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import xyz.chemthunder.sarcous.api.block.entity.PoweredBlockEntity;
-import xyz.chemthunder.sarcous.api.data.HarvestOutput;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousBlockEntityTypes;
-import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
-import xyz.chemthunder.sarcous.core.infrastructure.MachineryUtil;
-import xyz.chemthunder.sarcous.core.infrastructure.data.HarvestCollector;
+import xyz.chemthunder.sarcous.core.util.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.MachineryUtil;
+import xyz.chemthunder.sarcous.core.util.blockEntity.PoweredBlockEntity;
+import xyz.chemthunder.sarcous.core.util.collection.HarvestCollector;
+import xyz.chemthunder.sarcous.core.util.data.HarvestOutput;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -10,11 +10,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import xyz.chemthunder.sarcous.core.Sarcous;
-import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.EnergyTier;
 
 /**
  * @author Chemthunder

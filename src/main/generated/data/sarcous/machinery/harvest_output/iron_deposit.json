@@ -1,0 +1,18 @@
+{
+  "block": "sarcous:iron_deposit",
+  "output": [
+    "sarcous:schist",
+    "sarcous:schist",
+    "sarcous:schist",
+    "sarcous:schist",
+    "sarcous:raw_iron_nugget",
+    "sarcous:raw_iron_nugget",
+    "sarcous:raw_iron_nugget",
+    "minecraft:raw_iron",
+    "sarcous:redstone_speck",
+    "sarcous:redstone_speck"
+  ],
+  "sound": {
+    "sound_id": "minecraft:block.iron.break"
+  }
+}

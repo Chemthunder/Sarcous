@@ -7,17 +7,19 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jspecify.annotations.Nullable;
-import xyz.chemthunder.sarcous.api.block.PonderedBlock;
 import xyz.chemthunder.sarcous.core.block.entity.HarvesterBlockEntity;
-import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.interfaces.PonderedBlock;
 
 import java.util.List;
 

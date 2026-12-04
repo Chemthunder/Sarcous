@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Block;
 import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
 import xyz.chemthunder.sarcous.core.index.SarcousItems;
 import xyz.chemthunder.sarcous.core.index.SarcousMobEffects;
-import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.EnergyTier;
 
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -27,14 +27,26 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(SarcousItems.ASHTRAY, "Ashtray");
         translationBuilder.add(SarcousItems.GEOLOCATOR, "Geolocator");
         translationBuilder.add(SarcousItems.AMELIORATE, "Ameliorate");
+        translationBuilder.add(SarcousItems.WRENCH, "Wrench");
 
         translationBuilder.add(SarcousItems.RAW_SARKITE, "Raw Sarkite");
         translationBuilder.add(SarcousItems.SARKITE_NUGGET, "Sarkite Nugget");
         translationBuilder.add(SarcousItems.SARKITE_INGOT, "Sarkite Ingot");
 
+        translationBuilder.add(SarcousItems.COAL_LUMP, "Coal Lump");
+        translationBuilder.add(SarcousItems.LAPIS_CHUNK, "Lapis Chunk");
+        translationBuilder.add(SarcousItems.RAW_COPPER_NUGGET, "Raw Copper Nugget");
+        translationBuilder.add(SarcousItems.RAW_GOLD_NUGGET, "Raw Gold Nugget");
+        translationBuilder.add(SarcousItems.RAW_IRON_NUGGET, "Raw Iron Nugget");
+        translationBuilder.add(SarcousItems.REDSTONE_SPECK, "Redstone Speck");
+
         translationBuilder.add(SarcousMobEffects.HYPOVOLEMIA.value(), "Hypovolemia");
 
         translationBuilder.add(SarcousBlocks.SARKITE_DEPOSIT, "Sarkite Deposit");
+        translationBuilder.add(SarcousBlocks.COAL_DEPOSIT, "Coal Deposit");
+        translationBuilder.add(SarcousBlocks.COPPER_DEPOSIT, "Copper Deposit");
+        translationBuilder.add(SarcousBlocks.GOLD_DEPOSIT, "Gold Deposit");
+        translationBuilder.add(SarcousBlocks.IRON_DEPOSIT, "Iron Deposit");
 
         translationBuilder.add(SarcousBlocks.DUSTSHALE, "Dustshale");
         translationBuilder.add(SarcousBlocks.DUSTSHALE_SLAB, "Dustshale Slab");
@@ -51,9 +63,27 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(SarcousBlocks.DUSTSHALE_TILE_STAIRS, "Dustshale Tile Stairs");
         translationBuilder.add(SarcousBlocks.DUSTSHALE_TILE_WALL, "Dustshale Tile Wall");
 
-        translationBuilder.add(SarcousBlocks.SARKITE_TORCH, "Sarkite Torch");
-
         translationBuilder.add(SarcousBlocks.RAW_SARKITE_BLOCK, "Block of Raw Sarkite");
+        translationBuilder.add(SarcousBlocks.RAW_SARKITE_SLAB, "Raw Sarkite Slab");
+        translationBuilder.add(SarcousBlocks.RAW_SARKITE_STAIRS, "Raw Sarkite Stairs");
+        translationBuilder.add(SarcousBlocks.RAW_SARKITE_WALL, "Raw Sarkite Wall");
+
+        translationBuilder.add(SarcousBlocks.SARKITE_BLOCK, "Block of Sarkite");
+        translationBuilder.add(SarcousBlocks.SARKITE_SLAB, "Sarkite Slab");
+        translationBuilder.add(SarcousBlocks.SARKITE_STAIRS, "Sarkite Stairs");
+        translationBuilder.add(SarcousBlocks.SARKITE_WALL, "Sarkite Wall");
+
+        translationBuilder.add(SarcousBlocks.CUT_SARKITE_BLOCK, "Cut Sarkite Block");
+        translationBuilder.add(SarcousBlocks.CUT_SARKITE_SLAB, "Cut Sarkite Slab");
+        translationBuilder.add(SarcousBlocks.CUT_SARKITE_STAIRS, "Cut Sarkite Stairs");
+        translationBuilder.add(SarcousBlocks.CUT_SARKITE_WALL, "Cut Sarkite Wall");
+
+        translationBuilder.add(SarcousBlocks.SARKITE_TORCH, "Sarkite Torch");
+        translationBuilder.add(SarcousBlocks.SARKITE_LANTERN, "Sarkite Lantern");
+        translationBuilder.add(SarcousBlocks.SARKITE_CHAIN, "Sarkite Chains");
+        translationBuilder.add(SarcousBlocks.SARKITE_BARS, "Sarkite Bars");
+
+        translationBuilder.add(SarcousBlocks.SCHIST, "Schist");
 
         translateTiered(translationBuilder, "Harvester", SarcousBlocks.HARVESTERS);
         translateTiered(translationBuilder, "Stockpile", SarcousBlocks.STOCKPILES);

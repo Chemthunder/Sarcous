@@ -6,8 +6,12 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementType;
+import net.minecraft.advancements.criterion.InventoryChangeTrigger;
+import net.minecraft.advancements.criterion.ItemPredicate;
 import net.minecraft.advancements.criterion.PlayerTrigger;
+import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import xyz.chemthunder.sarcous.core.Sarcous;
@@ -15,10 +19,11 @@ import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
 import xyz.chemthunder.sarcous.core.index.SarcousDataComponentTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousItems;
 import xyz.chemthunder.sarcous.core.index.SarcousPlayerTriggers;
-import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
 import xyz.chemthunder.sarcous.core.item.RollieItem;
+import xyz.chemthunder.sarcous.core.util.EnergyTier;
 
 import java.util.Collections;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
@@ -87,5 +92,28 @@ public class SarcousAdvancementProvider extends FabricAdvancementProvider {
                 .build(Sarcous.id("geolocator_ping"));
 
         consumer.accept(geolocatorPing);
+
+        AdvancementHolder naughty = Advancement.Builder.advancement()
+                .parent(root)
+                .display(
+                        SarcousItems.COAL_LUMP,
+                        Component.literal("Naughty..."),
+                        Component.literal("Next time, try being nicer to villagers."),
+                        null,
+                        AdvancementType.TASK,
+                        true,
+                        true,
+                        false
+                )
+                .addCriterion(
+                        "e",
+                        InventoryChangeTrigger.TriggerInstance.hasItems(SarcousItems.COAL_LUMP)
+                                .trigger()
+                                .createCriterion(InventoryChangeTrigger.TriggerInstance.hasItems(SarcousItems.COAL_LUMP).triggerInstance())
+                )
+                .requirements(AdvancementRequirements.allOf(Collections.singleton("e")))
+                .build(Sarcous.id("geolocator_ping"));
+
+        consumer.accept(naughty);
     }
 }

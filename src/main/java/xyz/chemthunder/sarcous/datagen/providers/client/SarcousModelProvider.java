@@ -4,7 +4,6 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.resources.Identifier;
@@ -12,6 +11,8 @@ import net.minecraft.world.level.block.Block;
 import xyz.chemthunder.sarcous.core.client.item.RollieBlackeningSource;
 import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
 import xyz.chemthunder.sarcous.core.index.SarcousItems;
+
+import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
 
 /**
  * @author Chemthunder
@@ -23,6 +24,9 @@ public class SarcousModelProvider extends FabricModelProvider {
 
     public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
         blockStateModelGenerator.createTrivialCube(SarcousBlocks.SARKITE_DEPOSIT);
+        blockStateModelGenerator.createTrivialCube(SarcousBlocks.COAL_DEPOSIT);
+        blockStateModelGenerator.createTrivialCube(SarcousBlocks.GOLD_DEPOSIT);
+        blockStateModelGenerator.createTrivialCube(SarcousBlocks.IRON_DEPOSIT);
 
         blockStateModelGenerator.family(SarcousBlocks.DUSTSHALE)
                 .stairs(SarcousBlocks.DUSTSHALE_STAIRS)
@@ -39,17 +43,37 @@ public class SarcousModelProvider extends FabricModelProvider {
                 .slab(SarcousBlocks.DUSTSHALE_TILE_SLAB)
                 .wall(SarcousBlocks.DUSTSHALE_TILE_WALL);
 
+        blockStateModelGenerator.family(SarcousBlocks.RAW_SARKITE_BLOCK)
+                .stairs(SarcousBlocks.RAW_SARKITE_STAIRS)
+                .slab(SarcousBlocks.RAW_SARKITE_SLAB)
+                .wall(SarcousBlocks.RAW_SARKITE_WALL);
+
+        blockStateModelGenerator.family(SarcousBlocks.SARKITE_BLOCK)
+                .stairs(SarcousBlocks.SARKITE_STAIRS)
+                .slab(SarcousBlocks.SARKITE_SLAB)
+                .wall(SarcousBlocks.SARKITE_WALL);
+
+        blockStateModelGenerator.family(SarcousBlocks.CUT_SARKITE_BLOCK)
+                .stairs(SarcousBlocks.CUT_SARKITE_STAIRS)
+                .slab(SarcousBlocks.CUT_SARKITE_SLAB)
+                .wall(SarcousBlocks.CUT_SARKITE_WALL);
+
         blockStateModelGenerator.createNormalTorch(SarcousBlocks.SARKITE_TORCH, SarcousBlocks.SARKITE_WALL_TORCH);
 
-        blockStateModelGenerator.createTrivialCube(SarcousBlocks.RAW_SARKITE_BLOCK);
-        blockStateModelGenerator.createTrivialCube(SarcousBlocks.SARKITE_BLOCK);
-        blockStateModelGenerator.createTrivialCube(SarcousBlocks.CUT_SARKITE_BLOCK);
         blockStateModelGenerator.createTrivialCube(SarcousBlocks.SARKITE_GRATE);
 
         blockStateModelGenerator.createBarsAndItem(SarcousBlocks.SARKITE_BARS);
         blockStateModelGenerator.createLantern(SarcousBlocks.SARKITE_LANTERN);
 
-        blockStateModelGenerator.createAxisAlignedPillarBlock(SarcousBlocks.SARKITE_CHAIN, TexturedModel.CHAIN);
+        blockStateModelGenerator.createAxisAlignedPillarBlockCustomModel(
+                SarcousBlocks.SARKITE_CHAIN,
+                plainVariant(
+                        TexturedModel.CHAIN.create(
+                                SarcousBlocks.SARKITE_CHAIN,
+                                blockStateModelGenerator.modelOutput
+                        )
+                )
+        );
 
         SarcousBlocks.HARVESTERS.values().forEach(block -> generateRotationsViaFacing(blockStateModelGenerator, block));
         SarcousBlocks.FANS.values().forEach(block -> generateRotationsViaFacing(blockStateModelGenerator, block));
@@ -70,6 +94,16 @@ public class SarcousModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(SarcousItems.ASHTRAY, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(SarcousItems.GEOLOCATOR, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(SarcousItems.WRENCH, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerator.generateFlatItem(SarcousBlocks.SARKITE_CHAIN.asItem(), ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerator.generateFlatItem(SarcousItems.COAL_LUMP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(SarcousItems.LAPIS_CHUNK, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(SarcousItems.RAW_COPPER_NUGGET, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(SarcousItems.RAW_GOLD_NUGGET, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(SarcousItems.RAW_IRON_NUGGET, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(SarcousItems.REDSTONE_SPECK, ModelTemplates.FLAT_ITEM);
 
         generateRollie(itemModelGenerator);
     }
@@ -84,7 +118,7 @@ public class SarcousModelProvider extends FabricModelProvider {
         generator.blockStateOutput.accept(
                 MultiVariantGenerator.dispatch(
                         block,
-                        BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(block))
+                        plainVariant(ModelLocationUtils.getModelLocation(block))
                 ).with(BlockModelGenerators.ROTATIONS_COLUMN_WITH_FACING)
         );
     }

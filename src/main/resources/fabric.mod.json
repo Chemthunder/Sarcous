@@ -13,7 +13,7 @@
 		"Avogodo_"
 	],
 	"license": "ARR",
-	"icon": "missing please fill this in later!",
+	"icon": "assets/sarcous/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [

@@ -14,9 +14,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import org.jspecify.annotations.Nullable;
-import xyz.chemthunder.sarcous.api.block.PonderedBlock;
 import xyz.chemthunder.sarcous.core.block.entity.FanBlockEntity;
-import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.interfaces.PonderedBlock;
 
 import java.util.List;
 
@@ -57,7 +57,6 @@ public class FanBlock extends BaseEntityBlock implements PonderedBlock {
         return blockState.setValue(FACING, rotation.rotate(blockState.getValue(FACING)));
     }
 
-    @Override
     protected BlockState mirror(BlockState blockState, Mirror mirror) {
         return blockState.rotate(mirror.getRotation(blockState.getValue(FACING)));
     }

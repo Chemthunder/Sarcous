@@ -10,10 +10,11 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import xyz.chemthunder.sarcous.api.data.FuelInput;
+import xyz.chemthunder.sarcous.core.index.SarcousItems;
+import xyz.chemthunder.sarcous.core.util.data.FuelInput;
 import xyz.chemthunder.sarcous.core.Sarcous;
-import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
-import xyz.chemthunder.sarcous.core.infrastructure.data.FuelInputCollector;
+import xyz.chemthunder.sarcous.core.util.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.collection.FuelInputCollector;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
@@ -29,6 +30,7 @@ public class FuelInputProvider extends FabricCodecDataProvider<FuelInput> {
     protected void configure(BiConsumer<Identifier, FuelInput> provider, HolderLookup.Provider lookup) {
         offerRecipe(provider, Items.COAL, EnergyTier.COALBURNER, 2, SoundEvents.FURNACE_FIRE_CRACKLE);
         offerRecipe(provider, Items.CHARCOAL, EnergyTier.COALBURNER, 1, SoundEvents.FURNACE_FIRE_CRACKLE);
+        offerRecipe(provider, SarcousItems.COAL_LUMP, EnergyTier.COALBURNER, 1, SoundEvents.FURNACE_FIRE_CRACKLE);
         offerRecipe(provider, Items.COAL_BLOCK, EnergyTier.COALBURNER, 18, SoundEvents.FURNACE_FIRE_CRACKLE);
         offerRecipe(provider, Items.COAL_ORE, EnergyTier.COALBURNER, 2, SoundEvents.FURNACE_FIRE_CRACKLE);
         offerRecipe(provider, Items.DEEPSLATE_COAL_ORE, EnergyTier.COALBURNER, 2, SoundEvents.FURNACE_FIRE_CRACKLE);

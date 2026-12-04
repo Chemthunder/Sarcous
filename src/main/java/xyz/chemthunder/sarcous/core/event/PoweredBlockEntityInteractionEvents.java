@@ -9,17 +9,15 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import xyz.chemthunder.sarcous.api.block.entity.PoweredBlockEntity;
-import xyz.chemthunder.sarcous.api.data.FuelInput;
 import xyz.chemthunder.sarcous.core.block.entity.StockpileBlockEntity;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
-import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
-import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
-import xyz.chemthunder.sarcous.core.infrastructure.data.FuelInputCollector;
+import xyz.chemthunder.sarcous.core.util.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.blockEntity.PoweredBlockEntity;
+import xyz.chemthunder.sarcous.core.util.collection.FuelInputCollector;
+import xyz.chemthunder.sarcous.core.util.data.FuelInput;
 
 import java.util.Random;
 

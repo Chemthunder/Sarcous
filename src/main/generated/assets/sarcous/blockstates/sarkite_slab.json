@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "sarcous:block/sarkite_slab"
+    },
+    "type=double": {
+      "model": "sarcous:block/sarkite_block"
+    },
+    "type=top": {
+      "model": "sarcous:block/sarkite_slab_top"
+    }
+  }
+}

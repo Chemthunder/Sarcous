@@ -10,10 +10,10 @@ import org.slf4j.LoggerFactory;
 import xyz.chemthunder.sarcous.core.event.PopDepositEvent;
 import xyz.chemthunder.sarcous.core.event.PoweredBlockEntityInteractionEvents;
 import xyz.chemthunder.sarcous.core.index.*;
-import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
-import xyz.chemthunder.sarcous.core.infrastructure.data.HarvestCollector;
-import xyz.chemthunder.sarcous.core.infrastructure.data.FuelInputCollector;
 import xyz.chemthunder.sarcous.core.networking.SarcousNetworking;
+import xyz.chemthunder.sarcous.core.util.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.collection.FuelInputCollector;
+import xyz.chemthunder.sarcous.core.util.collection.HarvestCollector;
 
 import java.util.List;
 

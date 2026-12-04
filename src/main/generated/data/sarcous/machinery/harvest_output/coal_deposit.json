@@ -1,0 +1,16 @@
+{
+  "block": "sarcous:coal_deposit",
+  "output": [
+    "minecraft:granite",
+    "minecraft:granite",
+    "minecraft:granite",
+    "minecraft:granite",
+    "sarcous:coal_lump",
+    "sarcous:coal_lump",
+    "sarcous:coal_lump",
+    "minecraft:coal"
+  ],
+  "sound": {
+    "sound_id": "minecraft:block.stone.break"
+  }
+}

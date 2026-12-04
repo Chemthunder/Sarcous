@@ -24,6 +24,10 @@ public class SarcousBlockTagProvider extends FabricTagProvider.BlockTagProvider 
     protected void addTags(HolderLookup.Provider wrapperLookup) {
         this.valueLookupBuilder(SarcousBlockTags.DEPOSITS)
                 .add(SarcousBlocks.SARKITE_DEPOSIT)
+                .add(SarcousBlocks.COAL_DEPOSIT)
+                .add(SarcousBlocks.IRON_DEPOSIT)
+                .add(SarcousBlocks.GOLD_DEPOSIT)
+                .add(SarcousBlocks.COPPER_DEPOSIT)
                 .setReplace(false);
 
         this.valueLookupBuilder(SarcousBlockTags.OVERCLOCKABLE)

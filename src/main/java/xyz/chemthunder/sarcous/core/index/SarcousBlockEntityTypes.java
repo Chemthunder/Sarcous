@@ -6,7 +6,9 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import xyz.chemthunder.sarcous.core.Sarcous;
-import xyz.chemthunder.sarcous.core.block.entity.*;
+import xyz.chemthunder.sarcous.core.block.entity.FanBlockEntity;
+import xyz.chemthunder.sarcous.core.block.entity.HarvesterBlockEntity;
+import xyz.chemthunder.sarcous.core.block.entity.StockpileBlockEntity;
 
 /**
  * @author Chemthunder

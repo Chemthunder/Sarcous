@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "sarcous:block/sarkite_chain"
+    "model": "sarcous:item/sarkite_chain"
   }
 }

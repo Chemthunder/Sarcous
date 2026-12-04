@@ -15,10 +15,10 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import org.jspecify.annotations.Nullable;
-import xyz.chemthunder.sarcous.api.block.PonderedBlock;
 import xyz.chemthunder.sarcous.core.block.entity.StockpileBlockEntity;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
-import xyz.chemthunder.sarcous.core.infrastructure.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.interfaces.PonderedBlock;
 
 import java.util.ArrayList;
 import java.util.List;

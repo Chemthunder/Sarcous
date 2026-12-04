@@ -7,7 +7,6 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.Vec3;
 import xyz.chemthunder.sarcous.core.Sarcous;
 
 import java.util.ArrayList;
@@ -19,6 +18,14 @@ import java.util.function.Consumer;
  */
 public interface SarcousAttachmentTypes {
     // Block Entity
+    AttachmentType<Integer> FUEL = register("fuel",
+            builder -> builder
+                    .persistent(Codec.INT)
+                    .syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.all())
+                    .copyOnDeath()
+                    .initializer(() -> 0)
+    );
+
     AttachmentType<ItemStack> STOCKPILE_FILTER = register("stockpile_filter",
             builder -> builder
                     .persistent(ItemStack.CODEC)

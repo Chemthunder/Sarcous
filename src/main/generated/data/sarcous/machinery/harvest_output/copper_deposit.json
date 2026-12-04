@@ -1,0 +1,18 @@
+{
+  "block": "sarcous:copper_deposit",
+  "output": [
+    "minecraft:andesite",
+    "minecraft:andesite",
+    "minecraft:andesite",
+    "minecraft:andesite",
+    "sarcous:raw_copper_nugget",
+    "sarcous:raw_copper_nugget",
+    "sarcous:raw_copper_nugget",
+    "minecraft:raw_copper",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball"
+  ],
+  "sound": {
+    "sound_id": "minecraft:block.stone.break"
+  }
+}

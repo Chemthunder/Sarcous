@@ -2,7 +2,6 @@ package xyz.chemthunder.sarcous.core.item;
 
 import net.acoyt.acornlib.api.util.NetworkingUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;

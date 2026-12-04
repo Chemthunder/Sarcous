@@ -4,10 +4,7 @@ import net.acoyt.acornlib.api.registrants.ItemRegistrant;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import xyz.chemthunder.sarcous.core.Sarcous;
-import xyz.chemthunder.sarcous.core.item.AmeliorateItem;
-import xyz.chemthunder.sarcous.core.item.CollectorsCarverItem;
-import xyz.chemthunder.sarcous.core.item.GeolocatorItem;
-import xyz.chemthunder.sarcous.core.item.RollieItem;
+import xyz.chemthunder.sarcous.core.item.*;
 
 /**
  * @author Chemthunder
@@ -31,6 +28,18 @@ public interface SarcousItems {
             .fireResistant()
     );
 
+    Item COAL_LUMP = plugin.register("coal_lump", Item::new, new Item.Properties());
+
+    Item LAPIS_CHUNK = plugin.register("lapis_chunk", Item::new, new Item.Properties());
+
+    Item RAW_COPPER_NUGGET = plugin.register("raw_copper_nugget", Item::new, new Item.Properties());
+
+    Item RAW_GOLD_NUGGET = plugin.register("raw_gold_nugget", Item::new, new Item.Properties());
+
+    Item RAW_IRON_NUGGET = plugin.register("raw_iron_nugget", Item::new, new Item.Properties());
+
+    Item REDSTONE_SPECK = plugin.register("redstone_speck", Item::new, new Item.Properties());
+
     Item COLLECTORS_CARVER = plugin.register("collectors_carver", CollectorsCarverItem::new, new Item.Properties()
             .stacksTo(1)
             .attributes(CollectorsCarverItem.attributes())
@@ -51,6 +60,10 @@ public interface SarcousItems {
     Item GEOLOCATOR = plugin.register("geolocator", GeolocatorItem::new, new Item.Properties()
             .stacksTo(1)
             .fireResistant()
+    );
+
+    Item WRENCH = plugin.register("wrench", WrenchItem::new, new Item.Properties()
+            .stacksTo(1)
     );
 
     static void init() {}

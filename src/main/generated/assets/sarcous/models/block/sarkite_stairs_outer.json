@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "sarcous:block/sarkite_block",
+    "side": "sarcous:block/sarkite_block",
+    "top": "sarcous:block/sarkite_block"
+  }
+}

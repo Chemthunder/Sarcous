@@ -2,7 +2,6 @@ package xyz.chemthunder.sarcous.core.block.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -14,9 +13,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousBlockEntityTypes;
-import xyz.chemthunder.sarcous.core.infrastructure.MachineryUtil;
-
-import java.util.Random;
+import xyz.chemthunder.sarcous.core.util.MachineryUtil;
 
 /**
  * @author Chemthunder
@@ -48,15 +45,32 @@ public class FanBlockEntity extends BlockEntity {
         }
 
         Direction dir = state.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH);
+
+        final float size = 0.3F;
+
         BlockPos pushPos = pos.relative(dir);
 
-        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(pushPos).inflate(0.3F))) {
+        AABB hitAABB = new AABB(pushPos.getCenter(), pushPos.getCenter()).inflate(size);
+
+        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, hitAABB)) {
             item.setDeltaMovement(state.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH).getUnitVec3()
                     .scale(0.2F)
                     .add(0, dir == Direction.DOWN ? 0.0F : 0.6F, 0));
         }
+
+        for (Player player : level.getEntitiesOfClass(Player.class, hitAABB)) {
+            if (!player.getAbilities().flying) {
+                Vec3 additional = state.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH).getUnitVec3()
+                        .scale(0.05F)
+                        .add(player.getLookAngle().scale(0.05F))
+                        .add(0, dir == Direction.DOWN ? 0.0F : 0.6F, 0);
+
+                player.setDeltaMovement(player.getDeltaMovement().x, additional.y, player.getDeltaMovement().z);
+            }
+        }
     }
 }
+
 
 
 

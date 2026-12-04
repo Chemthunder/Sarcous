@@ -21,6 +21,7 @@ public class BarometricPollutionEvent implements HudElement {
 
         ChunkAccess chunk = player.level().getChunk(player.blockPosition());
 
+        // TODO: Fix once Barometric is properly ported.
         if (Barometric.getRadio(player) != null) {
             String out = "Pollution Level: " + chunk.getAttachedOrCreate(SarcousAttachmentTypes.POLLUTION_LEVEL);
 

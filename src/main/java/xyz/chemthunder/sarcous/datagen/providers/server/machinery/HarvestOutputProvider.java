@@ -11,11 +11,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import xyz.chemthunder.sarcous.api.data.HarvestOutput;
+import net.minecraft.world.level.block.Blocks;
+import xyz.chemthunder.sarcous.core.util.data.HarvestOutput;
 import xyz.chemthunder.sarcous.core.Sarcous;
 import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
 import xyz.chemthunder.sarcous.core.index.SarcousItems;
-import xyz.chemthunder.sarcous.core.infrastructure.data.HarvestCollector;
+import xyz.chemthunder.sarcous.core.util.collection.HarvestCollector;
 
 import java.util.Collections;
 import java.util.List;
@@ -48,6 +49,77 @@ public class HarvestOutputProvider extends FabricCodecDataProvider<HarvestOutput
                         Items.RESIN_CLUMP
                 ),
                 SoundEvents.NETHER_GOLD_ORE_BREAK
+        );
+
+        define(
+                provider,
+                SarcousBlocks.IRON_DEPOSIT,
+                List.of(
+                        SarcousBlocks.SCHIST.asItem(),
+                        SarcousBlocks.SCHIST.asItem(),
+                        SarcousBlocks.SCHIST.asItem(),
+                        SarcousBlocks.SCHIST.asItem(),
+                        SarcousItems.RAW_IRON_NUGGET,
+                        SarcousItems.RAW_IRON_NUGGET,
+                        SarcousItems.RAW_IRON_NUGGET,
+                        Items.RAW_IRON,
+                        SarcousItems.REDSTONE_SPECK,
+                        SarcousItems.REDSTONE_SPECK
+                ),
+                SoundEvents.IRON_BREAK
+        );
+
+        define(
+                provider,
+                SarcousBlocks.GOLD_DEPOSIT,
+                List.of(
+                        Blocks.DIORITE.asItem(),
+                        Blocks.DIORITE.asItem(),
+                        Blocks.DIORITE.asItem(),
+                        Blocks.DIORITE.asItem(),
+                        SarcousItems.RAW_GOLD_NUGGET,
+                        SarcousItems.RAW_GOLD_NUGGET,
+                        SarcousItems.RAW_GOLD_NUGGET,
+                        Items.RAW_GOLD,
+                        SarcousItems.LAPIS_CHUNK,
+                        SarcousItems.LAPIS_CHUNK
+                ),
+                SoundEvents.NETHER_ORE_BREAK
+        );
+
+
+        define(
+                provider,
+                SarcousBlocks.COPPER_DEPOSIT,
+                List.of(
+                        Blocks.ANDESITE.asItem(),
+                        Blocks.ANDESITE.asItem(),
+                        Blocks.ANDESITE.asItem(),
+                        Blocks.ANDESITE.asItem(),
+                        SarcousItems.RAW_COPPER_NUGGET,
+                        SarcousItems.RAW_COPPER_NUGGET,
+                        SarcousItems.RAW_COPPER_NUGGET,
+                        Items.RAW_COPPER,
+                        Items.CLAY_BALL,
+                        Items.CLAY_BALL
+                ),
+                SoundEvents.STONE_BREAK
+        );
+
+        define(
+                provider,
+                SarcousBlocks.COAL_DEPOSIT,
+                List.of(
+                        Blocks.GRANITE.asItem(),
+                        Blocks.GRANITE.asItem(),
+                        Blocks.GRANITE.asItem(),
+                        Blocks.GRANITE.asItem(),
+                        SarcousItems.COAL_LUMP,
+                        SarcousItems.COAL_LUMP,
+                        SarcousItems.COAL_LUMP,
+                        Items.COAL
+                ),
+                SoundEvents.STONE_BREAK
         );
     }
 

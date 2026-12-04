@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xyz.chemthunder.sarcous.core.index.tag.SarcousBlockTags;
-import xyz.chemthunder.sarcous.core.infrastructure.GeolocatorUtil;
+import xyz.chemthunder.sarcous.core.util.GeolocatorUtil;
 
 /**
  * @author Chemthunder

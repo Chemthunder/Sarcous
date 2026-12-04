@@ -10,8 +10,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
-import xyz.chemthunder.sarcous.core.infrastructure.GeolocatorUtil;
 import xyz.chemthunder.sarcous.core.networking.clientbound.SyncDepositsPayload;
+import xyz.chemthunder.sarcous.core.util.GeolocatorUtil;
 
 /**
  * @author Chemthunder

@@ -1,5 +1,9 @@
 {
   "values": [
-    "sarcous:sarkite_deposit"
+    "sarcous:sarkite_deposit",
+    "sarcous:coal_deposit",
+    "sarcous:iron_deposit",
+    "sarcous:gold_deposit",
+    "sarcous:copper_deposit"
   ]
 }
