@@ -2,11 +2,9 @@ package xyz.chemthunder.sarcous.datagen.providers.server;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.block.Block;
 import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
-import xyz.chemthunder.sarcous.core.index.tag.SarcousBlockTags;
 
 import java.util.ArrayList;
 import java.util.List;

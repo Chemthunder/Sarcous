@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "sarcous:block/pipe",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "sarcous:block/pipe",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "sarcous:block/pipe",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "sarcous:block/pipe",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "sarcous:block/pipe"
+    },
+    "facing=west": {
+      "model": "sarcous:block/pipe",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

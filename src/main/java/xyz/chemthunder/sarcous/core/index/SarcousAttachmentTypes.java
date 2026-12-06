@@ -46,6 +46,20 @@ public interface SarcousAttachmentTypes {
                     .initializer(() -> 400)
     );
 
+    AttachmentType<ItemStack> COMPRESSOR_STACK = register("compressor_stack",
+            builder -> builder
+                    .persistent(ItemStack.CODEC)
+                    .syncWith(ItemStack.STREAM_CODEC, AttachmentSyncPredicate.all())
+                    .initializer(() -> ItemStack.EMPTY)
+    );
+
+    // Operator
+    AttachmentType<Boolean> INFINITE_FUEL = register("infinite_fuel",
+            builder -> builder
+                    .persistent(Codec.BOOL)
+                    .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
+    );
+
     // Chunk
     AttachmentType<Double> POLLUTION_LEVEL = register("pollution_leve",
             builder -> builder

@@ -27,8 +27,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
 import xyz.chemthunder.sarcous.core.Sarcous;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
-import xyz.chemthunder.sarcous.core.util.blockEntity.PoweredBlockEntity;
-import xyz.chemthunder.sarcous.core.util.interfaces.PonderedBlock;
+import xyz.chemthunder.sarcous.core.util.interfaces.Ponderable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,18 +65,12 @@ public class PonderEvents {
                 BlockPos target = blockHitResult.getBlockPos();
                 BlockState state = world.getBlockState(target);
 
-                if (state.getBlock() instanceof PonderedBlock ponder) {
+                if (state.getBlock() instanceof Ponderable ponder) {
                     List<Component> output = new ArrayList<>();
 
                     output.add(Component.literal(MiscUtils.formatString(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath()))
                             .withStyle(ChatFormatting.RED, ChatFormatting.BOLD, ChatFormatting.ITALIC)
                     );
-
-                    if (world.getBlockEntity(target) instanceof PoweredBlockEntity power) {
-                        output.add(Component.empty()
-                                .append(Component.literal("Fuel Value: ").withStyle(ChatFormatting.DARK_GRAY))
-                                .append(Component.literal(power.getFuel() + "").withStyle(ChatFormatting.RED, ChatFormatting.BOLD)));
-                    }
 
                     output.addAll(ponder.getPonderedText(state, target, world, player));
 
@@ -85,12 +78,22 @@ public class PonderEvents {
                         BlockEntity be = world.getBlockEntity(target);
 
                         if (be != null) {
+                            if (be.hasAttached(SarcousAttachmentTypes.FUEL)) {
+                                output.add(Component.empty()
+                                        .append(Component.literal("Fuel Value: ").withStyle(ChatFormatting.DARK_GRAY))
+                                        .append(Component.literal(be.getAttachedOrElse(SarcousAttachmentTypes.FUEL, 0) + "").withStyle(ChatFormatting.RED, ChatFormatting.BOLD)));
+                            }
+
                             if (be.getAttachedOrElse(SarcousAttachmentTypes.OVERCLOCKED, false)) {
                                 output.add(Component.literal("OVERCLOCKED").withStyle(ChatFormatting.BOLD).withColor(0xFFfcba03).append(Component.literal(".").withStyle(ChatFormatting.DARK_GRAY)));
 
                                 output.add(Component.empty()
                                         .append(Component.literal("Remaining Ticks: ").withStyle(ChatFormatting.DARK_GRAY))
                                         .append(Component.literal(be.getAttachedOrCreate(SarcousAttachmentTypes.OVERCLOCKED_USAGES) + "").withColor(0xFFfcba03)));
+                            }
+
+                            if (be.hasAttached(SarcousAttachmentTypes.INFINITE_FUEL)) {
+                                output.add(Component.literal("[DEV] infinite fuel").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
                             }
                         }
                     }
@@ -169,3 +172,4 @@ public class PonderEvents {
         }
     }
 }
+

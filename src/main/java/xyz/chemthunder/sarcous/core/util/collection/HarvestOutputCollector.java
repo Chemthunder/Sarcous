@@ -16,11 +16,11 @@ import java.util.Map;
 /**
  * @author Chemthunder
  */
-public class HarvestCollector extends SimpleJsonResourceReloadListener<HarvestOutput> {
+public class HarvestOutputCollector extends SimpleJsonResourceReloadListener<HarvestOutput> {
     public static final Map<Identifier, HarvestOutput> LOADED_DATA = new HashMap<>();
     public static final String path = "machinery/harvest_output";
 
-    public HarvestCollector() {
+    public HarvestOutputCollector() {
         super(HarvestOutput.CODEC, FileToIdConverter.json(path));
     }
 

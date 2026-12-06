@@ -13,7 +13,7 @@ import xyz.chemthunder.sarcous.core.index.*;
 import xyz.chemthunder.sarcous.core.networking.SarcousNetworking;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 import xyz.chemthunder.sarcous.core.util.collection.FuelInputCollector;
-import xyz.chemthunder.sarcous.core.util.collection.HarvestCollector;
+import xyz.chemthunder.sarcous.core.util.collection.HarvestOutputCollector;
 
 import java.util.List;
 
@@ -46,7 +46,7 @@ public class Sarcous implements ModInitializer {
 		PlayerBlockBreakEvents.AFTER.register(new PopDepositEvent());
 
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloader(id(FuelInputCollector.path), new FuelInputCollector());
-		ResourceLoader.get(PackType.SERVER_DATA).registerReloader(id(HarvestCollector.path), new HarvestCollector());
+		ResourceLoader.get(PackType.SERVER_DATA).registerReloader(id(HarvestOutputCollector.path), new HarvestOutputCollector());
 	}
 
 	public static Identifier id(String path) {

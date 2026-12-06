@@ -8,8 +8,8 @@ import xyz.chemthunder.sarcous.datagen.providers.client.SarcousParticleProvider;
 import xyz.chemthunder.sarcous.datagen.providers.client.SarcousSoundsProvider;
 import xyz.chemthunder.sarcous.datagen.providers.server.SarcousAdvancementProvider;
 import xyz.chemthunder.sarcous.datagen.providers.server.SarcousBlockLootTableProvider;
-import xyz.chemthunder.sarcous.datagen.providers.server.machinery.HarvestOutputProvider;
 import xyz.chemthunder.sarcous.datagen.providers.server.machinery.FuelInputProvider;
+import xyz.chemthunder.sarcous.datagen.providers.server.machinery.HarvestOutputProvider;
 import xyz.chemthunder.sarcous.datagen.providers.server.tag.SarcousBlockTagProvider;
 import xyz.chemthunder.sarcous.datagen.providers.server.tag.SarcousItemTagProvider;
 

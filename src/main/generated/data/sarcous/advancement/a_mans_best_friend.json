@@ -1,0 +1,29 @@
+{
+  "parent": "sarcous:root",
+  "criteria": {
+    "e": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:wrench"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Obtain a Wrench.",
+    "icon": {
+      "count": 1,
+      "id": "sarcous:wrench"
+    },
+    "title": "A Man's Best Friend"
+  },
+  "requirements": [
+    [
+      "e"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

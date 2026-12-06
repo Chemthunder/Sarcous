@@ -3,6 +3,7 @@ package xyz.chemthunder.sarcous.core.index;
 import net.acoyt.acornlib.api.registrants.ItemRegistrant;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import xyz.chemthunder.sarcous.core.Sarcous;
 import xyz.chemthunder.sarcous.core.item.*;
 
@@ -64,6 +65,11 @@ public interface SarcousItems {
 
     Item WRENCH = plugin.register("wrench", WrenchItem::new, new Item.Properties()
             .stacksTo(1)
+    );
+
+    Item OPERATOR_WRENCH = plugin.register("operator_wrench", OperatorWrenchItem::new, new Item.Properties()
+            .stacksTo(1)
+            .rarity(Rarity.EPIC)
     );
 
     static void init() {}

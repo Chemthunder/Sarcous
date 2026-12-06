@@ -12,13 +12,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import xyz.chemthunder.sarcous.core.util.data.HarvestOutput;
 import xyz.chemthunder.sarcous.core.Sarcous;
 import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
 import xyz.chemthunder.sarcous.core.index.SarcousItems;
-import xyz.chemthunder.sarcous.core.util.collection.HarvestCollector;
+import xyz.chemthunder.sarcous.core.util.collection.HarvestOutputCollector;
+import xyz.chemthunder.sarcous.core.util.data.HarvestOutput;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
@@ -26,10 +25,9 @@ import java.util.function.BiConsumer;
 /**
  * @author Chemthunder
  */
-@SuppressWarnings("SameParameterValue")
 public class HarvestOutputProvider extends FabricCodecDataProvider<HarvestOutput> {
     public HarvestOutputProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
-        super(dataOutput, registriesFuture, PackOutput.Target.DATA_PACK, HarvestCollector.path, HarvestOutput.CODEC);
+        super(dataOutput, registriesFuture, PackOutput.Target.DATA_PACK, HarvestOutputCollector.path, HarvestOutput.CODEC);
     }
 
     protected void configure(BiConsumer<Identifier, HarvestOutput> provider, HolderLookup.Provider lookup) {
@@ -132,10 +130,6 @@ public class HarvestOutputProvider extends FabricCodecDataProvider<HarvestOutput
                         event
                 )
         );
-    }
-
-    private static void define(BiConsumer<Identifier, HarvestOutput> provider, Block block, Item item, SoundEvent event) {
-        define(provider, block, Collections.singletonList(item), event);
     }
 
     public String getName() {

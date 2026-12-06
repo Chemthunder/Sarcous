@@ -28,6 +28,7 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(SarcousItems.GEOLOCATOR, "Geolocator");
         translationBuilder.add(SarcousItems.AMELIORATE, "Ameliorate");
         translationBuilder.add(SarcousItems.WRENCH, "Wrench");
+        translationBuilder.add(SarcousItems.OPERATOR_WRENCH, "Operator Wrench");
 
         translationBuilder.add(SarcousItems.RAW_SARKITE, "Raw Sarkite");
         translationBuilder.add(SarcousItems.SARKITE_NUGGET, "Sarkite Nugget");
@@ -87,10 +88,14 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(SarcousBlocks.SARKITE_LANTERN, "Sarkite Lantern");
         translationBuilder.add(SarcousBlocks.SARKITE_CHAIN, "Sarkite Chains");
         translationBuilder.add(SarcousBlocks.SARKITE_BARS, "Sarkite Bars");
+        translationBuilder.add(SarcousBlocks.SARKITE_GRATE, "Sarkite Grate");
+
+        translationBuilder.add(SarcousBlocks.PIPE, "Pipe");
 
         translateTiered(translationBuilder, "Harvester", SarcousBlocks.HARVESTERS);
         translateTiered(translationBuilder, "Stockpile", SarcousBlocks.STOCKPILES);
         translateTiered(translationBuilder, "Fan", SarcousBlocks.FANS, true);
+        translateTiered(translationBuilder, "Generator", SarcousBlocks.GENERATORS, true);
     }
 
     public void translateTiered(TranslationBuilder translationBuilder, String suffix, Map<EnergyTier, Block> tiers, boolean useAlternative) {

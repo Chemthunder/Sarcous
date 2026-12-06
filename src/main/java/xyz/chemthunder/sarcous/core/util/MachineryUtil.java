@@ -34,4 +34,8 @@ public abstract class MachineryUtil {
             chunk.setAttached(SarcousAttachmentTypes.POLLUTION_LEVEL, pollution + 1);
         }
     }
+
+    public static boolean isInf(BlockEntity blockEntity) {
+        return blockEntity.hasAttached(SarcousAttachmentTypes.INFINITE_FUEL);
+    }
 }

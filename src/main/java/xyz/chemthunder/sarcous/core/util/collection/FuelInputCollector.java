@@ -1,10 +1,13 @@
 package xyz.chemthunder.sarcous.core.util.collection;
 
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.ItemLike;
 import xyz.chemthunder.sarcous.core.Sarcous;
 import xyz.chemthunder.sarcous.core.util.data.FuelInput;
 
@@ -27,6 +30,32 @@ public class FuelInputCollector extends SimpleJsonResourceReloadListener<FuelInp
         LOADED_DATA.clear();
         LOADED_DATA.putAll(preparations);
 
-        Sarcous.LOGGER.info("Applied data: {}", Arrays.toString(LOADED_DATA.keySet().toArray()));
+        if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
+            Sarcous.LOGGER.info("Applied data: {}", Arrays.toString(LOADED_DATA.keySet().toArray()));
+        }
+    }
+
+    public static int getOutput(ItemLike itemLike) {
+        Item item = itemLike.asItem();
+
+        for (FuelInput input : LOADED_DATA.values()) {
+            if (input.ingredient() == item) {
+                return input.value();
+            }
+        }
+
+        return 0;
+    }
+
+    public static boolean isAcceptable(ItemLike itemLike) {
+        Item item = itemLike.asItem();
+
+        for (FuelInput input : LOADED_DATA.values()) {
+            if (input.ingredient() == item) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

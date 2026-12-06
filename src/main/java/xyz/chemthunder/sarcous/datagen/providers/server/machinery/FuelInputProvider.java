@@ -10,11 +10,11 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import xyz.chemthunder.sarcous.core.index.SarcousItems;
-import xyz.chemthunder.sarcous.core.util.data.FuelInput;
 import xyz.chemthunder.sarcous.core.Sarcous;
+import xyz.chemthunder.sarcous.core.index.SarcousItems;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 import xyz.chemthunder.sarcous.core.util.collection.FuelInputCollector;
+import xyz.chemthunder.sarcous.core.util.data.FuelInput;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;

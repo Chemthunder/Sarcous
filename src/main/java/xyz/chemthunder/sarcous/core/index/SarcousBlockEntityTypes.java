@@ -6,9 +6,7 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import xyz.chemthunder.sarcous.core.Sarcous;
-import xyz.chemthunder.sarcous.core.block.entity.FanBlockEntity;
-import xyz.chemthunder.sarcous.core.block.entity.HarvesterBlockEntity;
-import xyz.chemthunder.sarcous.core.block.entity.StockpileBlockEntity;
+import xyz.chemthunder.sarcous.core.block.entity.*;
 
 /**
  * @author Chemthunder
@@ -16,6 +14,7 @@ import xyz.chemthunder.sarcous.core.block.entity.StockpileBlockEntity;
 public interface SarcousBlockEntityTypes {
     BlockEntityTypeRegistrant plugin = new BlockEntityTypeRegistrant(Sarcous.MOD_ID);
 
+    // Machinery
     BlockEntityType<HarvesterBlockEntity> HARVESTER = plugin.register("harvester", FabricBlockEntityTypeBuilder.create(
             HarvesterBlockEntity::new
     ).addBlocks(SarcousBlocks.HARVESTERS.values()).build());
@@ -24,9 +23,19 @@ public interface SarcousBlockEntityTypes {
             StockpileBlockEntity::new
     ).addBlocks(SarcousBlocks.STOCKPILES.values()).build());
 
+    // Misc
     BlockEntityType<FanBlockEntity> FAN = plugin.register("fan", FabricBlockEntityTypeBuilder.create(
             FanBlockEntity::new
     ).addBlocks(SarcousBlocks.FANS.values()).build());
+
+    BlockEntityType<GeneratorBlockEntity> GENERATOR = plugin.register("compressor", FabricBlockEntityTypeBuilder.create(
+            GeneratorBlockEntity::new
+    ).addBlocks(SarcousBlocks.GENERATORS.values()).build());
+
+    BlockEntityType<PipeBlockEntity> PIPE = plugin.register("pipe", FabricBlockEntityTypeBuilder.create(
+            PipeBlockEntity::new,
+            SarcousBlocks.PIPE
+    ));
 
     static void init() {}
 

@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
 import xyz.chemthunder.sarcous.core.block.entity.StockpileBlockEntity;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
-import xyz.chemthunder.sarcous.core.util.interfaces.PonderedBlock;
+import xyz.chemthunder.sarcous.core.util.interfaces.Ponderable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +26,7 @@ import java.util.List;
 /**
  * @author Chemthunder
  */
-public class StockpileBlock extends BaseEntityBlock implements PonderedBlock {
+public class StockpileBlock extends BaseEntityBlock implements Ponderable {
     private final EnergyTier tier;
 
     public StockpileBlock(Properties settings, EnergyTier tier) {

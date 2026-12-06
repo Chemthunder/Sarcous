@@ -8,10 +8,8 @@ import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import xyz.chemthunder.sarcous.core.Sarcous;
-import xyz.chemthunder.sarcous.core.block.AshtrayBlock;
-import xyz.chemthunder.sarcous.core.block.FanBlock;
-import xyz.chemthunder.sarcous.core.block.HarvesterBlock;
-import xyz.chemthunder.sarcous.core.block.StockpileBlock;
+import xyz.chemthunder.sarcous.core.block.*;
+import xyz.chemthunder.sarcous.core.block.PipeBlock;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 
 import java.util.Arrays;
@@ -27,7 +25,18 @@ public interface SarcousBlocks {
 
     Map<EnergyTier, Block> STOCKPILES = registerTiered("stockpile", StockpileBlock::new);
     Map<EnergyTier, Block> HARVESTERS = registerTiered("harvester", HarvesterBlock::new);
+
     Map<EnergyTier, Block> FANS = registerTiered("fan", FanBlock::new, true);
+    Map<EnergyTier, Block> GENERATORS = registerTiered("generator", GeneratorBlock::new, true);
+
+    // Misc Machines
+    Block PIPE = plugin.registerWithItem("pipe",
+            PipeBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                    .sound(SoundType.IRON)
+                    .dynamicShape()
+                    .noOcclusion()
+    );
 
     // Dustshale
     Block SARKITE_DEPOSIT = plugin.registerWithItem("sarkite_deposit",
@@ -204,6 +213,7 @@ public interface SarcousBlocks {
             ChainBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_CHAIN.waxed())
                     .sound(SoundType.COPPER)
+                    .noOcclusion()
     );
 
     // Raw Sarkite Block

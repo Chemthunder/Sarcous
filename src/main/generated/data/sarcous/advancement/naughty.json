@@ -1,0 +1,29 @@
+{
+  "parent": "sarcous:root",
+  "criteria": {
+    "e": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:coal_lump"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Next time, try being nicer to villagers.",
+    "icon": {
+      "count": 1,
+      "id": "sarcous:coal_lump"
+    },
+    "title": "Naughty..."
+  },
+  "requirements": [
+    [
+      "e"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

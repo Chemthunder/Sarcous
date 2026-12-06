@@ -35,7 +35,10 @@ public abstract class PoweredBlockEntity extends BlockEntity {
             this.delay--;
             if (this.delay <= 0) {
                 this.delay = this.delayRerouteTime;
-                this.setAttached(SarcousAttachmentTypes.FUEL, f - 1);
+
+                if (!MachineryUtil.isInf(this)) {
+                    this.setAttached(SarcousAttachmentTypes.FUEL, f - 1);
+                }
 
                 if (this.level != null) {
                     if (this.getBlockState().getValue(EnergyTier.PROPERTY) == EnergyTier.COALBURNER) {

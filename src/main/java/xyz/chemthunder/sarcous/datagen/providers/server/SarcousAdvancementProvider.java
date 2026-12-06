@@ -7,11 +7,8 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.criterion.InventoryChangeTrigger;
-import net.minecraft.advancements.criterion.ItemPredicate;
 import net.minecraft.advancements.criterion.PlayerTrigger;
-import net.minecraft.advancements.criterion.SimpleCriterionTrigger;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import xyz.chemthunder.sarcous.core.Sarcous;
@@ -23,7 +20,6 @@ import xyz.chemthunder.sarcous.core.item.RollieItem;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 
 import java.util.Collections;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
@@ -112,8 +108,31 @@ public class SarcousAdvancementProvider extends FabricAdvancementProvider {
                                 .createCriterion(InventoryChangeTrigger.TriggerInstance.hasItems(SarcousItems.COAL_LUMP).triggerInstance())
                 )
                 .requirements(AdvancementRequirements.allOf(Collections.singleton("e")))
-                .build(Sarcous.id("geolocator_ping"));
+                .build(Sarcous.id("naughty"));
 
         consumer.accept(naughty);
+
+        AdvancementHolder aMansBestFriend = Advancement.Builder.advancement()
+                .parent(root)
+                .display(
+                        SarcousItems.WRENCH,
+                        Component.literal("A Man's Best Friend"),
+                        Component.literal("Obtain a Wrench."),
+                        null,
+                        AdvancementType.TASK,
+                        true,
+                        true,
+                        false
+                )
+                .addCriterion(
+                        "e",
+                        InventoryChangeTrigger.TriggerInstance.hasItems(SarcousItems.WRENCH)
+                                .trigger()
+                                .createCriterion(InventoryChangeTrigger.TriggerInstance.hasItems(SarcousItems.WRENCH).triggerInstance())
+                )
+                .requirements(AdvancementRequirements.allOf(Collections.singleton("e")))
+                .build(Sarcous.id("a_mans_best_friend"));
+
+        consumer.accept(aMansBestFriend);
     }
 }

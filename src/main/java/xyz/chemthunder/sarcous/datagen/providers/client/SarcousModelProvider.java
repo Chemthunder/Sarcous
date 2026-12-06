@@ -81,10 +81,13 @@ public class SarcousModelProvider extends FabricModelProvider {
                 )
         );
 
+        generateRotationsViaFacing(blockStateModelGenerator, SarcousBlocks.PIPE, false);
+
         SarcousBlocks.HARVESTERS.values().forEach(block -> generateRotationsViaFacing(blockStateModelGenerator, block));
         SarcousBlocks.FANS.values().forEach(block -> generateRotationsViaFacing(blockStateModelGenerator, block));
 
         SarcousBlocks.STOCKPILES.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
+        SarcousBlocks.GENERATORS.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
     }
 
     public void generateItemModels(ItemModelGenerators itemModelGenerator) {
@@ -100,7 +103,8 @@ public class SarcousModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(SarcousItems.ASHTRAY, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(SarcousItems.GEOLOCATOR, ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(SarcousItems.WRENCH, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(SarcousItems.WRENCH, ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModelGenerator.generateFlatItem(SarcousItems.OPERATOR_WRENCH, SarcousItems.WRENCH, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModelGenerator.generateFlatItem(SarcousBlocks.SARKITE_CHAIN.asItem(), ModelTemplates.FLAT_ITEM);
 
@@ -114,12 +118,14 @@ public class SarcousModelProvider extends FabricModelProvider {
         generateRollie(itemModelGenerator);
     }
 
-    private void generateRotationsViaFacing(BlockModelGenerators generator, Block block) {
-        ModelTemplates.CUBE_BOTTOM_TOP.create(
-                block,
-                TextureMapping.cubeBottomTop(block),
-                generator.modelOutput
-        );
+    private void generateRotationsViaFacing(BlockModelGenerators generator, Block block, boolean generateModel) {
+        if (generateModel) {
+            ModelTemplates.CUBE_BOTTOM_TOP.create(
+                    block,
+                    TextureMapping.cubeBottomTop(block),
+                    generator.modelOutput
+            );
+        }
 
         generator.blockStateOutput.accept(
                 MultiVariantGenerator.dispatch(
@@ -127,6 +133,10 @@ public class SarcousModelProvider extends FabricModelProvider {
                         plainVariant(ModelLocationUtils.getModelLocation(block))
                 ).with(BlockModelGenerators.ROTATIONS_COLUMN_WITH_FACING)
         );
+    }
+
+    private void generateRotationsViaFacing(BlockModelGenerators generator, Block block) {
+        generateRotationsViaFacing(generator, block, true);
     }
 
     private void generateRollie(ItemModelGenerators generators) {

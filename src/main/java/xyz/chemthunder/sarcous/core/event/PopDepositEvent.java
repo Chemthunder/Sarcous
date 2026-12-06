@@ -23,7 +23,7 @@ public class PopDepositEvent implements PlayerBlockBreakEvents.After {
 
             if (!world.isClientSide()) {
                 for (Player splayer : world.players()) {
-                    if (player instanceof ServerPlayer serverPlayer) {
+                    if (splayer instanceof ServerPlayer serverPlayer) {
                         ServerPlayNetworking.send(serverPlayer, new SyncDepositsPayload(world.getAttached(SarcousAttachmentTypes.DEPOSITS)));
                     }
                 }

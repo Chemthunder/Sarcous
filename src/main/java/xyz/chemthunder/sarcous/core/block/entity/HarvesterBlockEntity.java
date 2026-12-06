@@ -16,7 +16,7 @@ import xyz.chemthunder.sarcous.core.index.SarcousBlockEntityTypes;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 import xyz.chemthunder.sarcous.core.util.MachineryUtil;
 import xyz.chemthunder.sarcous.core.util.blockEntity.PoweredBlockEntity;
-import xyz.chemthunder.sarcous.core.util.collection.HarvestCollector;
+import xyz.chemthunder.sarcous.core.util.collection.HarvestOutputCollector;
 import xyz.chemthunder.sarcous.core.util.data.HarvestOutput;
 
 import java.util.ArrayList;
@@ -53,6 +53,15 @@ public class HarvesterBlockEntity extends PoweredBlockEntity {
                     }
                 }
 
+                if (!MachineryUtil.isInf(this)) {
+                    if (delay % 10 == 0) {
+                        if (level.random.nextInt(1, 4) == 1) {
+                            int fuel = this.getFuel();
+                            this.setAttached(SarcousAttachmentTypes.FUEL, fuel - 1);
+                        }
+                    }
+                }
+
                 if (delay > 0) {
                     delay--;
                     this.setChanged();
@@ -61,7 +70,7 @@ public class HarvesterBlockEntity extends PoweredBlockEntity {
                         BlockPos t = pos.relative(state.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH));
                         BlockState tState = level.getBlockState(t);
 
-                        for (HarvestOutput output : HarvestCollector.LOADED_DATA.values()) {
+                        for (HarvestOutput output : HarvestOutputCollector.LOADED_DATA.values()) {
                             if (tState.getBlock() == output.block()) {
                                 Containers.dropItemStack(
                                         level,
@@ -129,5 +138,6 @@ public class HarvesterBlockEntity extends PoweredBlockEntity {
         view.putInt("HarvesterDelay", delay);
     }
 }
+
 
 

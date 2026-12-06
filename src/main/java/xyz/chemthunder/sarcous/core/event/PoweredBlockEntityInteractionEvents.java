@@ -72,30 +72,32 @@ public class PoweredBlockEntityInteractionEvents {
             BlockPos pos = hitResult.getBlockPos();
             ItemStack stack = player.getItemInHand(hand);
 
-            if (world.getBlockEntity(pos) instanceof PoweredBlockEntity power) {
-                BlockState state = world.getBlockState(pos);
+            if (!player.isShiftKeyDown() && FuelInputCollector.isAcceptable(stack.getItem())) {
+                if (world.getBlockEntity(pos) instanceof PoweredBlockEntity power) {
+                    BlockState state = world.getBlockState(pos);
 
-                if (state.hasProperty(EnergyTier.PROPERTY)) {
-                    EnergyTier tier = state.getValue(EnergyTier.PROPERTY);
+                    if (state.hasProperty(EnergyTier.PROPERTY)) {
+                        EnergyTier tier = state.getValue(EnergyTier.PROPERTY);
 
-                    for (FuelInput compat : FuelInputCollector.LOADED_DATA.values()) {
-                        if (tier == compat.tier()) {
-                            if (compat.ingredient() == stack.getItem()) {
-                                for (int i = 0; i < compat.value(); i++) {
-                                    power.incrementFuel();
+                        for (FuelInput compat : FuelInputCollector.LOADED_DATA.values()) {
+                            if (tier == compat.tier()) {
+                                if (compat.ingredient() == stack.getItem()) {
+                                    for (int i = 0; i < compat.value(); i++) {
+                                        power.incrementFuel();
+                                    }
+                                    stack.split(1);
+                                    playBlockSound(
+                                            SoundEvents.IRON_DOOR_CLOSE,
+                                            world,
+                                            pos
+                                    );
+                                    playBlockSound(
+                                            compat.event(),
+                                            world,
+                                            pos
+                                    );
+                                    return InteractionResult.SUCCESS;
                                 }
-                                stack.split(1);
-                                playBlockSound(
-                                        SoundEvents.IRON_DOOR_CLOSE,
-                                        world,
-                                        pos
-                                );
-                                playBlockSound(
-                                        compat.event(),
-                                        world,
-                                        pos
-                                );
-                                return InteractionResult.SUCCESS;
                             }
                         }
                     }

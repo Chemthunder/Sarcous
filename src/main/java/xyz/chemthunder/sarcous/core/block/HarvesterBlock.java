@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import org.jspecify.annotations.Nullable;
 import xyz.chemthunder.sarcous.core.block.entity.HarvesterBlockEntity;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
-import xyz.chemthunder.sarcous.core.util.interfaces.PonderedBlock;
+import xyz.chemthunder.sarcous.core.util.interfaces.Ponderable;
 
 import java.util.List;
 
@@ -28,7 +28,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 /**
  * @author Chemthunder
  */
-public class HarvesterBlock extends BaseEntityBlock implements PonderedBlock {
+public class HarvesterBlock extends BaseEntityBlock implements Ponderable {
     private final EnergyTier tier;
 
     public HarvesterBlock(Properties settings, EnergyTier tier) {
@@ -60,7 +60,6 @@ public class HarvesterBlock extends BaseEntityBlock implements PonderedBlock {
         return blockState.setValue(FACING, rotation.rotate(blockState.getValue(FACING)));
     }
 
-    @Override
     protected BlockState mirror(BlockState blockState, Mirror mirror) {
         return blockState.rotate(mirror.getRotation(blockState.getValue(FACING)));
     }
