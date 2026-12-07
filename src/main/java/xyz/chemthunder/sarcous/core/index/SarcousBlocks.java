@@ -157,6 +157,24 @@ public interface SarcousBlocks {
                     .sound(SoundType.DEEPSLATE)
     );
 
+//    Block SCHIST_BRICKS = plugin.registerWithItem("schist_bricks",
+//            Block::new,
+//            BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF_BRICKS)
+//                    .sound(SoundType.STONE)
+//    );
+//
+//    Block SCHIST_TILES = plugin.registerWithItem("schist_tiles",
+//            Block::new,
+//            BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF_BRICKS)
+//                    .sound(SoundType.STONE)
+//    );
+//
+//    Block POLISHED_SCHIST = plugin.registerWithItem("polished_schist",
+//            Block::new,
+//            BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF_BRICKS)
+//                    .sound(SoundType.STONE)
+//    );
+
     // External Deposits
     Block COAL_DEPOSIT = plugin.registerWithItem("coal_deposit",
             Block::new,

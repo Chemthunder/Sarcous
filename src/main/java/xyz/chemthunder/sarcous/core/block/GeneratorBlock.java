@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 import xyz.chemthunder.sarcous.core.block.entity.GeneratorBlockEntity;
@@ -26,6 +27,8 @@ import java.util.List;
  * @author Chemthunder
  */
 public class GeneratorBlock extends BaseEntityBlock implements Ponderable, TierHolder {
+    public static final BooleanProperty FIRING = BooleanProperty.create("firing");
+
     private final EnergyTier tier;
 
     public GeneratorBlock(Properties properties, EnergyTier tier) {
@@ -34,12 +37,14 @@ public class GeneratorBlock extends BaseEntityBlock implements Ponderable, TierH
 
         this.registerDefaultState(this.defaultBlockState()
                 .setValue(EnergyTier.PROPERTY, tier)
+                .setValue(FIRING, false)
         );
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(EnergyTier.PROPERTY);
+        builder.add(FIRING);
     }
 
     protected MapCodec<? extends BaseEntityBlock> codec() {
@@ -68,6 +73,12 @@ public class GeneratorBlock extends BaseEntityBlock implements Ponderable, TierH
         return ((level, blockPos, blockState, blockEntity) -> {
             if (blockEntity instanceof GeneratorBlockEntity e) {
                 e.tick(level, blockPos, blockState);
+
+                if (e.isEmpty()) {
+                    level.setBlockAndUpdate(blockPos, blockState.setValue(GeneratorBlock.FIRING, false));
+                } else {
+                    level.setBlockAndUpdate(blockPos, blockState.setValue(GeneratorBlock.FIRING, true));
+                }
             }
         });
     }
@@ -84,3 +95,4 @@ public class GeneratorBlock extends BaseEntityBlock implements Ponderable, TierH
         return this.tier;
     }
 }
+

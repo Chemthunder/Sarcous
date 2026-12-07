@@ -6,6 +6,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.block.model.Variant;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import xyz.chemthunder.sarcous.core.client.item.RollieBlackeningSource;
@@ -13,6 +14,7 @@ import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
 import xyz.chemthunder.sarcous.core.index.SarcousItems;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
+import static net.minecraft.client.data.models.BlockModelGenerators.variants;
 
 /**
  * @author Chemthunder
@@ -86,7 +88,6 @@ public class SarcousModelProvider extends FabricModelProvider {
         SarcousBlocks.FANS.values().forEach(block -> generateRotationsViaFacing(blockStateModelGenerator, block));
 
         SarcousBlocks.STOCKPILES.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
-        SarcousBlocks.GENERATORS.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
         SarcousBlocks.EXTRUDERS.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
     }
 
@@ -115,6 +116,22 @@ public class SarcousModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(SarcousItems.REDSTONE_SPECK, ModelTemplates.FLAT_ITEM);
 
         generateRollie(itemModelGenerator);
+    }
+
+    private void generateGenerator(BlockModelGenerators generator, Block block) {
+        Identifier id = ModelLocationUtils.getModelLocation(block);
+
+        ModelTemplates.CUBE_BOTTOM_TOP.create(
+                id,
+                TextureMapping.cubeBottomTop(block),
+                generator.modelOutput
+        );
+
+        ModelTemplates.CUBE_BOTTOM_TOP.create(
+                id.withPath(s -> s + "_firing"),
+                TextureMapping.cubeBottomTop(block),
+                generator.modelOutput
+        );
     }
 
     private void generateRotationsViaFacing(BlockModelGenerators generator, Block block, boolean generateModel) {
