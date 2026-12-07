@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_top",
+  "textures": {
+    "side": "sarcous:block/rubber_block_side",
+    "top": "sarcous:block/rubber_block_top"
+  }
+}

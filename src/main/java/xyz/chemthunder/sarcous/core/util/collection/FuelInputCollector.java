@@ -20,7 +20,7 @@ import java.util.Map;
  */
 public class FuelInputCollector extends SimpleJsonResourceReloadListener<FuelInput> {
     public static final Map<Identifier, FuelInput> LOADED_DATA = new HashMap<>();
-    public static final String path = "machinery/fuel_input";
+    public static final String path = "machinery/fuel";
 
     public FuelInputCollector() {
         super(FuelInput.CODEC, FileToIdConverter.json(path));

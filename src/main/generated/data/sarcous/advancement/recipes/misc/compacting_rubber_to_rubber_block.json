@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sarcous:compacting_rubber_to_rubber_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "obtain_compact_rubber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:rubber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "obtain_compact_rubber"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sarcous:compacting_rubber_to_rubber_block"
+    ]
+  }
+}

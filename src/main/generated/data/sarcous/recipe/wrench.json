@@ -4,7 +4,7 @@
   "key": {
     "I": "minecraft:iron_ingot",
     "n": "minecraft:iron_nugget",
-    "r": "minecraft:coal"
+    "r": "sarcous:rubber"
   },
   "pattern": [
     " nI",

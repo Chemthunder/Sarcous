@@ -2,17 +2,20 @@ package xyz.chemthunder.sarcous.core;
 
 import moth.butterflyapi.mod.ModContext;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.player.BlockEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import xyz.chemthunder.sarcous.core.event.MeltedResinInteractionEvent;
 import xyz.chemthunder.sarcous.core.event.PopDepositEvent;
 import xyz.chemthunder.sarcous.core.event.PoweredBlockEntityInteractionEvents;
 import xyz.chemthunder.sarcous.core.index.*;
 import xyz.chemthunder.sarcous.core.networking.SarcousNetworking;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
+import xyz.chemthunder.sarcous.core.util.collection.ExtruderOutputCollector;
 import xyz.chemthunder.sarcous.core.util.collection.FuelInputCollector;
 import xyz.chemthunder.sarcous.core.util.collection.HarvestOutputCollector;
 
@@ -48,8 +51,11 @@ public class Sarcous implements ModInitializer {
 
 		PlayerBlockBreakEvents.AFTER.register(new PopDepositEvent());
 
+		BlockEvents.USE_ITEM_ON.register(new MeltedResinInteractionEvent());
+
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloader(id(FuelInputCollector.path), new FuelInputCollector());
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloader(id(HarvestOutputCollector.path), new HarvestOutputCollector());
+		ResourceLoader.get(PackType.SERVER_DATA).registerReloader(id(ExtruderOutputCollector.path), new ExtruderOutputCollector());
 	}
 
 	public static Identifier id(String path) {

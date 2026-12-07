@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import org.jetbrains.annotations.ApiStatus;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 
 import java.util.Random;
@@ -12,7 +11,6 @@ import java.util.Random;
 /**
  * @author Chemthunder
  */
-@ApiStatus.NonExtendable
 public abstract class MachineryUtil {
     public static void tickOverclocks(BlockEntity be) {
         if (be.getAttachedOrElse(SarcousAttachmentTypes.OVERCLOCKED, false)) {

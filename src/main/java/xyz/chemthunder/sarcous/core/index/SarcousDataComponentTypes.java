@@ -14,5 +14,7 @@ public interface SarcousDataComponentTypes {
 
     DataComponentType<Integer> BLACKNESS = plugin.register("blackness", Codec.INT, ByteBufCodecs.INT);
 
+    DataComponentType<Integer> COOK_LEVEL = plugin.register("cook_level", Codec.INT, ByteBufCodecs.INT);
+
     static void init() {}
 }

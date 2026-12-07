@@ -26,6 +26,7 @@ c11e96605386613355550130ac6197880236f54a assets/sarcous/blockstates/metallic_fan
 2e85c2c6e4b33e39be29bcff1bda0aad0fe3fe5d assets/sarcous/blockstates/metallic_generator.json
 9df57d3d042bb008c819d548ecd94a19c8c569be assets/sarcous/blockstates/pipe.json
 699cbba0779cceb4331fd02807f7783fe926ed99 assets/sarcous/blockstates/raw_sarkite_block.json
+f24f6c5a147668cded4e63089056765d162aabc0 assets/sarcous/blockstates/rubber_block.json
 fa9e13fd9e4077708b6dff2a1073a9c3fe06dbd3 assets/sarcous/blockstates/sarkite_bars.json
 bd631506b3f442ed5de6aac4ac233087531d5b88 assets/sarcous/blockstates/sarkite_block.json
 01b394aab05982d6fb6c0b16ab453346e01fffaa assets/sarcous/blockstates/sarkite_chain.json
@@ -70,6 +71,7 @@ becd344f876af0d355a0b48f3c01a2d5b15258d2 assets/sarcous/items/geolocator.json
 c0b125066f46ddc3684375f202f194da7e093ab5 assets/sarcous/items/gold_deposit.json
 85d63d9a28d36fcd26f7281f626d7315b21189f7 assets/sarcous/items/iron_deposit.json
 2e6b9967cf14e6a451d3726bd0bb83a5359521c2 assets/sarcous/items/lapis_chunk.json
+81386afa2be9a2abc512cfe6e6fcec440865b377 assets/sarcous/items/melted_resin.json
 b21fb2370cf7298f76c51cef7a96cbf76ce4ca7a assets/sarcous/items/metallic_fan.json
 87edcfb5d2878853dee386f71ba750a8fe6af597 assets/sarcous/items/metallic_generator.json
 d9a6bff758d9f2bb3ffbdb67cbcc109c265cc8c6 assets/sarcous/items/operator_wrench.json
@@ -82,6 +84,8 @@ d295e1b6fb6ec295c5ab7c3c93d7adbdc436184f assets/sarcous/items/raw_iron_nugget.js
 73f836a17080a64cb7120ee079046eefad52cb0d assets/sarcous/items/raw_sarkite_nugget.json
 e51b380f01e5be047ad037989e73242ebde685ec assets/sarcous/items/redstone_speck.json
 4f0d9a1ae47463279abf3c9baa79420971f24ca3 assets/sarcous/items/rollie.json
+5e644c0b3af682bf54b577c95eb6a39b62e38616 assets/sarcous/items/rubber.json
+1165e163ee845d1e80758c7cdd0b449881b26fd4 assets/sarcous/items/rubber_block.json
 97c2c3bb3fbc1d215696a54412c2317372d78d53 assets/sarcous/items/sarkite_bars.json
 39324fccabe5a16b98d1cf2072fcedb051c304d0 assets/sarcous/items/sarkite_block.json
 b68481ef546d255fe616b4a7332aa94a51b4d412 assets/sarcous/items/sarkite_chain.json
@@ -150,6 +154,7 @@ ca8872bf0c821d7cd0b4fe7f487a6f394fb7ba8c assets/sarcous/models/block/iron_deposi
 d437abaadfc038f003e6a9eb5829fee07b273d6f assets/sarcous/models/block/metallic_fan.json
 2e59389f6b37032389847ed42ef454e4bc80df02 assets/sarcous/models/block/metallic_generator.json
 e0785c59dec4ec4db505dc4ff77dae96333d82db assets/sarcous/models/block/raw_sarkite_block.json
+874d29cfb03efba9f95d6a67abb4b255fd8f3a23 assets/sarcous/models/block/rubber_block.json
 e77e3505efe5abe3df62f4829c0cedb21bebb93b assets/sarcous/models/block/sarkite_bars_cap.json
 201a4300f5651cf21442cc77651fb3383d216109 assets/sarcous/models/block/sarkite_bars_cap_alt.json
 19d10ef6305e5e6a41a5fb63834773f156d1623d assets/sarcous/models/block/sarkite_bars_post.json
@@ -189,6 +194,7 @@ d483132adb356d85681b3d821a178d64a6853826 assets/sarcous/models/item/ashtray.json
 9b519aa5c9716add69dc61f6823f17eeb117d72b assets/sarcous/models/item/coal_lump.json
 5b0436ceb9ddf3b0b5f8480987c74db2adc6f538 assets/sarcous/models/item/geolocator.json
 469efc50a959695ed51953030bf898320f639843 assets/sarcous/models/item/lapis_chunk.json
+a7f3865e952d17f42b85c16729bd5d2fa0546826 assets/sarcous/models/item/melted_resin.json
 aace891c06b4e3446c2550de4396edee6c18ccb1 assets/sarcous/models/item/operator_wrench.json
 38425e5ae95bff33c427ca59e9b779969c335c51 assets/sarcous/models/item/raw_copper_nugget.json
 f53eba76daa726fb3928850f030059c1e1e43ca3 assets/sarcous/models/item/raw_gold_nugget.json
@@ -197,6 +203,7 @@ c9cd6f060c068a8379b1b437fa81ccf1d6edb704 assets/sarcous/models/item/raw_iron_nug
 5d47a61d1d3ef64290aadbd41dc1d98e8b75301c assets/sarcous/models/item/raw_sarkite_nugget.json
 133cfd5fa076960b214712d2002b8192a0a384f0 assets/sarcous/models/item/redstone_speck.json
 c4bad683ca0c16ac0d235082423d399f5a69b764 assets/sarcous/models/item/rollie.json
+997530521386e7bc62adc1d3b15634e8e65fa7fc assets/sarcous/models/item/rubber.json
 de459bce5a7173e0dcfbd052ff39a1aebf61d3cd assets/sarcous/models/item/sarkite_bars.json
 c1a21df1f98a2cc1d7a88991c8784c43595b7255 assets/sarcous/models/item/sarkite_chain.json
 9764e71433819c4eade67ea455d3001d4b730776 assets/sarcous/models/item/sarkite_ingot.json

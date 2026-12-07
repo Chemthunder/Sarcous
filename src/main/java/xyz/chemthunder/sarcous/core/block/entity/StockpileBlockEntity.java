@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -53,7 +54,7 @@ public class StockpileBlockEntity extends PoweredBlockEntity {
             }
 
             for (ItemEntity item : filtered) {
-                if (level.getBlockEntity(pos.below()) instanceof RandomizableContainerBlockEntity container) {
+                if (level.getBlockEntity(pos.below()) instanceof HopperBlockEntity container) {
                     for (int i = 0; i < container.getContainerSize(); i++) {
                         ItemStack slot = container.getItem(i);
 

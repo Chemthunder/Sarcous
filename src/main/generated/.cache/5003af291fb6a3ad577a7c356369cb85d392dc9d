@@ -1,6 +1,8 @@
 // 1.21.11	-999999999-01-01T00:00:00	Sarcous/Advancements
 6bb63d4edee7c8462446417a0c0136b46c73f0e1 data/sarcous/advancement/a_mans_best_friend.json
+8e5872d4e1e44a26ac57cee607b0e72604bb119a data/sarcous/advancement/coalburning_machinery.json
 e7357ecc9c90eace02a74312676996c540c5794e data/sarcous/advancement/full_smoke.json
 e7cab70c2c5260e164f7a61cdf086aa2fc731652 data/sarcous/advancement/geolocator_ping.json
 714d52a341985e3aeb126487a9302d37756e73c0 data/sarcous/advancement/naughty.json
+dbf39d7a5a82749f7f14af0c4936eaa427e8689e data/sarcous/advancement/polluted_chunk.json
 0892dced0934ae621f3b70005d58eabbd6a2f983 data/sarcous/advancement/root.json

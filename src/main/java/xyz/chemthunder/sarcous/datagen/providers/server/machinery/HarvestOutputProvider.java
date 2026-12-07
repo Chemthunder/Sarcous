@@ -133,6 +133,6 @@ public class HarvestOutputProvider extends FabricCodecDataProvider<HarvestOutput
     }
 
     public String getName() {
-        return "Drill Outputs";
+        return "Harvester Data";
     }
 }

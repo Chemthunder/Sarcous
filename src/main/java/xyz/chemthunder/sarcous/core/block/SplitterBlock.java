@@ -3,8 +3,6 @@ package xyz.chemthunder.sarcous.core.block;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -17,18 +15,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import org.jspecify.annotations.Nullable;
-import xyz.chemthunder.sarcous.core.block.entity.PipeBlockEntity;
 import xyz.chemthunder.sarcous.core.block.entity.SplitterBlockEntity;
-import xyz.chemthunder.sarcous.core.util.interfaces.Ponderable;
-
-import java.util.List;
 
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
 
 /**
  * @author Chemthunder
  */
-public class SplitterBlock extends BaseEntityBlock implements Ponderable {
+public class SplitterBlock extends BaseEntityBlock {
     public SplitterBlock(Properties properties) {
         super(properties);
 
@@ -75,9 +69,5 @@ public class SplitterBlock extends BaseEntityBlock implements Ponderable {
                 splitter.tick(level1, blockPos, blockState1);
             }
         });
-    }
-
-    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level world, Player viewer) {
-        return List.of();
     }
 }

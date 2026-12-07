@@ -9,6 +9,7 @@ import xyz.chemthunder.sarcous.datagen.providers.client.SarcousSoundsProvider;
 import xyz.chemthunder.sarcous.datagen.providers.server.SarcousAdvancementProvider;
 import xyz.chemthunder.sarcous.datagen.providers.server.SarcousBlockLootTableProvider;
 import xyz.chemthunder.sarcous.datagen.providers.server.SarcousRecipeProvider;
+import xyz.chemthunder.sarcous.datagen.providers.server.machinery.ExtruderOutputProvider;
 import xyz.chemthunder.sarcous.datagen.providers.server.machinery.FuelInputProvider;
 import xyz.chemthunder.sarcous.datagen.providers.server.machinery.HarvestOutputProvider;
 import xyz.chemthunder.sarcous.datagen.providers.server.tag.SarcousBlockTagProvider;
@@ -28,6 +29,7 @@ public class SarcousDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(SarcousSoundsProvider::new);
 
 		/// SERVER ===
+		pack.addProvider(ExtruderOutputProvider::new);
 		pack.addProvider(FuelInputProvider::new);
 		pack.addProvider(HarvestOutputProvider::new);
 

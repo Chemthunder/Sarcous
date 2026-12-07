@@ -10,7 +10,8 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 public enum EnergyTier implements StringRepresentable {
     COALBURNER("coalburning", "metallic"), // powered by inputting coal
     GEOTHERMIC("geothermic", "sarkite"), // powered by generators
-    BILEFUEL("bilefueled", "fleshful"); // powered by bile
+    BILEFUEL("bilefueled", "fleshful"),
+    ENERGON("energon", "solar"); // powered by bile
 
     private final String id;
     private final String alternative;

@@ -10,14 +10,17 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import xyz.chemthunder.sarcous.core.block.entity.StockpileBlockEntity;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
+import xyz.chemthunder.sarcous.core.index.SarcousItems;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 import xyz.chemthunder.sarcous.core.util.blockEntity.PoweredBlockEntity;
 import xyz.chemthunder.sarcous.core.util.collection.FuelInputCollector;
 import xyz.chemthunder.sarcous.core.util.data.FuelInput;
+import xyz.chemthunder.sarcous.core.util.interfaces.TierHolder;
 
 import java.util.Random;
 
@@ -35,30 +38,32 @@ public class PoweredBlockEntityInteractionEvents {
             BlockPos pos = hitResult.getBlockPos();
             ItemStack stack = player.getItemInHand(hand);
 
-            if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
-                if (world.getBlockEntity(pos) instanceof StockpileBlockEntity stockpile) {
-                    ItemStack filter = stockpile.getAttached(SarcousAttachmentTypes.STOCKPILE_FILTER);
+            if (!stack.is(SarcousItems.WRENCH) && !stack.is(SarcousItems.AMELIORATE)) {
+                if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
+                    if (world.getBlockEntity(pos) instanceof StockpileBlockEntity stockpile) {
+                        ItemStack filter = stockpile.getAttached(SarcousAttachmentTypes.STOCKPILE_FILTER);
 
-                    if (stack.isEmpty()) {
-                        if (filter != null) { // remove filtered item
-                            player.setItemSlot(hand.asEquipmentSlot(), filter);
-                            stockpile.setAttached(SarcousAttachmentTypes.STOCKPILE_FILTER, null);
-                            playBlockSound(
-                                    SoundEvents.IRON_TRAPDOOR_CLOSE,
-                                    world,
-                                    pos
-                            );
-                            return InteractionResult.SUCCESS;
-                        }
-                    } else {
-                        if (filter == null) { // input filter
-                            stockpile.setAttached(SarcousAttachmentTypes.STOCKPILE_FILTER, stack.split(1));
-                            playBlockSound(
-                                    SoundEvents.IRON_TRAPDOOR_OPEN,
-                                    world,
-                                    pos
-                            );
-                            return InteractionResult.SUCCESS;
+                        if (stack.isEmpty()) {
+                            if (filter != null) { // remove filtered item
+                                player.setItemSlot(hand.asEquipmentSlot(), filter);
+                                stockpile.setAttached(SarcousAttachmentTypes.STOCKPILE_FILTER, null);
+                                playBlockSound(
+                                        SoundEvents.IRON_TRAPDOOR_CLOSE,
+                                        world,
+                                        pos
+                                );
+                                return InteractionResult.SUCCESS;
+                            }
+                        } else {
+                            if (filter == null) { // input filter
+                                stockpile.setAttached(SarcousAttachmentTypes.STOCKPILE_FILTER, stack.split(1));
+                                playBlockSound(
+                                        SoundEvents.IRON_TRAPDOOR_OPEN,
+                                        world,
+                                        pos
+                                );
+                                return InteractionResult.SUCCESS;
+                            }
                         }
                     }
                 }
@@ -71,32 +76,35 @@ public class PoweredBlockEntityInteractionEvents {
         public InteractionResult interact(Player player, Level world, InteractionHand hand, BlockHitResult hitResult) {
             BlockPos pos = hitResult.getBlockPos();
             ItemStack stack = player.getItemInHand(hand);
+            BlockState state = world.getBlockState(pos);
 
-            if (!player.isShiftKeyDown() && FuelInputCollector.isAcceptable(stack.getItem())) {
-                if (world.getBlockEntity(pos) instanceof PoweredBlockEntity power) {
-                    BlockState state = world.getBlockState(pos);
+            if (FuelInputCollector.isAcceptable(stack.getItem())) {
+                BlockEntity target = world.getBlockEntity(pos);
 
-                    if (state.hasProperty(EnergyTier.PROPERTY)) {
-                        EnergyTier tier = state.getValue(EnergyTier.PROPERTY);
+                if (target != null) {
+                    if (target instanceof PoweredBlockEntity || state.getBlock() instanceof TierHolder) {
+                        if (state.hasProperty(EnergyTier.PROPERTY)) {
+                            EnergyTier tier = state.getValue(EnergyTier.PROPERTY);
 
-                        for (FuelInput compat : FuelInputCollector.LOADED_DATA.values()) {
-                            if (tier == compat.tier()) {
-                                if (compat.ingredient() == stack.getItem()) {
-                                    for (int i = 0; i < compat.value(); i++) {
-                                        power.incrementFuel();
+                            int fuel = target.getAttachedOrCreate(SarcousAttachmentTypes.FUEL);
+
+                            for (FuelInput compat : FuelInputCollector.LOADED_DATA.values()) {
+                                if (tier == compat.tier()) {
+                                    if (compat.ingredient() == stack.getItem()) {
+                                        target.setAttached(SarcousAttachmentTypes.FUEL, fuel + compat.value());
+                                        stack.shrink(1);
+                                        playBlockSound(
+                                                SoundEvents.IRON_DOOR_CLOSE,
+                                                world,
+                                                pos
+                                        );
+                                        playBlockSound(
+                                                compat.event(),
+                                                world,
+                                                pos
+                                        );
+                                        return InteractionResult.SUCCESS;
                                     }
-                                    stack.split(1);
-                                    playBlockSound(
-                                            SoundEvents.IRON_DOOR_CLOSE,
-                                            world,
-                                            pos
-                                    );
-                                    playBlockSound(
-                                            compat.event(),
-                                            world,
-                                            pos
-                                    );
-                                    return InteractionResult.SUCCESS;
                                 }
                             }
                         }

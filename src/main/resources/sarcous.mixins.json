@@ -6,7 +6,9 @@
     "BlockMixin",
     "CropBlockMixin",
     "FarmlandBlockMixin",
-    "HopperBlockEntityMixin"
+    "HopperBlockEntityMixin",
+    "ItemStackMixin",
+    "PlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

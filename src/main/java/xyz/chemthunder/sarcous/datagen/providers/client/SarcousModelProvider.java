@@ -6,7 +6,6 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.*;
-import net.minecraft.client.renderer.block.model.Variant;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import xyz.chemthunder.sarcous.core.client.item.RollieBlackeningSource;
@@ -14,7 +13,6 @@ import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
 import xyz.chemthunder.sarcous.core.index.SarcousItems;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
-import static net.minecraft.client.data.models.BlockModelGenerators.variants;
 
 /**
  * @author Chemthunder
@@ -82,6 +80,8 @@ public class SarcousModelProvider extends FabricModelProvider {
                 )
         );
 
+        blockStateModelGenerator.createTrivialBlock(SarcousBlocks.RUBBER_BLOCK, TexturedModel.CUBE_TOP);
+
         generateRotationsViaFacing(blockStateModelGenerator, SarcousBlocks.PIPE, false);
 
         SarcousBlocks.HARVESTERS.values().forEach(block -> generateRotationsViaFacing(blockStateModelGenerator, block));
@@ -89,6 +89,7 @@ public class SarcousModelProvider extends FabricModelProvider {
 
         SarcousBlocks.STOCKPILES.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
         SarcousBlocks.EXTRUDERS.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
+        SarcousBlocks.GENERATORS.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
     }
 
     public void generateItemModels(ItemModelGenerators itemModelGenerator) {
@@ -96,6 +97,9 @@ public class SarcousModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(SarcousItems.RAW_SARKITE_NUGGET, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(SarcousItems.SARKITE_NUGGET, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(SarcousItems.SARKITE_INGOT, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerator.generateFlatItem(SarcousItems.MELTED_RESIN, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(SarcousItems.RUBBER, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(SarcousItems.AMELIORATE, ModelTemplates.FLAT_ITEM);
 

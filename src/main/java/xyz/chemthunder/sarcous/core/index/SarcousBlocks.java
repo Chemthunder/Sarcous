@@ -305,6 +305,12 @@ public interface SarcousBlocks {
                     .instabreak()
     );
 
+    Block RUBBER_BLOCK = plugin.registerWithItem("rubber_block",
+            SlimeBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.SLIME_BLOCK)
+                    .sound(SoundType.SLIME_BLOCK)
+    );
+
     static void init() {}
 
     @Environment(EnvType.CLIENT)

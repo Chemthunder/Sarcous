@@ -1,0 +1,8 @@
+{
+  "input": "minecraft:resin_clump",
+  "output": {
+    "count": 1,
+    "id": "sarcous:rubber"
+  },
+  "passes": 6
+}

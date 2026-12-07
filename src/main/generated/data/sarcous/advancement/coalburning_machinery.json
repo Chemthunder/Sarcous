@@ -1,0 +1,41 @@
+{
+  "parent": "sarcous:root",
+  "criteria": {
+    "e": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:coalburning_stockpile"
+          },
+          {
+            "items": "sarcous:coalburning_harvester"
+          },
+          {
+            "items": "sarcous:coalburning_extruder"
+          },
+          {
+            "items": "sarcous:metallic_fan"
+          },
+          {
+            "items": "sarcous:metallic_generator"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Obtain a Coalburning machine.",
+    "icon": {
+      "count": 1,
+      "id": "sarcous:coalburning_stockpile"
+    },
+    "title": "Full Steam Ahead"
+  },
+  "requirements": [
+    [
+      "e"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

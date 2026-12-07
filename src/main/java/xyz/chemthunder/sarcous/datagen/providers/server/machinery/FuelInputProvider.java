@@ -51,6 +51,6 @@ public class FuelInputProvider extends FabricCodecDataProvider<FuelInput> {
     }
 
     public String getName() {
-        return "Fuel Inputs";
+        return "Fuel Data";
     }
 }

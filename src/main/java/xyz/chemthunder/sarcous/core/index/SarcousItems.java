@@ -72,5 +72,11 @@ public interface SarcousItems {
             .rarity(Rarity.EPIC)
     );
 
+    Item MELTED_RESIN = plugin.register("melted_resin", Item::new, new Item.Properties()
+    );
+
+    Item RUBBER = plugin.register("rubber", Item::new, new Item.Properties()
+    );
+
     static void init() {}
 }

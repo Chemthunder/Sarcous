@@ -2,7 +2,6 @@ package xyz.chemthunder.sarcous.core.block;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -17,14 +16,11 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 import xyz.chemthunder.sarcous.core.block.entity.ExtruderBlockEntity;
-import xyz.chemthunder.sarcous.core.block.entity.GeneratorBlockEntity;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 import xyz.chemthunder.sarcous.core.util.interfaces.Ponderable;
 import xyz.chemthunder.sarcous.core.util.interfaces.TierHolder;
 
 import java.util.List;
-
-import static net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
 
 /**
  * @author Chemthunder

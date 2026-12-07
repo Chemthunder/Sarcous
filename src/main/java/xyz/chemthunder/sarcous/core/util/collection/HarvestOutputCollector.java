@@ -18,7 +18,7 @@ import java.util.Map;
  */
 public class HarvestOutputCollector extends SimpleJsonResourceReloadListener<HarvestOutput> {
     public static final Map<Identifier, HarvestOutput> LOADED_DATA = new HashMap<>();
-    public static final String path = "machinery/harvest_output";
+    public static final String path = "machinery/harvester";
 
     public HarvestOutputCollector() {
         super(HarvestOutput.CODEC, FileToIdConverter.json(path));

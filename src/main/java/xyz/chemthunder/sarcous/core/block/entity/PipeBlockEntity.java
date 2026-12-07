@@ -2,6 +2,7 @@ package xyz.chemthunder.sarcous.core.block.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -50,6 +51,16 @@ public class PipeBlockEntity extends BlockEntity {
                 }
             }
         }
+
+        level.addParticle(
+                ParticleTypes.END_ROD,
+                nextPipePos.getCenter().x,
+                nextPipePos.getCenter().y,
+                nextPipePos.getCenter().z,
+                0,
+                0,
+                0
+        );
     }
 
     private boolean isSource(Level level, BlockPos blockPos, BlockState blockState) {

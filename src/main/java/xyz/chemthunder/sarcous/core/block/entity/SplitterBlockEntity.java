@@ -57,10 +57,10 @@ public class SplitterBlockEntity extends BlockEntity {
 
                             if (be != null) {
                                 int targetFuel = be.getAttachedOrCreate(SarcousAttachmentTypes.FUEL);
-                                int toAdd = (myFuel / 6);
+                                int toAdd = (myFuel / possibleDirections.size()) / 4;
 
-                                be.setAttached(SarcousAttachmentTypes.FUEL, targetFuel + (toAdd / possibleDirections.size()));
-                                this.setAttached(SarcousAttachmentTypes.FUEL, myFuel - (toAdd * 5));
+                                be.setAttached(SarcousAttachmentTypes.FUEL, targetFuel + (toAdd));
+                                this.setAttached(SarcousAttachmentTypes.FUEL, myFuel - (toAdd * 4));
 
                                 be.setChanged();
                                 this.setChanged();

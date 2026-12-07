@@ -1,0 +1,23 @@
+{
+  "parent": "sarcous:coalburning_machinery",
+  "criteria": {
+    "e": {
+      "trigger": "sarcous:polluted_chunk"
+    }
+  },
+  "display": {
+    "description": "Stand in a chunk with a pollution level equal to or higher than 20.",
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sarcous:coal_deposit"
+    },
+    "title": "Climate Change Isn't Real Bro"
+  },
+  "requirements": [
+    [
+      "e"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

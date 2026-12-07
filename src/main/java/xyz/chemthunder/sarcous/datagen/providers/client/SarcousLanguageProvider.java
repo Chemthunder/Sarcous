@@ -29,6 +29,9 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(SarcousItems.WRENCH, "Wrench");
         translationBuilder.add(SarcousItems.OPERATOR_WRENCH, "Operator Wrench");
 
+        translationBuilder.add(SarcousItems.MELTED_RESIN, "Melted Resin");
+        translationBuilder.add(SarcousItems.RUBBER, "Rubber");
+
         translationBuilder.add(SarcousItems.RAW_SARKITE, "Raw Sarkite");
         translationBuilder.add(SarcousItems.RAW_SARKITE_NUGGET, "Raw Sarkite Nugget");
         translationBuilder.add(SarcousItems.SARKITE_INGOT, "Sarkite Ingot");
@@ -89,6 +92,8 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
 
         translationBuilder.add(SarcousBlocks.PIPE, "Pipe");
         translationBuilder.add(SarcousBlocks.SPLITTER, "Splitter");
+
+        translationBuilder.add(SarcousBlocks.RUBBER_BLOCK, "Block of Rubber");
 
         translateTiered(translationBuilder, "Harvester", SarcousBlocks.HARVESTERS);
         translateTiered(translationBuilder, "Stockpile", SarcousBlocks.STOCKPILES);

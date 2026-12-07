@@ -26,6 +26,7 @@
   "block.sarcous.metallic_generator": "Metallic Generator",
   "block.sarcous.pipe": "Pipe",
   "block.sarcous.raw_sarkite_block": "Block of Raw Sarkite",
+  "block.sarcous.rubber_block": "Block of Rubber",
   "block.sarcous.sarkite_bars": "Sarkite Bars",
   "block.sarcous.sarkite_block": "Block of Sarkite",
   "block.sarcous.sarkite_chain": "Sarkite Chains",
@@ -47,6 +48,7 @@
   "item.sarcous.coal_lump": "Coal Lump",
   "item.sarcous.geolocator": "Geolocator",
   "item.sarcous.lapis_chunk": "Lapis Chunk",
+  "item.sarcous.melted_resin": "Melted Resin",
   "item.sarcous.operator_wrench": "Operator Wrench",
   "item.sarcous.raw_copper_nugget": "Raw Copper Nugget",
   "item.sarcous.raw_gold_nugget": "Raw Gold Nugget",
@@ -55,6 +57,7 @@
   "item.sarcous.raw_sarkite_nugget": "Raw Sarkite Nugget",
   "item.sarcous.redstone_speck": "Redstone Speck",
   "item.sarcous.rollie": "Rollie",
+  "item.sarcous.rubber": "Rubber",
   "item.sarcous.sarkite_ingot": "Sarkite Ingot",
   "item.sarcous.sarkite_nugget": "Sarkite Nugget",
   "item.sarcous.wrench": "Wrench"
