@@ -20,6 +20,7 @@ import org.jspecify.annotations.Nullable;
 import xyz.chemthunder.sarcous.core.block.entity.HarvesterBlockEntity;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 import xyz.chemthunder.sarcous.core.util.interfaces.Ponderable;
+import xyz.chemthunder.sarcous.core.util.interfaces.TierHolder;
 
 import java.util.List;
 
@@ -28,7 +29,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 /**
  * @author Chemthunder
  */
-public class HarvesterBlock extends BaseEntityBlock implements Ponderable {
+public class HarvesterBlock extends BaseEntityBlock implements Ponderable, TierHolder {
     private final EnergyTier tier;
 
     public HarvesterBlock(Properties settings, EnergyTier tier) {
@@ -88,5 +89,9 @@ public class HarvesterBlock extends BaseEntityBlock implements Ponderable {
                 Component.literal("extracting their resources among"),
                 Component.literal("other uses.")
         );
+    }
+
+    public EnergyTier tier() {
+        return this.tier;
     }
 }

@@ -1,5 +1,6 @@
 package xyz.chemthunder.sarcous.core;
 
+import moth.butterflyapi.mod.ModContext;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
@@ -25,6 +26,8 @@ public class Sarcous implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	public static final List<EnergyTier> ALLOWED_TIERS = List.of(EnergyTier.COALBURNER);
+
+	public static final ModContext MOD = ModContext.of(MOD_ID);
 
 	public void onInitialize() {
 		SarcousNetworking.typePayloads();

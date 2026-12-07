@@ -23,6 +23,10 @@ public interface SarcousBlockEntityTypes {
             StockpileBlockEntity::new
     ).addBlocks(SarcousBlocks.STOCKPILES.values()).build());
 
+    BlockEntityType<ExtruderBlockEntity> EXTRUDER = plugin.register("extruder", FabricBlockEntityTypeBuilder.create(
+            ExtruderBlockEntity::new
+    ).addBlocks(SarcousBlocks.EXTRUDERS.values()).build());
+
     // Misc
     BlockEntityType<FanBlockEntity> FAN = plugin.register("fan", FabricBlockEntityTypeBuilder.create(
             FanBlockEntity::new

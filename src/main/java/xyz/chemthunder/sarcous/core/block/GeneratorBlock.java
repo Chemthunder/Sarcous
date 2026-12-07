@@ -18,13 +18,14 @@ import org.jspecify.annotations.Nullable;
 import xyz.chemthunder.sarcous.core.block.entity.GeneratorBlockEntity;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 import xyz.chemthunder.sarcous.core.util.interfaces.Ponderable;
+import xyz.chemthunder.sarcous.core.util.interfaces.TierHolder;
 
 import java.util.List;
 
 /**
  * @author Chemthunder
  */
-public class GeneratorBlock extends BaseEntityBlock implements Ponderable {
+public class GeneratorBlock extends BaseEntityBlock implements Ponderable, TierHolder {
     private final EnergyTier tier;
 
     public GeneratorBlock(Properties properties, EnergyTier tier) {
@@ -77,5 +78,9 @@ public class GeneratorBlock extends BaseEntityBlock implements Ponderable {
                 Component.literal("energy, which then can be transported"),
                 Component.literal("elsewhere.")
         );
+    }
+
+    public EnergyTier tier() {
+        return this.tier;
     }
 }

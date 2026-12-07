@@ -1,5 +1,6 @@
 // 1.21.11	-999999999-01-01T00:00:00	Sarcous/Model Definitions
 04452a4f220767a3525a5e3d348bae4647654391 assets/sarcous/blockstates/coal_deposit.json
+dbb3b2e50e0d88d68ad1af56b493dad677e0723a assets/sarcous/blockstates/coalburning_extruder.json
 f5d3131b5df1b87fb52f47816602681f6b44ea91 assets/sarcous/blockstates/coalburning_harvester.json
 9d908bc0b2e55f32c1654c102677dc73c809ae53 assets/sarcous/blockstates/coalburning_stockpile.json
 97944ca41f418c93d2a46a1c827952ec8806c964 assets/sarcous/blockstates/copper_deposit.json
@@ -45,6 +46,7 @@ f9f4951aadc2d99eea37e9c277b66d33a790340d assets/sarcous/blockstates/schist_stair
 6df6ab5b5a5b630f0becef51eb5cd90aaf00f4d7 assets/sarcous/items/ashtray.json
 6690acd5fa2fe33e8ab7af0bd13bf84676b7db74 assets/sarcous/items/coal_deposit.json
 17e1781aec6900ab27758932554fa59b688afa36 assets/sarcous/items/coal_lump.json
+5c0ebbce2855f4e561f58bfb396af65e7a7b0cce assets/sarcous/items/coalburning_extruder.json
 057031481f228c6abfc4c8a7f3f76691bea2eddb assets/sarcous/items/coalburning_harvester.json
 7f1af26a3b15de38718a6b4d4711abd9cd55d951 assets/sarcous/items/coalburning_stockpile.json
 b0e031ceb054ae0205c3f0ffd4bcef3ec1cdd247 assets/sarcous/items/copper_deposit.json
@@ -99,6 +101,7 @@ cf9c38551f16ed55f1b2493ba46af51a79f501ac assets/sarcous/items/schist_wall.json
 0bdfc8436c53091b4580e1f518b89343b4bf67fe assets/sarcous/items/splitter.json
 b58ee09ebb1bb2e9566831e2ca0422db8079f3c6 assets/sarcous/items/wrench.json
 5a593ef906bef7d8484af45c881f9c0f21b6ed82 assets/sarcous/models/block/coal_deposit.json
+b56dce8eab69dcbd11b92f801e737b60edf508ca assets/sarcous/models/block/coalburning_extruder.json
 29f47917ae6d491d24586e72d3bc4d0567cdd88c assets/sarcous/models/block/coalburning_harvester.json
 1f09a45a3509a612b07c30fb03fb3e7fb8931875 assets/sarcous/models/block/coalburning_stockpile.json
 382c66f2dcae70ddcd2aa0f25b09d2e68f0e2c2d assets/sarcous/models/block/copper_deposit.json

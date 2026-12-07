@@ -1,6 +1,6 @@
 // 1.21.11	-999999999-01-01T00:00:00	Sarcous/Tags for minecraft:block
-01705c2a1526562c05f1121e8938a4b61ca348e4 data/minecraft/tags/block/mineable/pickaxe.json
-01705c2a1526562c05f1121e8938a4b61ca348e4 data/minecraft/tags/block/needs_iron_tool.json
+6e8e376f258dde4105f54ed2b637132396e9006a data/minecraft/tags/block/mineable/pickaxe.json
+6e8e376f258dde4105f54ed2b637132396e9006a data/minecraft/tags/block/needs_iron_tool.json
 cadc0e5d86452b0846119ce5b5c7df665b577d28 data/minecraft/tags/block/slabs.json
 62985ba8f1754c85e66471af66c1d0027679ba74 data/minecraft/tags/block/walls.json
 1009fdc6eea10e1d6cc1938c9d7783e295ccb090 data/sarcous/tags/block/deposits.json

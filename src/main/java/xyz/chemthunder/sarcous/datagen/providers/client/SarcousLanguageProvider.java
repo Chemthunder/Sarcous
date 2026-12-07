@@ -88,9 +88,11 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(SarcousBlocks.SARKITE_GRATE, "Sarkite Grate");
 
         translationBuilder.add(SarcousBlocks.PIPE, "Pipe");
+        translationBuilder.add(SarcousBlocks.SPLITTER, "Splitter");
 
         translateTiered(translationBuilder, "Harvester", SarcousBlocks.HARVESTERS);
         translateTiered(translationBuilder, "Stockpile", SarcousBlocks.STOCKPILES);
+        translateTiered(translationBuilder, "Extruder", SarcousBlocks.EXTRUDERS);
         translateTiered(translationBuilder, "Fan", SarcousBlocks.FANS, true);
         translateTiered(translationBuilder, "Generator", SarcousBlocks.GENERATORS, true);
     }

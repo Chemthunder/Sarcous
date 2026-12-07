@@ -25,6 +25,7 @@ public interface SarcousBlocks {
 
     Map<EnergyTier, Block> STOCKPILES = registerTiered("stockpile", StockpileBlock::new);
     Map<EnergyTier, Block> HARVESTERS = registerTiered("harvester", HarvesterBlock::new);
+    Map<EnergyTier, Block> EXTRUDERS = registerTiered("extruder", ExtruderBlock::new, false);
 
     Map<EnergyTier, Block> FANS = registerTiered("fan", FanBlock::new, true);
     Map<EnergyTier, Block> GENERATORS = registerTiered("generator", GeneratorBlock::new, true);

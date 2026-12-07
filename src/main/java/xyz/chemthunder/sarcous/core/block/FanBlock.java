@@ -17,6 +17,7 @@ import org.jspecify.annotations.Nullable;
 import xyz.chemthunder.sarcous.core.block.entity.FanBlockEntity;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 import xyz.chemthunder.sarcous.core.util.interfaces.Ponderable;
+import xyz.chemthunder.sarcous.core.util.interfaces.TierHolder;
 
 import java.util.List;
 
@@ -25,7 +26,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 /**
  * @author Chemthunder
  */
-public class FanBlock extends BaseEntityBlock implements Ponderable {
+public class FanBlock extends BaseEntityBlock implements Ponderable, TierHolder {
     private final EnergyTier tier;
 
     public FanBlock(Properties properties, EnergyTier energyTier) {
@@ -88,6 +89,10 @@ public class FanBlock extends BaseEntityBlock implements Ponderable {
                 Component.literal("Cleans the hosted chunk of pollution,"),
                 Component.literal("as well as pushing dropped items.")
         );
+    }
+
+    public EnergyTier tier() {
+        return this.tier;
     }
 }
 

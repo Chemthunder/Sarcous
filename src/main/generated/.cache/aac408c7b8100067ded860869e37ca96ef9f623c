@@ -1,5 +1,6 @@
 // 1.21.11	-999999999-01-01T00:00:00	Sarcous/Block Loot Tables
 95ce4bb15aac8d91b6fde75fbbb3a16aba40233b data/sarcous/loot_table/blocks/ashtray.json
+da6ecc424deb646d7b82875ff3b62f2f5cbfeef1 data/sarcous/loot_table/blocks/coalburning_extruder.json
 4936a4aadd9a5152c839385a1e41074c5c612366 data/sarcous/loot_table/blocks/coalburning_harvester.json
 c3d2df0a776220dfe583ed27ac43e92a908022e9 data/sarcous/loot_table/blocks/coalburning_stockpile.json
 b9cbe81ce33ce73d8f2deff1104d401e89700561 data/sarcous/loot_table/blocks/cut_sarkite_block.json
