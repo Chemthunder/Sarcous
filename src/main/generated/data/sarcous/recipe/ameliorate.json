@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "c": "#minecraft:coals",
+    "g": "minecraft:gunpowder",
+    "r": "sarcous:raw_sarkite_nugget",
+    "s": "minecraft:slime_ball"
+  },
+  "pattern": [
+    "sc",
+    "rg"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sarcous:ameliorate"
+  }
+}

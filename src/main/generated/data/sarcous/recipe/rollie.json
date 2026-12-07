@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "g": "minecraft:gunpowder",
+    "l": "sarcous:coal_lump",
+    "p": "minecraft:paper",
+    "r": "minecraft:red_dye"
+  },
+  "pattern": [
+    " pl",
+    " rp",
+    "g  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sarcous:rollie"
+  }
+}

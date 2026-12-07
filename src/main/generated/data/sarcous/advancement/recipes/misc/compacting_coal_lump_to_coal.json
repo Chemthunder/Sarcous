@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sarcous:compacting_coal_lump_to_coal"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "obtain_compact_coal_lump": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:coal_lump"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "obtain_compact_coal_lump"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sarcous:compacting_coal_lump_to_coal"
+    ]
+  }
+}

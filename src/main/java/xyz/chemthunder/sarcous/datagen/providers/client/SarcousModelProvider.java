@@ -29,6 +29,8 @@ public class SarcousModelProvider extends FabricModelProvider {
         blockStateModelGenerator.createTrivialCube(SarcousBlocks.IRON_DEPOSIT);
         blockStateModelGenerator.createTrivialCube(SarcousBlocks.COPPER_DEPOSIT);
 
+        blockStateModelGenerator.createTrivialCube(SarcousBlocks.SPLITTER);
+
         blockStateModelGenerator.family(SarcousBlocks.DUSTSHALE)
                 .stairs(SarcousBlocks.DUSTSHALE_STAIRS)
                 .slab(SarcousBlocks.DUSTSHALE_SLAB)
@@ -44,10 +46,7 @@ public class SarcousModelProvider extends FabricModelProvider {
                 .slab(SarcousBlocks.DUSTSHALE_TILE_SLAB)
                 .wall(SarcousBlocks.DUSTSHALE_TILE_WALL);
 
-        blockStateModelGenerator.family(SarcousBlocks.RAW_SARKITE_BLOCK)
-                .stairs(SarcousBlocks.RAW_SARKITE_STAIRS)
-                .slab(SarcousBlocks.RAW_SARKITE_SLAB)
-                .wall(SarcousBlocks.RAW_SARKITE_WALL);
+        blockStateModelGenerator.createTrivialCube(SarcousBlocks.RAW_SARKITE_BLOCK);
 
         blockStateModelGenerator.family(SarcousBlocks.SARKITE_BLOCK)
                 .stairs(SarcousBlocks.SARKITE_STAIRS)
@@ -96,13 +95,12 @@ public class SarcousModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(SarcousItems.SARKITE_NUGGET, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(SarcousItems.SARKITE_INGOT, ModelTemplates.FLAT_ITEM);
 
-        itemModelGenerator.generateFlatItem(SarcousItems.COLLECTORS_CARVER, ModelTemplates.FLAT_HANDHELD_ITEM);
-
         itemModelGenerator.generateFlatItem(SarcousItems.AMELIORATE, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(SarcousItems.ASHTRAY, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerator.generateFlatItem(SarcousItems.GEOLOCATOR, ModelTemplates.FLAT_ITEM);
+
         itemModelGenerator.generateFlatItem(SarcousItems.WRENCH, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerator.generateFlatItem(SarcousItems.OPERATOR_WRENCH, SarcousItems.WRENCH, ModelTemplates.FLAT_HANDHELD_ITEM);
 

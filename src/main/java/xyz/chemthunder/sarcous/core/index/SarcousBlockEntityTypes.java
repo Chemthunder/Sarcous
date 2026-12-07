@@ -37,6 +37,11 @@ public interface SarcousBlockEntityTypes {
             SarcousBlocks.PIPE
     ));
 
+    BlockEntityType<SplitterBlockEntity> SPLITTER = plugin.register("splitter", FabricBlockEntityTypeBuilder.create(
+            SplitterBlockEntity::new,
+            SarcousBlocks.SPLITTER
+    ));
+
     static void init() {}
 
     @Environment(EnvType.CLIENT)

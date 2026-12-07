@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sarcous:compacting_redstone_speck_to_redstone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "obtain_compact_redstone_speck": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:redstone_speck"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "obtain_compact_redstone_speck"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sarcous:compacting_redstone_speck_to_redstone"
+    ]
+  }
+}

@@ -22,9 +22,6 @@ b7d9c396ded0ed0274fadda57ab350a9e0db76dd data/sarcous/loot_table/blocks/dustshal
 17390c5e16058894e257f47f8c9766df710171a0 data/sarcous/loot_table/blocks/metallic_generator.json
 a0a3ddae5b236d3f385547a6889582a8e6e9c5ce data/sarcous/loot_table/blocks/pipe.json
 305db876a7e61c06c485dda2deeaf4de40847b03 data/sarcous/loot_table/blocks/raw_sarkite_block.json
-b3cf137e55a5d018b444e6e4a5b5a0af5a039f5e data/sarcous/loot_table/blocks/raw_sarkite_slab.json
-32df4340bf5a71243a066a67fe9bcf8d7327c3a6 data/sarcous/loot_table/blocks/raw_sarkite_stairs.json
-b8dcad3549cf7135fb0303c2097bec638593825f data/sarcous/loot_table/blocks/raw_sarkite_wall.json
 dd344ac214aee9ba264e7c7662960c46e9dc07da data/sarcous/loot_table/blocks/sarkite_bars.json
 47d2ff961f4f2565133954212cd354a49adb7c1f data/sarcous/loot_table/blocks/sarkite_block.json
 412ba88666f30ffc9e1827dd4fcea5a28ef49a9b data/sarcous/loot_table/blocks/sarkite_chain.json
@@ -38,3 +35,4 @@ fc5c02567a526bda0131fc2f2c469e88b3b106bb data/sarcous/loot_table/blocks/schist.j
 812b02676e01c889f0fdc1f8541e434592b47e7a data/sarcous/loot_table/blocks/schist_slab.json
 30a7b7af27ec4cac9d8d2580be470936bc64f139 data/sarcous/loot_table/blocks/schist_stairs.json
 5e8c25d82f4bbee24e61410cc55296713f264653 data/sarcous/loot_table/blocks/schist_wall.json
+033118c3eed6b3be2359e5f061a7facd66bff4b6 data/sarcous/loot_table/blocks/splitter.json

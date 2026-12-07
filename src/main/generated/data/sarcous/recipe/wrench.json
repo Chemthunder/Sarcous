@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "n": "minecraft:iron_nugget",
+    "r": "minecraft:coal"
+  },
+  "pattern": [
+    " nI",
+    " rI",
+    "r  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sarcous:wrench"
+  }
+}

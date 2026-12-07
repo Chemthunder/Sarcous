@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "sarcous:block/raw_sarkite_block",
-    "side": "sarcous:block/raw_sarkite_block",
-    "top": "sarcous:block/raw_sarkite_block"
-  }
-}

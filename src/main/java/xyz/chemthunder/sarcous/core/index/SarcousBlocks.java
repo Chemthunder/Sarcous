@@ -38,6 +38,12 @@ public interface SarcousBlocks {
                     .noOcclusion()
     );
 
+    Block SPLITTER = plugin.registerWithItem("splitter",
+            SplitterBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                    .sound(SoundType.IRON)
+    );
+
     // Dustshale
     Block SARKITE_DEPOSIT = plugin.registerWithItem("sarkite_deposit",
             Block::new,
@@ -220,24 +226,6 @@ public interface SarcousBlocks {
     Block RAW_SARKITE_BLOCK = plugin.registerWithItem("raw_sarkite_block",
             Block::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK)
-                    .sound(SoundType.IRON)
-    );
-
-    Block RAW_SARKITE_SLAB = plugin.registerWithItem("raw_sarkite_slab",
-            SlabBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK)
-                    .sound(SoundType.IRON)
-    );
-
-    Block RAW_SARKITE_STAIRS = plugin.registerWithItem("raw_sarkite_stairs",
-            (properties -> new StairBlock(RAW_SARKITE_BLOCK.defaultBlockState(), properties)),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_TILE_STAIRS)
-                    .sound(SoundType.IRON)
-    );
-
-    Block RAW_SARKITE_WALL = plugin.registerWithItem("raw_sarkite_wall",
-            WallBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_TILE_WALL)
                     .sound(SoundType.IRON)
     );
 

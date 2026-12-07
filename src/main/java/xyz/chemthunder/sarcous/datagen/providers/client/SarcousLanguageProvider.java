@@ -22,7 +22,6 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
     }
 
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
-        translationBuilder.add(SarcousItems.COLLECTORS_CARVER, "Collector's Carver");
         translationBuilder.add(SarcousItems.ROLLIE, "Rollie");
         translationBuilder.add(SarcousItems.ASHTRAY, "Ashtray");
         translationBuilder.add(SarcousItems.GEOLOCATOR, "Geolocator");
@@ -31,8 +30,9 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(SarcousItems.OPERATOR_WRENCH, "Operator Wrench");
 
         translationBuilder.add(SarcousItems.RAW_SARKITE, "Raw Sarkite");
-        translationBuilder.add(SarcousItems.SARKITE_NUGGET, "Sarkite Nugget");
+        translationBuilder.add(SarcousItems.RAW_SARKITE_NUGGET, "Raw Sarkite Nugget");
         translationBuilder.add(SarcousItems.SARKITE_INGOT, "Sarkite Ingot");
+        translationBuilder.add(SarcousItems.SARKITE_NUGGET, "Sarkite Nugget");
 
         translationBuilder.add(SarcousItems.COAL_LUMP, "Coal Lump");
         translationBuilder.add(SarcousItems.LAPIS_CHUNK, "Lapis Chunk");
@@ -70,9 +70,6 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(SarcousBlocks.SCHIST_WALL, "Schist Wall");
 
         translationBuilder.add(SarcousBlocks.RAW_SARKITE_BLOCK, "Block of Raw Sarkite");
-        translationBuilder.add(SarcousBlocks.RAW_SARKITE_SLAB, "Raw Sarkite Slab");
-        translationBuilder.add(SarcousBlocks.RAW_SARKITE_STAIRS, "Raw Sarkite Stairs");
-        translationBuilder.add(SarcousBlocks.RAW_SARKITE_WALL, "Raw Sarkite Wall");
 
         translationBuilder.add(SarcousBlocks.SARKITE_BLOCK, "Block of Sarkite");
         translationBuilder.add(SarcousBlocks.SARKITE_SLAB, "Sarkite Slab");

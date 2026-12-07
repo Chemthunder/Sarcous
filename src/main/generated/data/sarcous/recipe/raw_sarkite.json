@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "sarcous:raw_sarkite_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "sarcous:raw_sarkite"
+  }
+}

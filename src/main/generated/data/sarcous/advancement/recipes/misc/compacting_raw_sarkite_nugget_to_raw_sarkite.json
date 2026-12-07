@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sarcous:compacting_raw_sarkite_nugget_to_raw_sarkite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "obtain_compact_raw_sarkite_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:raw_sarkite_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "obtain_compact_raw_sarkite_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sarcous:compacting_raw_sarkite_nugget_to_raw_sarkite"
+    ]
+  }
+}

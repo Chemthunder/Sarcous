@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sarcous:compacting_raw_copper_nugget_to_raw_copper"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "obtain_compact_raw_copper_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:raw_copper_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "obtain_compact_raw_copper_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sarcous:compacting_raw_copper_nugget_to_raw_copper"
+    ]
+  }
+}

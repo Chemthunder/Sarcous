@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_sarkite_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:raw_sarkite_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sarcous:raw_sarkite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_sarkite_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sarcous:raw_sarkite"
+    ]
+  }
+}

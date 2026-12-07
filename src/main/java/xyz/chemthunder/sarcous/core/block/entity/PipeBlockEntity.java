@@ -36,8 +36,7 @@ public class PipeBlockEntity extends BlockEntity {
                 if (this.isSource(level, blockPos, blockState) && !this.hasAttached(SarcousAttachmentTypes.FUEL)) {
                     this.setChanged();
                 }
-
-            } else if (nextPipeState.hasProperty(EnergyTier.PROPERTY) && this.hasAttached(SarcousAttachmentTypes.FUEL)) {
+            } else if ((nextPipeState.hasProperty(EnergyTier.PROPERTY) || nextPipeState.is(SarcousBlocks.SPLITTER)) && this.hasAttached(SarcousAttachmentTypes.FUEL)) {
                 if (level.getBlockEntity(nextPipePos) != null) {
                     BlockEntity be = level.getBlockEntity(nextPipePos);
 
@@ -59,7 +58,7 @@ public class PipeBlockEntity extends BlockEntity {
 
         BlockEntity source = level.getBlockEntity(sourcePos);
 
-        if (source != null && !level.getBlockState(sourcePos).is(SarcousBlocks.PIPE)) {
+        if (source != null && !level.getBlockState(sourcePos).is(SarcousBlocks.PIPE) && !level.getBlockState(sourcePos).is(SarcousBlocks.SPLITTER)) {
             if (source.hasAttached(SarcousAttachmentTypes.FUEL)) {
                 int fuel = source.getAttachedOrCreate(SarcousAttachmentTypes.FUEL);
 

@@ -11,7 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "sarcous:raw_sarkite_wall"
+          "name": "sarcous:splitter"
         }
       ],
       "rolls": 1.0

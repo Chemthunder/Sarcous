@@ -10,6 +10,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.DispenserMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
@@ -50,7 +51,7 @@ public class GeneratorBlockEntity extends BaseContainerBlockEntity {
                         0.25F
                 );
 
-                level.addDestroyBlockEffect(blockPos, blockState);
+                level.addDestroyBlockEffect(blockPos, Blocks.COAL_BLOCK.defaultBlockState());
             }
         }
     }

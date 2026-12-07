@@ -41,10 +41,10 @@ public interface SarcousItems {
 
     Item REDSTONE_SPECK = plugin.register("redstone_speck", Item::new, new Item.Properties());
 
-    Item COLLECTORS_CARVER = plugin.register("collectors_carver", CollectorsCarverItem::new, new Item.Properties()
-            .stacksTo(1)
-            .attributes(CollectorsCarverItem.attributes())
-    );
+//    Item COLLECTORS_CARVER = plugin.register("collectors_carver", CollectorsCarverItem::new, new Item.Properties()
+//            .stacksTo(1)
+//            .attributes(CollectorsCarverItem.attributes())
+//    );
 
     Item AMELIORATE = plugin.register("ameliorate", AmeliorateItem::new, new Item.Properties()
             .stacksTo(16)

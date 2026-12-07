@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sarkite_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:raw_sarkite_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "sarcous:ameliorate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sarkite_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "sarcous:ameliorate"
+    ]
+  }
+}

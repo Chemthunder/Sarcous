@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "d": "sarcous:dustshale",
+    "s": "sarcous:sarkite_ingot"
+  },
+  "pattern": [
+    " d ",
+    "dsd",
+    " d "
+  ],
+  "result": {
+    "count": 1,
+    "id": "sarcous:geolocator"
+  }
+}
