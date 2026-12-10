@@ -33,6 +33,11 @@ public class SarcousBlockTagProvider extends FabricTagProvider.BlockTagProvider 
         this.valueLookupBuilder(SarcousBlockTags.OVERCLOCKABLE)
                 .add(Blocks.HOPPER);
 
+        this.valueLookupBuilder(SarcousBlockTags.PIPE_ACCESSORS)
+                .add(SarcousBlocks.SPLITTER)
+                .add(SarcousBlocks.BATTERY)
+                .setReplace(false);
+
         for (Block block : SarcousBlocks.HARVESTERS.values()) {
             this.valueLookupBuilder(SarcousBlockTags.OVERCLOCKABLE)
                     .add(block)
@@ -40,6 +45,12 @@ public class SarcousBlockTagProvider extends FabricTagProvider.BlockTagProvider 
         }
 
         for (Block block : SarcousBlocks.FANS.values()) {
+            this.valueLookupBuilder(SarcousBlockTags.OVERCLOCKABLE)
+                    .add(block)
+                    .setReplace(false);
+        }
+
+        for (Block block : SarcousBlocks.EXTRUDERS.values()) {
             this.valueLookupBuilder(SarcousBlockTags.OVERCLOCKABLE)
                     .add(block)
                     .setReplace(false);

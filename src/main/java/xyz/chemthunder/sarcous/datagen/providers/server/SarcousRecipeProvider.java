@@ -15,6 +15,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
 import xyz.chemthunder.sarcous.core.index.SarcousItems;
+import xyz.chemthunder.sarcous.core.util.EnergyTier;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -148,6 +149,8 @@ public class SarcousRecipeProvider extends FabricRecipeProvider {
                                 has(SarcousBlocks.RUBBER_BLOCK)
                         )
                         .save(exporter);
+
+                loadMachineRecipes(this, exporter);
             }
 
             private void compactToBase(Item result, Item compactTarget) {
@@ -168,6 +171,36 @@ public class SarcousRecipeProvider extends FabricRecipeProvider {
                 return BuiltInRegistries.ITEM.getKey(item).getPath();
             }
         };
+    }
+
+    private static void loadMachineRecipes(RecipeProvider provider, RecipeOutput exporter) {
+        provider.shaped(RecipeCategory.BUILDING_BLOCKS, SarcousBlocks.STOCKPILES.get(EnergyTier.COALBURNER))
+                .pattern("crc")
+                .pattern("/c/")
+                .pattern("/i/")
+                .define('c', Items.COPPER_INGOT)
+                .define('/', SarcousItems.RUBBER)
+                .define('r', Items.REPEATER)
+                .define('i', Items.IRON_INGOT)
+                .unlockedBy(
+                        "has_rubber",
+                        provider.has(SarcousItems.RUBBER)
+                )
+                .save(exporter);
+
+        provider.shaped(RecipeCategory.BUILDING_BLOCKS, SarcousBlocks.HARVESTERS.get(EnergyTier.COALBURNER))
+                .pattern("ici")
+                .pattern("/p/")
+                .pattern("i/i")
+                .define('i', Items.IRON_INGOT)
+                .define('p', Items.COMPARATOR)
+                .define('/', SarcousItems.RUBBER)
+                .define('c', Items.COPPER_INGOT)
+                .unlockedBy(
+                        "has_rubber",
+                        provider.has(SarcousItems.RUBBER)
+                )
+                .save(exporter);
     }
 
     public String getName() {

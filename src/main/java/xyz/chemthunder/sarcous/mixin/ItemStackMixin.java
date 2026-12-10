@@ -1,5 +1,6 @@
 package xyz.chemthunder.sarcous.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.world.entity.Entity;
@@ -12,6 +13,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import xyz.chemthunder.sarcous.core.index.SarcousDataComponentTypes;
 import xyz.chemthunder.sarcous.core.util.ExtruderUtil;
 
 /**
@@ -43,5 +45,15 @@ public abstract class ItemStackMixin {
         this.entityRepresentation = entity;
 
         ExtruderUtil.tick((ItemStack) (Object) this);
+    }
+
+    @ModifyReturnValue(method = "hasFoil", at = @At(value = "RETURN"))
+    private boolean sarcous$tooltipHoldersHaveFoil(boolean original) {
+        ItemStack stack = (ItemStack) (Object) this;
+
+        if (stack.has(SarcousDataComponentTypes.SAVED_TARGETS)) {
+            return true;
+        }
+        return original;
     }
 }

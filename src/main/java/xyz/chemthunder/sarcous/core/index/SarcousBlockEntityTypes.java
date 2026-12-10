@@ -27,6 +27,10 @@ public interface SarcousBlockEntityTypes {
             ExtruderBlockEntity::new
     ).addBlocks(SarcousBlocks.EXTRUDERS.values()).build());
 
+    BlockEntityType<ShrivelBlockEntity> SHRIVEL = plugin.register("shrivel", FabricBlockEntityTypeBuilder.create(
+            ShrivelBlockEntity::new
+    ).addBlocks(SarcousBlocks.SHRIVELS.values()).build());
+
     // Misc
     BlockEntityType<FanBlockEntity> FAN = plugin.register("fan", FabricBlockEntityTypeBuilder.create(
             FanBlockEntity::new
@@ -44,6 +48,11 @@ public interface SarcousBlockEntityTypes {
     BlockEntityType<SplitterBlockEntity> SPLITTER = plugin.register("splitter", FabricBlockEntityTypeBuilder.create(
             SplitterBlockEntity::new,
             SarcousBlocks.SPLITTER
+    ));
+
+    BlockEntityType<BatteryBlockEntity> BATTERY = plugin.register("battery", FabricBlockEntityTypeBuilder.create(
+            BatteryBlockEntity::new,
+            SarcousBlocks.BATTERY
     ));
 
     static void init() {}

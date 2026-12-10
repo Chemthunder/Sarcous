@@ -35,8 +35,12 @@ public class MeltedResinInteractionEvent implements BlockEvents.UseItemOnCallbac
                     1,
                     new Random().nextFloat(0.3F, 0.9F)
             );
+
+            player.swing(interactionHand);
+            return InteractionResult.SUCCESS;
         }
 
         return null;
     }
 }
+

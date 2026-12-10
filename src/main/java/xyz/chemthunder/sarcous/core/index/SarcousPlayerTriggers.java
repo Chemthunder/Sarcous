@@ -13,6 +13,7 @@ public interface SarcousPlayerTriggers {
     PlayerTrigger FULL_SMOKE = plugin.register("full_smoke", new PlayerTrigger());
     PlayerTrigger PING = plugin.register("geolocator_ping", new PlayerTrigger());
     PlayerTrigger POLLUTED_CHUNK = plugin.register("polluted_chunk", new PlayerTrigger());
+    PlayerTrigger TRIGGER_DEADBOLT = plugin.register("trigger_deadbolt", new PlayerTrigger());
 
     static void init() {}
 }

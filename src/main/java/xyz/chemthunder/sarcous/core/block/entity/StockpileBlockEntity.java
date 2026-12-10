@@ -30,9 +30,9 @@ public class StockpileBlockEntity extends PoweredBlockEntity {
 
     public void tick(Level level, BlockPos pos, BlockState state) {
         if (this.isPowered()) {
-            AABB detect = new AABB(pos).inflate(4);
-
             this.tickPowerConsumption();
+
+            AABB detect = new AABB(pos).inflate(4);
 
             List<ItemEntity> droppedItems = new ArrayList<>(level.getEntitiesOfClass(ItemEntity.class, detect));
             List<ItemEntity> filtered = new ArrayList<>(droppedItems);

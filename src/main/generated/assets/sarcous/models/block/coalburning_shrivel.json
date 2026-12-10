@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "sarcous:block/coalburning_shrivel_bottom",
+    "side": "sarcous:block/coalburning_shrivel_side",
+    "top": "sarcous:block/coalburning_shrivel_top"
+  }
+}

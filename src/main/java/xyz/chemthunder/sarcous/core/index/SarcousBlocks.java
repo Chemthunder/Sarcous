@@ -25,7 +25,8 @@ public interface SarcousBlocks {
 
     Map<EnergyTier, Block> STOCKPILES = registerTiered("stockpile", StockpileBlock::new);
     Map<EnergyTier, Block> HARVESTERS = registerTiered("harvester", HarvesterBlock::new);
-    Map<EnergyTier, Block> EXTRUDERS = registerTiered("extruder", ExtruderBlock::new, false);
+    Map<EnergyTier, Block> EXTRUDERS = registerTiered("extruder", ExtruderBlock::new);
+    Map<EnergyTier, Block> SHRIVELS = registerTiered("shrivel", ShrivelBlock::new);
 
     Map<EnergyTier, Block> FANS = registerTiered("fan", FanBlock::new, true);
     Map<EnergyTier, Block> GENERATORS = registerTiered("generator", GeneratorBlock::new, true);
@@ -41,6 +42,12 @@ public interface SarcousBlocks {
 
     Block SPLITTER = plugin.registerWithItem("splitter",
             SplitterBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                    .sound(SoundType.IRON)
+    );
+
+    Block BATTERY = plugin.registerWithItem("battery",
+            BatteryBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
                     .sound(SoundType.IRON)
     );

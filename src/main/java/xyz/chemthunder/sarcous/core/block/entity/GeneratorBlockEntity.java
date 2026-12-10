@@ -33,7 +33,7 @@ public class GeneratorBlockEntity extends BaseContainerBlockEntity {
     }
 
     public void tick(Level level, BlockPos blockPos, BlockState blockState) {
-        if (level.getGameTime() % 20 == 0) {
+        if (level.getGameTime() % 20 == 0 && !this.hasAttached(SarcousAttachmentTypes.LOCKED)) {
             if (!this.isEmpty()) {
                 for (ItemStack stack : this) {
                     if (FuelInputCollector.isAcceptable(stack.getItem())) {

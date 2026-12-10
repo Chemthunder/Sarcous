@@ -1,5 +1,5 @@
 {
-  "parent": "sarcous:root",
+  "parent": "sarcous:coalburning_machinery",
   "criteria": {
     "e": {
       "trigger": "sarcous:full_smoke"

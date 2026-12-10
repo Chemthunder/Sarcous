@@ -2,6 +2,7 @@ package xyz.chemthunder.sarcous.core.block.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -10,6 +11,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousBlockEntityTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
+import xyz.chemthunder.sarcous.core.index.tag.SarcousBlockTags;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 
 /**
@@ -26,18 +28,20 @@ public class PipeBlockEntity extends BlockEntity {
 
         if (level.getDayTime() % 5 == 0) {
             if (nextPipeState.is(SarcousBlocks.PIPE) && level.getBlockEntity(nextPipePos) instanceof PipeBlockEntity nextPipe) {
-                if (this.hasAttached(SarcousAttachmentTypes.FUEL) && !nextPipe.hasAttached(SarcousAttachmentTypes.FUEL)) {
-                    nextPipe.setAttached(SarcousAttachmentTypes.FUEL, this.getAttachedOrCreate(SarcousAttachmentTypes.FUEL));
-                    this.removeAttached(SarcousAttachmentTypes.FUEL);
+                if (nextPipeState.getValue(BlockStateProperties.FACING) == blockState.getValue(BlockStateProperties.FACING)) {
+                    if (this.hasAttached(SarcousAttachmentTypes.FUEL) && !nextPipe.hasAttached(SarcousAttachmentTypes.FUEL)) {
+                        nextPipe.setAttached(SarcousAttachmentTypes.FUEL, this.getAttachedOrCreate(SarcousAttachmentTypes.FUEL));
+                        this.removeAttached(SarcousAttachmentTypes.FUEL);
 
-                    this.setChanged();
-                    return;
-                }
+                        this.setChanged();
+                        return;
+                    }
 
-                if (this.isSource(level, blockPos, blockState) && !this.hasAttached(SarcousAttachmentTypes.FUEL)) {
-                    this.setChanged();
+                    if (this.isSource(level, blockPos, blockState) && !this.hasAttached(SarcousAttachmentTypes.FUEL)) {
+                        this.setChanged();
+                    }
                 }
-            } else if ((nextPipeState.hasProperty(EnergyTier.PROPERTY) || nextPipeState.is(SarcousBlocks.SPLITTER)) && this.hasAttached(SarcousAttachmentTypes.FUEL)) {
+            } else if ((nextPipeState.hasProperty(EnergyTier.PROPERTY) || nextPipeState.is(SarcousBlockTags.PIPE_ACCESSORS)) && this.hasAttached(SarcousAttachmentTypes.FUEL)) {
                 if (level.getBlockEntity(nextPipePos) != null) {
                     BlockEntity be = level.getBlockEntity(nextPipePos);
 
@@ -52,24 +56,27 @@ public class PipeBlockEntity extends BlockEntity {
             }
         }
 
-        level.addParticle(
-                ParticleTypes.END_ROD,
-                nextPipePos.getCenter().x,
-                nextPipePos.getCenter().y,
-                nextPipePos.getCenter().z,
-                0,
-                0,
-                0
-        );
+        if (level.getBlockState(nextPipePos).isAir()) {
+            level.addParticle(
+                    new DustParticleOptions(0xFF03fc39, 1.2F),
+                    nextPipePos.getCenter().x,
+                    nextPipePos.getCenter().y,
+                    nextPipePos.getCenter().z,
+                    0,
+                    0,
+                    0
+            );
+        }
     }
 
     private boolean isSource(Level level, BlockPos blockPos, BlockState blockState) {
         Direction sourcedDirection = blockState.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH).getOpposite();
         BlockPos sourcePos = blockPos.relative(sourcedDirection);
+        BlockState sourceState = level.getBlockState(sourcePos);
 
         BlockEntity source = level.getBlockEntity(sourcePos);
 
-        if (source != null && !level.getBlockState(sourcePos).is(SarcousBlocks.PIPE) && !level.getBlockState(sourcePos).is(SarcousBlocks.SPLITTER)) {
+        if (source != null && !sourceState.is(SarcousBlocks.PIPE) && !sourceState.is(SarcousBlockTags.PIPE_ACCESSORS)) {
             if (source.hasAttached(SarcousAttachmentTypes.FUEL)) {
                 int fuel = source.getAttachedOrCreate(SarcousAttachmentTypes.FUEL);
 

@@ -15,10 +15,8 @@ import xyz.chemthunder.sarcous.core.util.MachineryUtil;
  * @author Chemthunder
  */
 public abstract class PoweredBlockEntity extends BlockEntity {
-    private int fuel = 0;
-
     protected int delayRerouteTime = 20;
-    private int delay = delayRerouteTime;
+    protected int delay = delayRerouteTime;
 
     public PoweredBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -31,23 +29,25 @@ public abstract class PoweredBlockEntity extends BlockEntity {
 
         int f = this.getAttachedOrCreate(SarcousAttachmentTypes.FUEL);
 
-        if (this.delay > 0) {
-            this.delay--;
-            if (this.delay <= 0) {
-                this.delay = this.delayRerouteTime;
+        if (!this.isLocked()) {
+            if (this.delay > 0) {
+                this.delay--;
+                if (this.delay <= 0) {
+                    this.delay = this.delayRerouteTime;
 
-                if (!MachineryUtil.isInf(this)) {
-                    this.setAttached(SarcousAttachmentTypes.FUEL, f - 1);
-                }
-
-                if (this.level != null) {
-                    if (this.getBlockState().getValue(EnergyTier.PROPERTY) == EnergyTier.COALBURNER) {
-                        MachineryUtil.pollute(worldPosition, level);
+                    if (!MachineryUtil.isInf(this)) {
+                        this.setAttached(SarcousAttachmentTypes.FUEL, f - 1);
                     }
-                }
 
-                this.finishTick();
-                this.setChanged();
+                    if (this.level != null) {
+                        if (this.getBlockState().getValue(EnergyTier.PROPERTY) == EnergyTier.COALBURNER) {
+                            MachineryUtil.pollute(worldPosition, level);
+                        }
+                    }
+
+                    this.finishTick();
+                    this.setChanged();
+                }
             }
         }
 
@@ -72,6 +72,10 @@ public abstract class PoweredBlockEntity extends BlockEntity {
 
     public void finishTick() {}
 
+    public boolean isLocked() {
+        return this.getAttachedOrElse(SarcousAttachmentTypes.LOCKED, false);
+    }
+
     protected void loadAdditional(ValueInput view) {
         this.delay = view.getIntOr("Delay", this.delayRerouteTime);
     }
@@ -84,12 +88,10 @@ public abstract class PoweredBlockEntity extends BlockEntity {
         return this.getAttachedOrCreate(SarcousAttachmentTypes.FUEL);
     }
 
-    public void incrementFuel() {
-        int i = this.getAttachedOrCreate(SarcousAttachmentTypes.FUEL);
-        this.setAttached(SarcousAttachmentTypes.FUEL, i + 1);
-    }
-
     public boolean isPowered() {
+        if (this.isLocked()) {
+            return false;
+        }
         return this.getAttachedOrCreate(SarcousAttachmentTypes.FUEL) > 0;
     }
 }

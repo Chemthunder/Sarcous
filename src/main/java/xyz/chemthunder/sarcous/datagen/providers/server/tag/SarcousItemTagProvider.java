@@ -26,6 +26,10 @@ public class SarcousItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(Items.LAVA_BUCKET)
                 .setReplace(false);
 
+        this.valueLookupBuilder(SarcousItemTags.DATA_HOLDERS)
+                .add(Items.NAME_TAG)
+                .setReplace(false);
+
         this.builder(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("connectiblechains", "caternary_items")))
                 .addOptional(ResourceKey.create(Registries.ITEM, SarcousBlocks.plugin.getId(SarcousBlocks.SARKITE_CHAIN)))
                 .setReplace(false);

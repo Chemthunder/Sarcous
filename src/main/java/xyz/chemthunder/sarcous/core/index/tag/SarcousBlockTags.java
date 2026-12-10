@@ -14,4 +14,5 @@ public interface SarcousBlockTags {
 
     TagKey<Block> DEPOSITS = tag.register("deposits");
     TagKey<Block> OVERCLOCKABLE = tag.register("overclockable");
+    TagKey<Block> PIPE_ACCESSORS = tag.register("pipe_accessors");
 }

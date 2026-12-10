@@ -84,7 +84,7 @@ public class FanBlock extends BaseEntityBlock implements Ponderable, TierHolder 
         });
     }
 
-    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level world, Player viewer) {
+    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level level, Player viewer) {
         return List.of(
                 Component.literal("Cleans the hosted chunk of pollution,"),
                 Component.literal("as well as pushing dropped items.")

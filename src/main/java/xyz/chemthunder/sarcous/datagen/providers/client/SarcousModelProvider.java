@@ -30,6 +30,7 @@ public class SarcousModelProvider extends FabricModelProvider {
         blockStateModelGenerator.createTrivialCube(SarcousBlocks.COPPER_DEPOSIT);
 
         blockStateModelGenerator.createTrivialCube(SarcousBlocks.SPLITTER);
+        blockStateModelGenerator.createTrivialCube(SarcousBlocks.BATTERY);
 
         blockStateModelGenerator.family(SarcousBlocks.DUSTSHALE)
                 .stairs(SarcousBlocks.DUSTSHALE_STAIRS)
@@ -90,6 +91,7 @@ public class SarcousModelProvider extends FabricModelProvider {
         SarcousBlocks.STOCKPILES.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
         SarcousBlocks.EXTRUDERS.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
         SarcousBlocks.GENERATORS.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
+        SarcousBlocks.SHRIVELS.forEach((tier, block) -> blockStateModelGenerator.createTrivialBlock(block, TexturedModel.CUBE_TOP_BOTTOM));
     }
 
     public void generateItemModels(ItemModelGenerators itemModelGenerator) {
@@ -119,23 +121,9 @@ public class SarcousModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(SarcousItems.RAW_IRON_NUGGET, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(SarcousItems.REDSTONE_SPECK, ModelTemplates.FLAT_ITEM);
 
+        itemModelGenerator.generateFlatItem(SarcousItems.DEADBOLT, ModelTemplates.FLAT_ITEM);
+
         generateRollie(itemModelGenerator);
-    }
-
-    private void generateGenerator(BlockModelGenerators generator, Block block) {
-        Identifier id = ModelLocationUtils.getModelLocation(block);
-
-        ModelTemplates.CUBE_BOTTOM_TOP.create(
-                id,
-                TextureMapping.cubeBottomTop(block),
-                generator.modelOutput
-        );
-
-        ModelTemplates.CUBE_BOTTOM_TOP.create(
-                id.withPath(s -> s + "_firing"),
-                TextureMapping.cubeBottomTop(block),
-                generator.modelOutput
-        );
     }
 
     private void generateRotationsViaFacing(BlockModelGenerators generator, Block block, boolean generateModel) {

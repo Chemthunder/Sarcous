@@ -1,0 +1,23 @@
+{
+  "parent": "sarcous:coalburning_machinery",
+  "criteria": {
+    "e": {
+      "trigger": "sarcous:trigger_deadbolt"
+    }
+  },
+  "display": {
+    "description": "Trigger a Deadbolt.",
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "sarcous:deadbolt"
+    },
+    "title": "The Big Red Button"
+  },
+  "requirements": [
+    [
+      "e"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "sarcous:coalburning_machinery",
+  "criteria": {
+    "e": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:rubber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Obtain Rubber.",
+    "icon": {
+      "count": 1,
+      "id": "sarcous:rubber"
+    },
+    "title": "We have Slime Blocks at Home"
+  },
+  "requirements": [
+    [
+      "e"
+    ]
+  ]
+}

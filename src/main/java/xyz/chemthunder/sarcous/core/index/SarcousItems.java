@@ -72,6 +72,10 @@ public interface SarcousItems {
             .rarity(Rarity.EPIC)
     );
 
+    Item DEADBOLT = plugin.register("deadbolt", DeadboltItem::new, new Item.Properties()
+            .stacksTo(1)
+    );
+
     Item MELTED_RESIN = plugin.register("melted_resin", Item::new, new Item.Properties()
     );
 

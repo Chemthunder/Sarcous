@@ -83,7 +83,7 @@ public class HarvesterBlock extends BaseEntityBlock implements Ponderable, TierH
         });
     }
 
-    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level world, Player viewer) {
+    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level level, Player viewer) {
         return List.of(
                 Component.literal("Gradually mines nearby blocks,"),
                 Component.literal("extracting their resources among"),

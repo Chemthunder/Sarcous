@@ -55,87 +55,98 @@ public class ExtruderBlockEntity extends BaseContainerBlockEntity {
             this.setAttached(SarcousAttachmentTypes.FUEL, 0);
         }
 
-        int f = this.getAttachedOrCreate(SarcousAttachmentTypes.FUEL);
 
-        if (f > 0) {
-            if (this.delay > 0) {
-                this.delay--;
-                if (this.delay <= 0) {
-                    this.delay = this.delayRerouteTime;
+        if (!this.hasAttached(SarcousAttachmentTypes.LOCKED)) {
+            int f = this.getAttachedOrCreate(SarcousAttachmentTypes.FUEL);
 
-                    if (!MachineryUtil.isInf(this)) {
-                        this.setAttached(SarcousAttachmentTypes.FUEL, f - 9);
-                    }
+            if (f > 0) {
+                if (this.delay > 0) {
+                    this.delay--;
+                    if (this.delay <= 0) {
+                        this.delay = this.getAttachedOrElse(SarcousAttachmentTypes.OVERCLOCKED, false) ? this.delayRerouteTime / 2 : this.delayRerouteTime;
 
-                    if (this.level != null) {
-                        if (this.getBlockState().getValue(EnergyTier.PROPERTY) == EnergyTier.COALBURNER) {
-                            MachineryUtil.pollute(worldPosition, level);
+                        if (!MachineryUtil.isInf(this)) {
+                            int filledSlots = 0;
+
+                            for (ItemStack stack : this) {
+                                if (!stack.isEmpty()) {
+                                    filledSlots++;
+                                }
+                            }
+
+                            this.setAttached(SarcousAttachmentTypes.FUEL, f - filledSlots);
                         }
-                    }
 
-                    if (level instanceof ServerLevel serverLevel) {
-                        for (ItemStack stack : this) {
-                            if (this.smeltable(stack, serverLevel) || ExtruderOutputCollector.extrudable(stack.getItem())) {
-                                int ending = ExtruderOutputCollector.getPassReference(stack.getItem());
+                        if (this.level != null) {
+                            if (this.getBlockState().getValue(EnergyTier.PROPERTY) == EnergyTier.COALBURNER) {
+                                MachineryUtil.pollute(worldPosition, level);
+                            }
+                        }
 
-                                int cookLevel = stack.getOrDefault(SarcousDataComponentTypes.COOK_LEVEL, 0);
+                        if (level instanceof ServerLevel serverLevel) {
+                            for (ItemStack stack : this) {
+                                if (this.smeltable(stack, serverLevel) || ExtruderOutputCollector.extrudable(stack.getItem())) {
+                                    int ending = ExtruderOutputCollector.getPassReference(stack.getItem());
 
-                                if (cookLevel < ending) {
-                                    stack.set(SarcousDataComponentTypes.COOK_LEVEL, cookLevel + 1);
-                                } else {
-                                    if (stack.getCount() > 0) {
-                                        stack.remove(SarcousDataComponentTypes.COOK_LEVEL);
+                                    int cookLevel = stack.getOrDefault(SarcousDataComponentTypes.COOK_LEVEL, 0);
+
+                                    if (cookLevel < ending) {
+                                        stack.set(SarcousDataComponentTypes.COOK_LEVEL, cookLevel + 1);
+                                    } else {
+                                        if (stack.getCount() > 0) {
+                                            stack.remove(SarcousDataComponentTypes.COOK_LEVEL);
+                                        }
+
+                                        this.smelt(stack, serverLevel, blockPos);
                                     }
-
-                                    this.smelt(stack, serverLevel, blockPos);
                                 }
                             }
                         }
-                    }
 
-                    for (int i = 0; i < level.random.nextInt(4, 6); i++) {
-                        Random rand = new Random();
-                        float bound = 1.25F;
-                        Vec3 c = blockPos.getCenter();
+                        for (int i = 0; i < level.random.nextInt(4, 6); i++) {
+                            Random rand = new Random();
+                            float bound = 1.25F;
+                            Vec3 c = blockPos.getCenter();
 
-                        level.addParticle(
-                                ParticleTypes.FLAME,
-                                c.x + rand.nextFloat(-bound, bound),
-                                c.y + rand.nextFloat(-bound, bound),
-                                c.z + rand.nextFloat(-bound, bound),
-                                0,
-                                0,
-                                0
+                            level.addParticle(
+                                    ParticleTypes.FLAME,
+                                    c.x + rand.nextFloat(-bound, bound),
+                                    c.y + rand.nextFloat(-bound, bound),
+                                    c.z + rand.nextFloat(-bound, bound),
+                                    0,
+                                    0,
+                                    0
+                            );
+                        }
+
+                        level.playSound(
+                                null,
+                                blockPos.getCenter().x,
+                                blockPos.getCenter().y,
+                                blockPos.getCenter().z,
+                                SoundEvents.FURNACE_FIRE_CRACKLE,
+                                SoundSource.BLOCKS
                         );
+
+                        this.setChanged();
                     }
-
-                    level.playSound(
-                            null,
-                            blockPos.getCenter().x,
-                            blockPos.getCenter().y,
-                            blockPos.getCenter().z,
-                            SoundEvents.FURNACE_FIRE_CRACKLE,
-                            SoundSource.BLOCKS
-                    );
-
-                    this.setChanged();
                 }
-            }
 
-            if (this.level != null) {
-                BlockState state = level.getBlockState(worldPosition);
+                if (this.level != null) {
+                    BlockState state = level.getBlockState(worldPosition);
 
-                if (state.getValue(EnergyTier.PROPERTY) == EnergyTier.COALBURNER) {
-                    if (level.getBlockState(worldPosition.above()).propagatesSkylightDown()) {
-                        level.addParticle(
-                                ParticleTypes.LARGE_SMOKE,
-                                worldPosition.getCenter().x(),
-                                worldPosition.getCenter().y(),
-                                worldPosition.getCenter().z(),
-                                0,
-                                0.06F,
-                                0
-                        );
+                    if (state.getValue(EnergyTier.PROPERTY) == EnergyTier.COALBURNER) {
+                        if (level.getBlockState(worldPosition.above()).propagatesSkylightDown()) {
+                            level.addParticle(
+                                    ParticleTypes.LARGE_SMOKE,
+                                    worldPosition.getCenter().x(),
+                                    worldPosition.getCenter().y(),
+                                    worldPosition.getCenter().z(),
+                                    0,
+                                    0.06F,
+                                    0
+                            );
+                        }
                     }
                 }
             }

@@ -7,8 +7,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 import xyz.chemthunder.sarcous.core.util.blockEntity.PoweredBlockEntity;
+import xyz.chemthunder.sarcous.core.util.interfaces.TierHolder;
 
 /**
  * @author Chemthunder
@@ -28,13 +30,17 @@ public class OperatorWrenchItem extends Item {
         Player player = useOnContext.getPlayer();
 
         if (player != null) {
-            if (level.getBlockEntity(pos) instanceof PoweredBlockEntity power) {
-                if (power.hasAttached(SarcousAttachmentTypes.INFINITE_FUEL)) {
-                    power.removeAttached(SarcousAttachmentTypes.INFINITE_FUEL);
-                } else {
-                    power.setAttached(SarcousAttachmentTypes.INFINITE_FUEL, true);
+            BlockEntity power = level.getBlockEntity(pos);
+
+            if (power != null) {
+                if (power instanceof PoweredBlockEntity || level.getBlockState(pos).getBlock() instanceof TierHolder) {
+                    if (power.hasAttached(SarcousAttachmentTypes.INFINITE_FUEL)) {
+                        power.removeAttached(SarcousAttachmentTypes.INFINITE_FUEL);
+                    } else {
+                        power.setAttached(SarcousAttachmentTypes.INFINITE_FUEL, true);
+                    }
+                    return InteractionResult.SUCCESS;
                 }
-                return InteractionResult.SUCCESS;
             }
         }
         return super.useOn(useOnContext);

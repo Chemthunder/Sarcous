@@ -1,5 +1,6 @@
 package xyz.chemthunder.sarcous.datagen.providers.client;
 
+import net.acoyt.acornlib.api.util.DataUtils;
 import net.acoyt.acornlib.api.util.MiscUtils;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
@@ -8,6 +9,7 @@ import net.minecraft.world.level.block.Block;
 import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
 import xyz.chemthunder.sarcous.core.index.SarcousItems;
 import xyz.chemthunder.sarcous.core.index.SarcousMobEffects;
+import xyz.chemthunder.sarcous.core.index.data.SarcousDamageTypes;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 
 import java.util.Map;
@@ -92,14 +94,27 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
 
         translationBuilder.add(SarcousBlocks.PIPE, "Pipe");
         translationBuilder.add(SarcousBlocks.SPLITTER, "Splitter");
+        translationBuilder.add(SarcousBlocks.BATTERY, "Battery");
 
         translationBuilder.add(SarcousBlocks.RUBBER_BLOCK, "Block of Rubber");
+
+        translationBuilder.add(SarcousItems.DEADBOLT, "Deadbolt");
 
         translateTiered(translationBuilder, "Harvester", SarcousBlocks.HARVESTERS);
         translateTiered(translationBuilder, "Stockpile", SarcousBlocks.STOCKPILES);
         translateTiered(translationBuilder, "Extruder", SarcousBlocks.EXTRUDERS);
+        translateTiered(translationBuilder, "Shrivel", SarcousBlocks.SHRIVELS);
+
         translateTiered(translationBuilder, "Fan", SarcousBlocks.FANS, true);
         translateTiered(translationBuilder, "Generator", SarcousBlocks.GENERATORS, true);
+
+        DataUtils.registerDamageType(
+                translationBuilder,
+                SarcousDamageTypes.SHRIVELS,
+                "%1$s was consumed by a shrivel",
+                "%1$s was consumed by %2$s's shrivel",
+                "%1$s was consumed by %2$s's shrivel"
+        );
     }
 
     public void translateTiered(TranslationBuilder translationBuilder, String suffix, Map<EnergyTier, Block> tiers, boolean useAlternative) {

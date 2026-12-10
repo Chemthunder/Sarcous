@@ -61,8 +61,8 @@ public class StockpileBlock extends BaseEntityBlock implements Ponderable, TierH
         });
     }
 
-    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level world, Player viewer) {
-        if (world.getBlockEntity(pos) instanceof StockpileBlockEntity entity) {
+    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level level, Player viewer) {
+        if (level.getBlockEntity(pos) instanceof StockpileBlockEntity entity) {
             List<Component> texts = new ArrayList<>();
             if (entity.getAttached(SarcousAttachmentTypes.STOCKPILE_FILTER) != null) {
                 ItemStack filter = entity.getAttached(SarcousAttachmentTypes.STOCKPILE_FILTER);

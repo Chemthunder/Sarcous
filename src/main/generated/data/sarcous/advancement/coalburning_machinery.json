@@ -1,21 +1,59 @@
 {
   "parent": "sarcous:root",
   "criteria": {
-    "e": {
+    "obtain_coalburning_extruder": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:coalburning_extruder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "obtain_coalburning_harvester": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:coalburning_harvester"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "obtain_coalburning_shrivel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "sarcous:coalburning_shrivel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "obtain_coalburning_stockpile": {
       "conditions": {
         "items": [
           {
             "items": "sarcous:coalburning_stockpile"
-          },
-          {
-            "items": "sarcous:coalburning_harvester"
-          },
-          {
-            "items": "sarcous:coalburning_extruder"
-          },
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "obtain_metallic_fan": {
+      "conditions": {
+        "items": [
           {
             "items": "sarcous:metallic_fan"
-          },
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "obtain_metallic_generator": {
+      "conditions": {
+        "items": [
           {
             "items": "sarcous:metallic_generator"
           }
@@ -34,7 +72,12 @@
   },
   "requirements": [
     [
-      "e"
+      "obtain_metallic_fan",
+      "obtain_metallic_generator",
+      "obtain_coalburning_stockpile",
+      "obtain_coalburning_shrivel",
+      "obtain_coalburning_harvester",
+      "obtain_coalburning_extruder"
     ]
   ],
   "sends_telemetry_event": true

@@ -24,48 +24,50 @@ public class FanBlockEntity extends BlockEntity {
     }
 
     public void tick(Level level, BlockPos pos, BlockState state) {
-        ChunkAccess chunk = level.getChunk(pos);
+        if (!this.hasAttached(SarcousAttachmentTypes.LOCKED)) {
+            ChunkAccess chunk = level.getChunk(pos);
 
-        double pollution = chunk.getAttachedOrCreate(SarcousAttachmentTypes.POLLUTION_LEVEL);
+            double pollution = chunk.getAttachedOrCreate(SarcousAttachmentTypes.POLLUTION_LEVEL);
 
-        if (pollution < 0) {
-            chunk.setAttached(SarcousAttachmentTypes.POLLUTION_LEVEL, 0.0);
-        }
-
-        if (pollution > 0) {
-            if (level.random.nextInt(1, 12) == 2) {
-                double subtract = 0.5;
-
-                if (this.getAttachedOrElse(SarcousAttachmentTypes.OVERCLOCKED, false)) {
-                    subtract = 1.5;
-                    MachineryUtil.tickOverclocks(this);
-                }
-                chunk.setAttached(SarcousAttachmentTypes.POLLUTION_LEVEL, pollution - subtract);
+            if (pollution < 0) {
+                chunk.setAttached(SarcousAttachmentTypes.POLLUTION_LEVEL, 0.0);
             }
-        }
 
-        Direction dir = state.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH);
+            if (pollution > 0) {
+                if (level.random.nextInt(1, 12) == 2) {
+                    double subtract = 0.5;
 
-        final float size = 0.3F;
+                    if (this.getAttachedOrElse(SarcousAttachmentTypes.OVERCLOCKED, false)) {
+                        subtract = 1.5;
+                        MachineryUtil.tickOverclocks(this);
+                    }
+                    chunk.setAttached(SarcousAttachmentTypes.POLLUTION_LEVEL, pollution - subtract);
+                }
+            }
 
-        BlockPos pushPos = pos.relative(dir);
+            Direction dir = state.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH);
 
-        AABB hitAABB = new AABB(pushPos.getCenter(), pushPos.getCenter()).inflate(size);
+            final float size = 0.3F;
 
-        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, hitAABB)) {
-            item.setDeltaMovement(state.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH).getUnitVec3()
-                    .scale(0.2F)
-                    .add(0, dir == Direction.DOWN ? 0.0F : 0.6F, 0));
-        }
+            BlockPos pushPos = pos.relative(dir);
 
-        for (Player player : level.getEntitiesOfClass(Player.class, hitAABB)) {
-            if (!player.getAbilities().flying) {
-                Vec3 additional = state.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH).getUnitVec3()
-                        .scale(0.05F)
-                        .add(player.getLookAngle().scale(0.05F))
-                        .add(0, dir == Direction.DOWN ? 0.0F : 0.6F, 0);
+            AABB hitAABB = new AABB(pushPos.getCenter(), pushPos.getCenter()).inflate(size);
 
-                player.setDeltaMovement(player.getDeltaMovement().x, additional.y, player.getDeltaMovement().z);
+            for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, hitAABB)) {
+                item.setDeltaMovement(state.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH).getUnitVec3()
+                        .scale(0.2F)
+                        .add(0, dir == Direction.DOWN ? 0.0F : 0.6F, 0));
+            }
+
+            for (Player player : level.getEntitiesOfClass(Player.class, hitAABB)) {
+                if (!player.getAbilities().flying) {
+                    Vec3 additional = state.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH).getUnitVec3()
+                            .scale(0.05F)
+                            .add(player.getLookAngle().scale(0.05F))
+                            .add(0, dir == Direction.DOWN ? 0.0F : 0.6F, 0);
+
+                    player.setDeltaMovement(player.getDeltaMovement().x, additional.y, player.getDeltaMovement().z);
+                }
             }
         }
     }

@@ -87,7 +87,7 @@ public class PipeBlock extends BaseEntityBlock implements Ponderable {
         return SHAPES.get(blockState.getValue(FACING).getAxis());
     }
 
-    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level world, Player viewer) {
+    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level level, Player viewer) {
         return List.of(
                 Component.literal("Moves energy from one machine"),
                 Component.literal("to another, utilizing lines of"),

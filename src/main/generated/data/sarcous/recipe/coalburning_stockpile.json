@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "/": "sarcous:rubber",
+    "c": "minecraft:copper_ingot",
+    "i": "minecraft:iron_ingot",
+    "r": "minecraft:repeater"
+  },
+  "pattern": [
+    "crc",
+    "/c/",
+    "/i/"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sarcous:coalburning_stockpile"
+  }
+}

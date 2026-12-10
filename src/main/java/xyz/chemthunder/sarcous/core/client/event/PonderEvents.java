@@ -92,6 +92,10 @@ public class PonderEvents {
                                         .append(Component.literal(be.getAttachedOrCreate(SarcousAttachmentTypes.OVERCLOCKED_USAGES) + "").withColor(0xFFfcba03)));
                             }
 
+                            if (be.hasAttached(SarcousAttachmentTypes.LOCKED)) {
+                                output.add(Component.literal("[LOCKED.]").withStyle(ChatFormatting.RED));
+                            }
+
                             if (be.hasAttached(SarcousAttachmentTypes.INFINITE_FUEL)) {
                                 output.add(Component.literal("[DEV] infinite fuel").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
                             }
@@ -172,4 +176,5 @@ public class PonderEvents {
         }
     }
 }
+
 

@@ -21,6 +21,7 @@ import xyz.chemthunder.sarcous.core.util.blockEntity.PoweredBlockEntity;
 import xyz.chemthunder.sarcous.core.util.collection.FuelInputCollector;
 import xyz.chemthunder.sarcous.core.util.data.FuelInput;
 import xyz.chemthunder.sarcous.core.util.interfaces.TierHolder;
+import xyz.chemthunder.sarcous.core.util.interfaces.Unpowerable;
 
 import java.util.Random;
 
@@ -78,32 +79,34 @@ public class PoweredBlockEntityInteractionEvents {
             ItemStack stack = player.getItemInHand(hand);
             BlockState state = world.getBlockState(pos);
 
-            if (FuelInputCollector.isAcceptable(stack.getItem())) {
-                BlockEntity target = world.getBlockEntity(pos);
+            if (!(state.getBlock() instanceof Unpowerable)) {
+                if (FuelInputCollector.isAcceptable(stack.getItem())) {
+                    BlockEntity target = world.getBlockEntity(pos);
 
-                if (target != null) {
-                    if (target instanceof PoweredBlockEntity || state.getBlock() instanceof TierHolder) {
-                        if (state.hasProperty(EnergyTier.PROPERTY)) {
-                            EnergyTier tier = state.getValue(EnergyTier.PROPERTY);
+                    if (target != null && !target.hasAttached(SarcousAttachmentTypes.LOCKED)) {
+                        if (target instanceof PoweredBlockEntity || state.getBlock() instanceof TierHolder) {
+                            if (state.hasProperty(EnergyTier.PROPERTY)) {
+                                EnergyTier tier = state.getValue(EnergyTier.PROPERTY);
 
-                            int fuel = target.getAttachedOrCreate(SarcousAttachmentTypes.FUEL);
+                                int fuel = target.getAttachedOrCreate(SarcousAttachmentTypes.FUEL);
 
-                            for (FuelInput compat : FuelInputCollector.LOADED_DATA.values()) {
-                                if (tier == compat.tier()) {
-                                    if (compat.ingredient() == stack.getItem()) {
-                                        target.setAttached(SarcousAttachmentTypes.FUEL, fuel + compat.value());
-                                        stack.shrink(1);
-                                        playBlockSound(
-                                                SoundEvents.IRON_DOOR_CLOSE,
-                                                world,
-                                                pos
-                                        );
-                                        playBlockSound(
-                                                compat.event(),
-                                                world,
-                                                pos
-                                        );
-                                        return InteractionResult.SUCCESS;
+                                for (FuelInput compat : FuelInputCollector.LOADED_DATA.values()) {
+                                    if (tier == compat.tier()) {
+                                        if (compat.ingredient() == stack.getItem()) {
+                                            target.setAttached(SarcousAttachmentTypes.FUEL, fuel + compat.value());
+                                            stack.shrink(1);
+                                            playBlockSound(
+                                                    SoundEvents.IRON_DOOR_CLOSE,
+                                                    world,
+                                                    pos
+                                            );
+                                            playBlockSound(
+                                                    compat.event(),
+                                                    world,
+                                                    pos
+                                            );
+                                            return InteractionResult.SUCCESS;
+                                        }
                                     }
                                 }
                             }

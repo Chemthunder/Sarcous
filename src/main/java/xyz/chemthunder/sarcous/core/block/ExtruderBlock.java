@@ -72,7 +72,7 @@ public class ExtruderBlock extends BaseEntityBlock implements Ponderable, TierHo
         });
     }
 
-    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level world, Player viewer) {
+    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level level, Player viewer) {
         return List.of(
                 Component.literal("More efficiently smelts blocks,"),
                 Component.literal("as well as being used for more complex"),

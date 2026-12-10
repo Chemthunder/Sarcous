@@ -28,7 +28,7 @@ public class ExtruderOutputProvider extends FabricCodecDataProvider<ExtruderOutp
     protected void configure(BiConsumer<Identifier, ExtruderOutput> provider, HolderLookup.Provider lookup) {
         define(
                 provider,
-                6,
+                5,
                 Items.RESIN_CLUMP,
                 SarcousItems.RUBBER.getDefaultInstance()
         );

@@ -17,6 +17,11 @@ import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
+/**
+ * @author Chemthunder
+ */
+@Deprecated(forRemoval = true)
+@SuppressWarnings("unused")
 public abstract class MachineBlockFamily implements Iterable<Block> {
     public final Map<EnergyTier, Block> referenceMap = new HashMap<>();
 

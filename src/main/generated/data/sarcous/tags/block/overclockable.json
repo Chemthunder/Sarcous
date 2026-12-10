@@ -2,6 +2,7 @@
   "values": [
     "minecraft:hopper",
     "sarcous:coalburning_harvester",
-    "sarcous:metallic_fan"
+    "sarcous:metallic_fan",
+    "sarcous:coalburning_extruder"
   ]
 }

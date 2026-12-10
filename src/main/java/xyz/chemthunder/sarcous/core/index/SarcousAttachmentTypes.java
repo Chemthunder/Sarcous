@@ -1,13 +1,17 @@
 package xyz.chemthunder.sarcous.core.index;
 
+import com.mojang.authlib.GameProfile;
 import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ResolvableProfile;
 import xyz.chemthunder.sarcous.core.Sarcous;
+import xyz.chemthunder.sarcous.core.util.ShrivelUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,11 +50,19 @@ public interface SarcousAttachmentTypes {
                     .initializer(() -> 400)
     );
 
-    AttachmentType<ItemStack> COMPRESSOR_STACK = register("compressor_stack",
+    AttachmentType<List<GameProfile>> SHRIVEL_TRUST_DATA = register("shrivel_trust_data",
             builder -> builder
-                    .persistent(ItemStack.CODEC)
-                    .syncWith(ItemStack.STREAM_CODEC, AttachmentSyncPredicate.all())
-                    .initializer(() -> ItemStack.EMPTY)
+                    .persistent(ShrivelUtil.GAME_PROFILE_CODEC.listOf())
+                    .syncWith(ShrivelUtil.GAME_PROFILE_LIST_STREAM_CODEC, AttachmentSyncPredicate.all())
+                    .initializer(ArrayList::new)
+                    .copyOnDeath()
+    );
+
+    AttachmentType<Boolean> LOCKED = register("locked",
+            builder -> builder
+                    .persistent(Codec.BOOL)
+                    .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
+                    .copyOnDeath()
     );
 
     // Operator

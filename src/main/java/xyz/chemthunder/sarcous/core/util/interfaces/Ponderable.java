@@ -12,5 +12,5 @@ import java.util.List;
  * @author Chemthunder
  */
 public interface Ponderable {
-    List<Component> getPonderedText(BlockState state, BlockPos pos, Level world, Player viewer);
+    List<Component> getPonderedText(BlockState state, BlockPos pos, Level level, Player viewer);
 }

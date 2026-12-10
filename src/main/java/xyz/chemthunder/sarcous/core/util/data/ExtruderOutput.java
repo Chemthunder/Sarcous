@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
  * @author Chemthunder
  */
 public record ExtruderOutput(int passes, Item input, ItemStack output) {
-    public static final int DEFAULT_PASSES = 3;
+    public static final int DEFAULT_PASSES = 2;
 
     public static final Codec<ExtruderOutput> CODEC = RecordCodecBuilder.create(codec -> codec.group(
             Codec.INT.optionalFieldOf("passes", DEFAULT_PASSES).forGetter(ExtruderOutput::passes),

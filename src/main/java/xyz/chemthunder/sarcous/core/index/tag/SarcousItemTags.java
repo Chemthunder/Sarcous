@@ -13,4 +13,5 @@ public interface SarcousItemTags {
     TagBuilder<Item> tag = new TagBuilder<>(Sarcous.MOD_ID, Registries.ITEM);
 
     TagKey<Item> GEOTHERMIC_SOURCES = tag.register("geothermic_sources");
+    TagKey<Item> DATA_HOLDERS = tag.register("data_holders");
 }

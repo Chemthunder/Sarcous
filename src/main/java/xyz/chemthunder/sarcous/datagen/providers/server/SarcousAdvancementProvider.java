@@ -1,14 +1,13 @@
 package xyz.chemthunder.sarcous.datagen.providers.server;
 
+import net.acoyt.acornlib.api.util.MiscUtils;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
-import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.advancements.AdvancementRequirements;
-import net.minecraft.advancements.AdvancementType;
+import net.minecraft.advancements.*;
 import net.minecraft.advancements.criterion.InventoryChangeTrigger;
 import net.minecraft.advancements.criterion.PlayerTrigger;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
@@ -22,9 +21,7 @@ import xyz.chemthunder.sarcous.core.item.RollieItem;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 import xyz.chemthunder.sarcous.core.util.interfaces.TierHolder;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -33,18 +30,6 @@ import java.util.function.Supplier;
  * @author Chemthunder
  */
 public class SarcousAdvancementProvider extends FabricAdvancementProvider {
-    public static final Supplier<ItemLike[]> ALL_COALBURNING = () -> {
-        List<ItemLike> returns = new ArrayList<>();
-
-        for (Block block : SarcousBlocks.plugin.toRegister) {
-            if (block instanceof TierHolder holder && holder.tier() == EnergyTier.COALBURNER) {
-                returns.add(block);
-            }
-        }
-
-        return returns.toArray(new ItemLike[0]);
-    };
-
     public SarcousAdvancementProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(output, registryLookup);
     }
@@ -67,12 +52,20 @@ public class SarcousAdvancementProvider extends FabricAdvancementProvider {
 
         consumer.accept(root);
 
+        AdvancementHolder coalburning = constructTierAdvancement(
+                root,
+                EnergyTier.COALBURNER,
+                Component.literal("Full Steam Ahead")
+        );
+
+        consumer.accept(coalburning);
+
         ItemStack burntRollie = new ItemStack(SarcousItems.ROLLIE);
 
         burntRollie.set(SarcousDataComponentTypes.BLACKNESS, RollieItem.MAX_TIME);
 
         AdvancementHolder fullSmoke = Advancement.Builder.advancement()
-                .parent(root)
+                .parent(coalburning)
                 .display(
                         burntRollie,
                         Component.literal("Just to Take the Edge Off"),
@@ -90,7 +83,7 @@ public class SarcousAdvancementProvider extends FabricAdvancementProvider {
         consumer.accept(fullSmoke);
 
         AdvancementHolder geolocatorPing = Advancement.Builder.advancement()
-                .parent(root)
+                .parent(coalburning)
                 .display(
                         SarcousItems.GEOLOCATOR,
                         Component.literal("Mole Behavior"),
@@ -108,7 +101,7 @@ public class SarcousAdvancementProvider extends FabricAdvancementProvider {
         consumer.accept(geolocatorPing);
 
         AdvancementHolder naughty = Advancement.Builder.advancement()
-                .parent(root)
+                .parent(coalburning)
                 .display(
                         SarcousItems.COAL_LUMP,
                         Component.literal("Naughty..."),
@@ -131,7 +124,7 @@ public class SarcousAdvancementProvider extends FabricAdvancementProvider {
         consumer.accept(naughty);
 
         AdvancementHolder aMansBestFriend = Advancement.Builder.advancement()
-                .parent(root)
+                .parent(coalburning)
                 .display(
                         SarcousItems.WRENCH,
                         Component.literal("A Man's Best Friend"),
@@ -153,29 +146,6 @@ public class SarcousAdvancementProvider extends FabricAdvancementProvider {
 
         consumer.accept(aMansBestFriend);
 
-        AdvancementHolder coalburning = Advancement.Builder.advancement()
-                .parent(root)
-                .display(
-                        SarcousBlocks.STOCKPILES.get(EnergyTier.COALBURNER).asItem(),
-                        Component.literal("Full Steam Ahead"),
-                        Component.literal("Obtain a Coalburning machine."),
-                        null,
-                        AdvancementType.TASK,
-                        true,
-                        true,
-                        false
-                )
-                .addCriterion(
-                        "e",
-                        InventoryChangeTrigger.TriggerInstance.hasItems(ALL_COALBURNING.get())
-                                .trigger()
-                                .createCriterion(InventoryChangeTrigger.TriggerInstance.hasItems(ALL_COALBURNING.get()).triggerInstance())
-                )
-                .requirements(AdvancementRequirements.allOf(Collections.singleton("e")))
-                .build(Sarcous.id("coalburning_machinery"));
-
-        consumer.accept(coalburning);
-
         AdvancementHolder pollutedChunk = Advancement.Builder.advancement()
                 .parent(coalburning)
                 .display(
@@ -193,6 +163,97 @@ public class SarcousAdvancementProvider extends FabricAdvancementProvider {
                 .build(Sarcous.id("polluted_chunk"));
 
         consumer.accept(pollutedChunk);
+
+        AdvancementHolder useDeadbolt = Advancement.Builder.advancement()
+                .parent(coalburning)
+                .display(
+                        SarcousItems.DEADBOLT,
+                        Component.literal("The Big Red Button"),
+                        Component.literal("Trigger a Deadbolt."),
+                        null,
+                        AdvancementType.GOAL,
+                        true,
+                        true,
+                        false
+                )
+                .addCriterion("e", SarcousPlayerTriggers.TRIGGER_DEADBOLT.createCriterion(PlayerTrigger.TriggerInstance.tick().triggerInstance()))
+                .requirements(AdvancementRequirements.allOf(Collections.singleton("e")))
+                .build(Sarcous.id("use_deadbolt"));
+
+        consumer.accept(useDeadbolt);
+
+        AdvancementHolder obtainRubber = constructObtainmentAdvancement(
+                coalburning,
+                SarcousItems.RUBBER,
+                Component.literal("We have Slime Blocks at Home"),
+                Component.literal("Obtain Rubber.")
+        );
+
+        consumer.accept(obtainRubber);
+    }
+
+    private static AdvancementHolder constructObtainmentAdvancement(AdvancementHolder root, ItemLike itemLike, Component title, Component desc) {
+        Criterion<InventoryChangeTrigger.TriggerInstance> triggers = InventoryChangeTrigger.TriggerInstance.hasItems(itemLike);
+        return Advancement.Builder.recipeAdvancement()
+                .parent(root)
+                .display(
+                        itemLike,
+                        title,
+                        desc,
+                        null,
+                        AdvancementType.TASK,
+                        true,
+                        true,
+                        false
+                )
+                .addCriterion(
+                        "e",
+                        triggers
+                                .trigger()
+                                .createCriterion(triggers.triggerInstance())
+                )
+                .requirements(AdvancementRequirements.allOf(Collections.singleton("e")))
+                .build(Sarcous.id("obtain_" + BuiltInRegistries.ITEM.getKey(itemLike.asItem()).getPath()));
+    }
+
+    private static AdvancementHolder constructTierAdvancement(AdvancementHolder root, EnergyTier tier, Component title) {
+        Advancement.Builder builder = Advancement.Builder.advancement();
+        builder.parent(root);
+        builder.display(
+                SarcousBlocks.STOCKPILES.get(tier),
+                title,
+                Component.literal("Obtain a " + MiscUtils.formatString(tier.getSerializedName()) + " machine."),
+                null,
+                AdvancementType.TASK,
+                true,
+                true,
+                false
+        );
+
+        Map<ItemLike, String> tierReference = new HashMap<>();
+
+        for (Block block : SarcousBlocks.plugin.toRegister) {
+            if (block instanceof TierHolder holder && holder.tier() == tier) {
+                tierReference.put(block, "obtain_" + SarcousBlocks.plugin.getId(block).getPath());
+            }
+        }
+
+        for (ItemLike itemLike : tierReference.keySet()) {
+            String id = tierReference.get(itemLike);
+
+            Criterion<InventoryChangeTrigger.TriggerInstance> triggers = InventoryChangeTrigger.TriggerInstance.hasItems(itemLike);
+
+            builder.addCriterion(
+                id,
+                triggers
+                        .trigger()
+                        .createCriterion(triggers.triggerInstance())
+            );
+        }
+
+        builder.requirements(AdvancementRequirements.anyOf(tierReference.values()));
+
+        return builder.build(Sarcous.id(tier.getSerializedName() + "_machinery"));
     }
 }
 

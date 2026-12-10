@@ -20,13 +20,14 @@ import xyz.chemthunder.sarcous.core.block.entity.GeneratorBlockEntity;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
 import xyz.chemthunder.sarcous.core.util.interfaces.Ponderable;
 import xyz.chemthunder.sarcous.core.util.interfaces.TierHolder;
+import xyz.chemthunder.sarcous.core.util.interfaces.Unpowerable;
 
 import java.util.List;
 
 /**
  * @author Chemthunder
  */
-public class GeneratorBlock extends BaseEntityBlock implements Ponderable, TierHolder {
+public class GeneratorBlock extends BaseEntityBlock implements Ponderable, TierHolder, Unpowerable {
     public static final BooleanProperty FIRING = BooleanProperty.create("firing");
 
     private final EnergyTier tier;
@@ -83,7 +84,7 @@ public class GeneratorBlock extends BaseEntityBlock implements Ponderable, TierH
         });
     }
 
-    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level world, Player viewer) {
+    public List<Component> getPonderedText(BlockState state, BlockPos pos, Level level, Player viewer) {
         return List.of(
                 Component.literal("Converts specific items into"),
                 Component.literal("energy, which then can be transported"),

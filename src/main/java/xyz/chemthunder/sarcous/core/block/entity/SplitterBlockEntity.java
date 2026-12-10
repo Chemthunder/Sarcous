@@ -2,6 +2,7 @@ package xyz.chemthunder.sarcous.core.block.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -31,16 +32,16 @@ public class SplitterBlockEntity extends BlockEntity {
                 List<Direction> possibleDirections = new ArrayList<>();
 
                 for (Direction dir : Direction.values()) {
-                    if (dir != facing && dir != facing.getOpposite()) {
-                        possibleDirections.add(dir);
+                    possibleDirections.add(dir);
 
-                        BlockPos left = blockPos.relative(dir);
+                    BlockPos relative = blockPos.relative(dir);
 
+                    if (level.getBlockState(relative).isAir()) {
                         level.addParticle(
-                                ParticleTypes.END_ROD,
-                                left.getCenter().x,
-                                left.getCenter().y,
-                                left.getCenter().z,
+                                new DustParticleOptions(0xFF03fc39, 1.2F),
+                                relative.getCenter().x,
+                                relative.getCenter().y,
+                                relative.getCenter().z,
                                 0,
                                 0,
                                 0
