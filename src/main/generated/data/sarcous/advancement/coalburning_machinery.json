@@ -72,12 +72,12 @@
   },
   "requirements": [
     [
-      "obtain_metallic_fan",
-      "obtain_metallic_generator",
       "obtain_coalburning_stockpile",
-      "obtain_coalburning_shrivel",
+      "obtain_coalburning_extruder",
+      "obtain_metallic_generator",
       "obtain_coalburning_harvester",
-      "obtain_coalburning_extruder"
+      "obtain_metallic_fan",
+      "obtain_coalburning_shrivel"
     ]
   ],
   "sends_telemetry_event": true

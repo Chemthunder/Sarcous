@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "c": "minecraft:copper_ingot",
+    "d": "sarcous:sarkite_nugget",
+    "i": "minecraft:iron_ingot",
+    "r": "sarcous:rubber",
+    "s": "sarcous:sarkite_ingot"
+  },
+  "pattern": [
+    " i ",
+    "csc",
+    "drd"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sarcous:deadbolt"
+  }
+}

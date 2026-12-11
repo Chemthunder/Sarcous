@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "c": "minecraft:copper_ingot",
+    "i": "minecraft:iron_ingot",
+    "r": "sarcous:rubber",
+    "s": "sarcous:sarkite_ingot"
+  },
+  "pattern": [
+    "iri",
+    "scs",
+    "iri"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sarcous:battery"
+  }
+}

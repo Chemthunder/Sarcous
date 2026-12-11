@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "p": "sarcous:pipe",
+    "r": "sarcous:rubber",
+    "s": "sarcous:sarkite_ingot"
+  },
+  "pattern": [
+    "rsr",
+    "sps",
+    "rsr"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sarcous:splitter"
+  }
+}

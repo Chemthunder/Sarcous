@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import xyz.chemthunder.sarcous.core.cca.entity.ItemDriftComponent;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousBlockEntityTypes;
 import xyz.chemthunder.sarcous.core.util.MachineryUtil;
@@ -54,9 +55,10 @@ public class FanBlockEntity extends BlockEntity {
             AABB hitAABB = new AABB(pushPos.getCenter(), pushPos.getCenter()).inflate(size);
 
             for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, hitAABB)) {
+                item.getComponent(ItemDriftComponent.KEY).push();
+
                 item.setDeltaMovement(state.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH).getUnitVec3()
-                        .scale(0.2F)
-                        .add(0, dir == Direction.DOWN ? 0.0F : 0.6F, 0));
+                        .scale(0.2F));
             }
 
             for (Player player : level.getEntitiesOfClass(Player.class, hitAABB)) {

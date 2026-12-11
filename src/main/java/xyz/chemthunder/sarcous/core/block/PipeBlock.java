@@ -55,9 +55,9 @@ public class PipeBlock extends BaseEntityBlock implements Ponderable {
     @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
         if (blockPlaceContext.getPlayer() != null && blockPlaceContext.getPlayer().isShiftKeyDown()) {
-            return this.defaultBlockState().setValue(FACING, blockPlaceContext.getNearestLookingDirection().getOpposite());
-        } else {
             return this.defaultBlockState().setValue(FACING, blockPlaceContext.getNearestLookingDirection());
+        } else {
+            return this.defaultBlockState().setValue(FACING, blockPlaceContext.getNearestLookingDirection().getOpposite());
         }
     }
 

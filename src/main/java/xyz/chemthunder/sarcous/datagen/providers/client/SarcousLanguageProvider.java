@@ -74,6 +74,21 @@ public class SarcousLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(SarcousBlocks.SCHIST_STAIRS, "Schist Stairs");
         translationBuilder.add(SarcousBlocks.SCHIST_WALL, "Schist Wall");
 
+        translationBuilder.add(SarcousBlocks.SCHIST_TILES, "Schist Tiles");
+        translationBuilder.add(SarcousBlocks.SCHIST_TILE_SLAB, "Schist Tile Slab");
+        translationBuilder.add(SarcousBlocks.SCHIST_TILE_STAIRS, "Schist Tile Stairs");
+        translationBuilder.add(SarcousBlocks.SCHIST_TILE_WALL, "Schist Tile Wall");
+
+        translationBuilder.add(SarcousBlocks.SCHIST_BRICKS, "Schist Bricks");
+        translationBuilder.add(SarcousBlocks.SCHIST_BRICK_SLAB, "Schist Brick Slab");
+        translationBuilder.add(SarcousBlocks.SCHIST_BRICK_STAIRS, "Schist Brick Stairs");
+        translationBuilder.add(SarcousBlocks.SCHIST_BRICK_WALL, "Schist Brick Wall");
+
+        translationBuilder.add(SarcousBlocks.POLISHED_SCHIST, "Polished Schist");
+        translationBuilder.add(SarcousBlocks.POLISHED_SCHIST_SLAB, "Polished Schist Slab");
+        translationBuilder.add(SarcousBlocks.POLISHED_SCHIST_STAIRS, "Polished Schist Stairs");
+        translationBuilder.add(SarcousBlocks.POLISHED_SCHIST_WALL, "Polished Schist Wall");
+
         translationBuilder.add(SarcousBlocks.RAW_SARKITE_BLOCK, "Block of Raw Sarkite");
 
         translationBuilder.add(SarcousBlocks.SARKITE_BLOCK, "Block of Sarkite");

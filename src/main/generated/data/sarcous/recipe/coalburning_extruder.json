@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "/": "sarcous:rubber",
+    "c": "minecraft:copper_ingot",
+    "f": "minecraft:furnace",
+    "i": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "cic",
+    "/f/",
+    "iii"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sarcous:coalburning_extruder"
+  }
+}

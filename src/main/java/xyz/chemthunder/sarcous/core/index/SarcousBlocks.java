@@ -164,23 +164,77 @@ public interface SarcousBlocks {
                     .sound(SoundType.DEEPSLATE)
     );
 
-//    Block SCHIST_BRICKS = plugin.registerWithItem("schist_bricks",
-//            Block::new,
-//            BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF_BRICKS)
-//                    .sound(SoundType.STONE)
-//    );
-//
-//    Block SCHIST_TILES = plugin.registerWithItem("schist_tiles",
-//            Block::new,
-//            BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF_BRICKS)
-//                    .sound(SoundType.STONE)
-//    );
-//
-//    Block POLISHED_SCHIST = plugin.registerWithItem("polished_schist",
-//            Block::new,
-//            BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF_BRICKS)
-//                    .sound(SoundType.STONE)
-//    );
+    Block SCHIST_BRICKS = plugin.registerWithItem("schist_bricks",
+            Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_DEEPSLATE)
+                    .sound(SoundType.STONE)
+    );
+
+    Block SCHIST_BRICK_SLAB = plugin.registerWithItem("schist_brick_slab",
+            SlabBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_DEEPSLATE)
+                    .sound(SoundType.STONE)
+    );
+
+    Block SCHIST_BRICK_STAIRS = plugin.registerWithItem("schist_brick_stairs",
+            (properties -> new StairBlock(SCHIST_BRICKS.defaultBlockState(), properties)),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_DEEPSLATE_STAIRS)
+                    .sound(SoundType.DEEPSLATE_TILES)
+    );
+
+    Block SCHIST_BRICK_WALL = plugin.registerWithItem("schist_brick_wall",
+            WallBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_DEEPSLATE_WALL)
+                    .sound(SoundType.DEEPSLATE)
+    );
+
+    Block SCHIST_TILES = plugin.registerWithItem("schist_tiles",
+            Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF_BRICKS)
+                    .sound(SoundType.STONE)
+    );
+
+    Block SCHIST_TILE_SLAB = plugin.registerWithItem("schist_tile_slab",
+            SlabBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_DEEPSLATE)
+                    .sound(SoundType.STONE)
+    );
+
+    Block SCHIST_TILE_STAIRS = plugin.registerWithItem("schist_tile_stairs",
+            (properties -> new StairBlock(SCHIST_TILES.defaultBlockState(), properties)),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_DEEPSLATE_STAIRS)
+                    .sound(SoundType.DEEPSLATE_TILES)
+    );
+
+    Block SCHIST_TILE_WALL = plugin.registerWithItem("schist_tile_wall",
+            WallBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_DEEPSLATE_WALL)
+                    .sound(SoundType.DEEPSLATE)
+    );
+
+    Block POLISHED_SCHIST = plugin.registerWithItem("polished_schist",
+            Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF_BRICKS)
+                    .sound(SoundType.STONE)
+    );
+
+    Block POLISHED_SCHIST_SLAB = plugin.registerWithItem("polished_schist_slab",
+            SlabBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_DEEPSLATE)
+                    .sound(SoundType.STONE)
+    );
+
+    Block POLISHED_SCHIST_STAIRS = plugin.registerWithItem("polished_schist_stairs",
+            (properties -> new StairBlock(SCHIST_TILES.defaultBlockState(), properties)),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_DEEPSLATE_STAIRS)
+                    .sound(SoundType.DEEPSLATE_TILES)
+    );
+
+    Block POLISHED_SCHIST_WALL = plugin.registerWithItem("polished_schist_wall",
+            WallBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_DEEPSLATE_WALL)
+                    .sound(SoundType.DEEPSLATE)
+    );
 
     // External Deposits
     Block COAL_DEPOSIT = plugin.registerWithItem("coal_deposit",

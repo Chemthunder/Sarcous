@@ -64,6 +64,21 @@ public class SarcousModelProvider extends FabricModelProvider {
                 .slab(SarcousBlocks.SCHIST_SLAB)
                 .wall(SarcousBlocks.SCHIST_WALL);
 
+        blockStateModelGenerator.family(SarcousBlocks.SCHIST_TILES)
+                .stairs(SarcousBlocks.SCHIST_TILE_STAIRS)
+                .slab(SarcousBlocks.SCHIST_TILE_SLAB)
+                .wall(SarcousBlocks.SCHIST_TILE_WALL);
+
+        blockStateModelGenerator.family(SarcousBlocks.SCHIST_BRICKS)
+                .stairs(SarcousBlocks.SCHIST_BRICK_STAIRS)
+                .slab(SarcousBlocks.SCHIST_BRICK_SLAB)
+                .wall(SarcousBlocks.SCHIST_BRICK_WALL);
+
+        blockStateModelGenerator.family(SarcousBlocks.POLISHED_SCHIST)
+                .stairs(SarcousBlocks.POLISHED_SCHIST_STAIRS)
+                .slab(SarcousBlocks.POLISHED_SCHIST_SLAB)
+                .wall(SarcousBlocks.POLISHED_SCHIST_WALL);
+
         blockStateModelGenerator.createNormalTorch(SarcousBlocks.SARKITE_TORCH, SarcousBlocks.SARKITE_WALL_TORCH);
 
         blockStateModelGenerator.createTrivialCube(SarcousBlocks.SARKITE_GRATE);

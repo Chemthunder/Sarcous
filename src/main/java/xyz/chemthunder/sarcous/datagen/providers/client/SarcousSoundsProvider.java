@@ -31,6 +31,6 @@ public class SarcousSoundsProvider extends FabricSoundsProvider {
     }
 
     public String getName() {
-        return "";
+        return "Sounds";
     }
 }

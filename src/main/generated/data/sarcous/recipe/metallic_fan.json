@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "/": "sarcous:rubber",
+    "c": "minecraft:copper_ingot",
+    "i": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "///",
+    "ici",
+    "c/c"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sarcous:metallic_fan"
+  }
+}

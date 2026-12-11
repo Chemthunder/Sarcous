@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "sarcous:block/schist_tile_slab"
+    },
+    "type=double": {
+      "model": "sarcous:block/schist_tiles"
+    },
+    "type=top": {
+      "model": "sarcous:block/schist_tile_slab_top"
+    }
+  }
+}

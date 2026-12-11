@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 import xyz.chemthunder.sarcous.core.index.SarcousBlocks;
 import xyz.chemthunder.sarcous.core.index.SarcousItems;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
@@ -92,6 +93,21 @@ public class SarcousRecipeProvider extends FabricRecipeProvider {
                         )
                         .save(exporter);
 
+                shaped(RecipeCategory.TOOLS, SarcousItems.DEADBOLT)
+                        .pattern(" i ")
+                        .pattern("csc")
+                        .pattern("drd")
+                        .define('i', Items.IRON_INGOT)
+                        .define('c', Items.COPPER_INGOT)
+                        .define('r', SarcousItems.RUBBER)
+                        .define('d', SarcousItems.SARKITE_NUGGET)
+                        .define('s', SarcousItems.SARKITE_INGOT)
+                        .unlockedBy(
+                                "has_sarkite",
+                                has(SarcousItems.SARKITE_INGOT)
+                        )
+                        .save(exporter);
+
                 // Sarkite Recipes
                 SimpleCookingRecipeBuilder.smelting(
                         Ingredient.of(SarcousItems.RAW_SARKITE),
@@ -141,6 +157,7 @@ public class SarcousRecipeProvider extends FabricRecipeProvider {
                         .save(exporter, "blast_resin_clump_to_melted_resin");
 
                 compactToBase(SarcousBlocks.RUBBER_BLOCK.asItem(), SarcousItems.RUBBER);
+                compactToBase(SarcousItems.RUBBER, SarcousBlocks.RUBBER_BLOCK.asItem());
 
                 shapeless(RecipeCategory.BUILDING_BLOCKS, SarcousItems.RUBBER, 9)
                         .requires(SarcousBlocks.RUBBER_BLOCK.asItem())
@@ -151,6 +168,8 @@ public class SarcousRecipeProvider extends FabricRecipeProvider {
                         .save(exporter);
 
                 loadMachineRecipes(this, exporter);
+
+                blockSets();
             }
 
             private void compactToBase(Item result, Item compactTarget) {
@@ -164,6 +183,82 @@ public class SarcousRecipeProvider extends FabricRecipeProvider {
                                 has(compactTarget)
                         )
                         .save(exporter, "compacting_" + pathOf(compactTarget) + "_to_" + pathOf(result));
+            }
+
+            private void blockSets() {
+                family(
+                        SarcousBlocks.DUSTSHALE,
+                        SarcousBlocks.DUSTSHALE_SLAB,
+                        SarcousBlocks.DUSTSHALE_STAIRS,
+                        SarcousBlocks.DUSTSHALE_WALL
+                );
+
+                family(
+                        SarcousBlocks.DUSTSHALE_TILES,
+                        SarcousBlocks.DUSTSHALE_TILE_SLAB,
+                        SarcousBlocks.DUSTSHALE_TILE_STAIRS,
+                        SarcousBlocks.DUSTSHALE_TILE_WALL
+                );
+
+                family(
+                        SarcousBlocks.DUSTSHALE_BRICKS,
+                        SarcousBlocks.DUSTSHALE_BRICK_SLAB,
+                        SarcousBlocks.DUSTSHALE_BRICK_STAIRS,
+                        SarcousBlocks.DUSTSHALE_BRICK_WALL
+                );
+
+                family(
+                        SarcousBlocks.SCHIST,
+                        SarcousBlocks.SCHIST_SLAB,
+                        SarcousBlocks.SCHIST_STAIRS,
+                        SarcousBlocks.SCHIST_WALL
+                );
+
+                family(
+                        SarcousBlocks.SCHIST_TILES,
+                        SarcousBlocks.SCHIST_TILE_SLAB,
+                        SarcousBlocks.SCHIST_TILE_STAIRS,
+                        SarcousBlocks.SCHIST_TILE_WALL
+                );
+
+                family(
+                        SarcousBlocks.SCHIST_BRICKS,
+                        SarcousBlocks.SCHIST_BRICK_SLAB,
+                        SarcousBlocks.SCHIST_BRICK_STAIRS,
+                        SarcousBlocks.SCHIST_BRICK_WALL
+                );
+
+                family(
+                        SarcousBlocks.POLISHED_SCHIST,
+                        SarcousBlocks.POLISHED_SCHIST_SLAB,
+                        SarcousBlocks.POLISHED_SCHIST_STAIRS,
+                        SarcousBlocks.POLISHED_SCHIST_WALL
+                );
+
+                family(
+                        SarcousBlocks.SARKITE_BLOCK,
+                        SarcousBlocks.SARKITE_SLAB,
+                        SarcousBlocks.SARKITE_STAIRS,
+                        SarcousBlocks.SARKITE_WALL
+                );
+            }
+
+            private void family(Block base, Block slab, Block stairs, Block wall) {
+                Ingredient key = Ingredient.of(base);
+
+                String hasKey = "has_" + pathOf(base);
+
+                slabBuilder(RecipeCategory.BUILDING_BLOCKS, slab, key)
+                        .unlockedBy(hasKey, has(base))
+                        .save(exporter, pathOf(slab));
+
+                wallBuilder(RecipeCategory.BUILDING_BLOCKS, wall, key)
+                        .unlockedBy(hasKey, has(base))
+                        .save(exporter, pathOf(wall));
+
+                stairBuilder(stairs, key)
+                        .unlockedBy(hasKey, has(base))
+                        .save(exporter, pathOf(stairs));
             }
 
             private String pathOf(ItemLike itemLike) {
@@ -199,6 +294,101 @@ public class SarcousRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(
                         "has_rubber",
                         provider.has(SarcousItems.RUBBER)
+                )
+                .save(exporter);
+
+        provider.shaped(RecipeCategory.BUILDING_BLOCKS, SarcousBlocks.SHRIVELS.get(EnergyTier.COALBURNER))
+                .pattern("i/i")
+                .pattern("c/c")
+                .pattern("p/p")
+                .define('i', Items.IRON_INGOT)
+                .define('p', Items.COMPARATOR)
+                .define('/', SarcousItems.RUBBER)
+                .define('c', Items.COPPER_INGOT)
+                .unlockedBy(
+                        "has_rubber",
+                        provider.has(SarcousItems.RUBBER)
+                )
+                .save(exporter);
+
+        provider.shaped(RecipeCategory.BUILDING_BLOCKS, SarcousBlocks.EXTRUDERS.get(EnergyTier.COALBURNER))
+                .pattern("cic")
+                .pattern("/f/")
+                .pattern("iii")
+                .define('i', Items.IRON_INGOT)
+                .define('f', Items.FURNACE)
+                .define('/', SarcousItems.RUBBER)
+                .define('c', Items.COPPER_INGOT)
+                .unlockedBy(
+                        "has_rubber",
+                        provider.has(SarcousItems.RUBBER)
+                )
+                .save(exporter);
+
+        provider.shaped(RecipeCategory.BUILDING_BLOCKS, SarcousBlocks.GENERATORS.get(EnergyTier.COALBURNER))
+                .pattern("/c/")
+                .pattern("ifi")
+                .pattern("c/c")
+                .define('i', Items.IRON_INGOT)
+                .define('f', Items.FURNACE)
+                .define('/', SarcousItems.RUBBER)
+                .define('c', Items.COPPER_INGOT)
+                .unlockedBy(
+                        "has_rubber",
+                        provider.has(SarcousItems.RUBBER)
+                )
+                .save(exporter);
+
+        provider.shaped(RecipeCategory.BUILDING_BLOCKS, SarcousBlocks.FANS.get(EnergyTier.COALBURNER))
+                .pattern("///")
+                .pattern("ici")
+                .pattern("c/c")
+                .define('i', Items.IRON_INGOT)
+                .define('/', SarcousItems.RUBBER)
+                .define('c', Items.COPPER_INGOT)
+                .unlockedBy(
+                        "has_rubber",
+                        provider.has(SarcousItems.RUBBER)
+                )
+                .save(exporter);
+
+        provider.shaped(RecipeCategory.BUILDING_BLOCKS, SarcousBlocks.PIPE, 2)
+                .pattern("s ")
+                .pattern("rc")
+                .pattern("s ")
+                .define('s', SarcousItems.SARKITE_INGOT)
+                .define('r', SarcousItems.RUBBER)
+                .define('c', Items.COPPER_INGOT)
+                .unlockedBy(
+                        "has_sarkite",
+                        provider.has(SarcousItems.SARKITE_INGOT)
+                )
+                .save(exporter);
+
+        provider.shaped(RecipeCategory.BUILDING_BLOCKS, SarcousBlocks.SPLITTER)
+                .pattern("rsr")
+                .pattern("sps")
+                .pattern("rsr")
+                .define('r', SarcousItems.RUBBER)
+                .define('s', SarcousItems.SARKITE_INGOT)
+                .define('p', SarcousBlocks.PIPE.asItem())
+                .unlockedBy(
+                        "has_sarkite",
+                        provider.has(SarcousItems.SARKITE_INGOT)
+                )
+                .save(exporter);
+
+        provider.shaped(RecipeCategory.BUILDING_BLOCKS, SarcousBlocks.BATTERY)
+                .pattern("iri")
+                .pattern("scs")
+                .pattern("iri")
+                .define('i', Items.IRON_INGOT)
+                .define('r', SarcousItems.RUBBER)
+                .define('s', SarcousItems.SARKITE_INGOT)
+                .define('c', Items.COPPER_INGOT)
+                .unlockedBy(
+                        "has_sarkite",
+                        provider.has(SarcousItems.SARKITE_INGOT)
                 )
                 .save(exporter);
     }

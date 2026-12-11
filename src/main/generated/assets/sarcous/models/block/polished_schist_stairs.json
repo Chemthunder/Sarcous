@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "sarcous:block/polished_schist",
+    "side": "sarcous:block/polished_schist",
+    "top": "sarcous:block/polished_schist"
+  }
+}
