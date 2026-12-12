@@ -1,0 +1,7 @@
+{
+  "input": "minecraft:blaze_rod",
+  "output": {
+    "count": 6,
+    "id": "minecraft:blaze_powder"
+  }
+}

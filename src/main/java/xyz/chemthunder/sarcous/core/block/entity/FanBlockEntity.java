@@ -62,7 +62,7 @@ public class FanBlockEntity extends BlockEntity {
             }
 
             for (Player player : level.getEntitiesOfClass(Player.class, hitAABB)) {
-                if (!player.getAbilities().flying) {
+                if (!player.getAbilities().flying && !player.isShiftKeyDown()) {
                     Vec3 additional = state.getValueOrElse(BlockStateProperties.FACING, Direction.NORTH).getUnitVec3()
                             .scale(0.05F)
                             .add(player.getLookAngle().scale(0.05F))
@@ -74,7 +74,3 @@ public class FanBlockEntity extends BlockEntity {
         }
     }
 }
-
-
-
-

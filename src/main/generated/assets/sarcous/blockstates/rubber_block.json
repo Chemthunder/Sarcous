@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "axis=x": {
+      "model": "sarcous:block/rubber_block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
       "model": "sarcous:block/rubber_block"
+    },
+    "axis=z": {
+      "model": "sarcous:block/rubber_block",
+      "x": 90
     }
   }
 }

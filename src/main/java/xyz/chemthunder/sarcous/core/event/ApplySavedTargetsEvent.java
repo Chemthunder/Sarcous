@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jspecify.annotations.Nullable;
-import xyz.chemthunder.sarcous.core.Sarcous;
 import xyz.chemthunder.sarcous.core.index.SarcousDataComponentTypes;
 import xyz.chemthunder.sarcous.core.index.tag.SarcousItemTags;
 

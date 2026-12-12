@@ -32,6 +32,21 @@ public class ExtruderOutputProvider extends FabricCodecDataProvider<ExtruderOutp
                 Items.RESIN_CLUMP,
                 SarcousItems.RUBBER.getDefaultInstance()
         );
+
+        define(
+                provider,
+                1,
+                Items.REDSTONE,
+                Items.GUNPOWDER.getDefaultInstance()
+        );
+
+        define(
+                provider,
+                ExtruderOutput.DEFAULT_PASSES,
+                Items.BLAZE_ROD,
+                Items.BLAZE_POWDER.getDefaultInstance(),
+                6
+        );
     }
 
     private static void define(BiConsumer<Identifier, ExtruderOutput> provider, int passes, Item input, ItemStack output) {
@@ -43,6 +58,10 @@ public class ExtruderOutputProvider extends FabricCodecDataProvider<ExtruderOutp
                         output
                 )
         );
+    }
+
+    private static void define(BiConsumer<Identifier, ExtruderOutput> provider, int passes, Item input, ItemStack output, int count) {
+        define(provider, passes, input, output.copyWithCount(count));
     }
 
     public String getName() {

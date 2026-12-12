@@ -55,7 +55,6 @@ public class ExtruderBlockEntity extends BaseContainerBlockEntity {
             this.setAttached(SarcousAttachmentTypes.FUEL, 0);
         }
 
-
         if (!this.hasAttached(SarcousAttachmentTypes.LOCKED)) {
             int f = this.getAttachedOrCreate(SarcousAttachmentTypes.FUEL);
 

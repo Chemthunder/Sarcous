@@ -367,7 +367,7 @@ public interface SarcousBlocks {
     );
 
     Block RUBBER_BLOCK = plugin.registerWithItem("rubber_block",
-            SlimeBlock::new,
+            RubberBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.SLIME_BLOCK)
                     .sound(SoundType.SLIME_BLOCK)
     );

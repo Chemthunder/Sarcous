@@ -22,9 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
-import xyz.chemthunder.sarcous.core.Sarcous;
 import xyz.chemthunder.sarcous.core.block.entity.ShrivelBlockEntity;
-import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousDataComponentTypes;
 import xyz.chemthunder.sarcous.core.index.tag.SarcousItemTags;
 import xyz.chemthunder.sarcous.core.util.EnergyTier;
@@ -37,7 +35,6 @@ import java.util.List;
 /**
  * @author Chemthunder
  */
-@SuppressWarnings("CommentedOutCode")
 public class ShrivelBlock extends BaseEntityBlock implements Ponderable, TierHolder {
     private final EnergyTier tier;
 

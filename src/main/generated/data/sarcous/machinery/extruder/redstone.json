@@ -1,0 +1,8 @@
+{
+  "input": "minecraft:redstone",
+  "output": {
+    "count": 1,
+    "id": "minecraft:gunpowder"
+  },
+  "passes": 1
+}

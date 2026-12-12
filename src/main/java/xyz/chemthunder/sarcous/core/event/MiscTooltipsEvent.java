@@ -1,6 +1,5 @@
 package xyz.chemthunder.sarcous.core.event;
 
-import com.mojang.authlib.GameProfile;
 import net.acoyt.acornlib.api.event.BetterItemTooltipEvent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;

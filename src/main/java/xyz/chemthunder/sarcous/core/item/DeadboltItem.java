@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import xyz.chemthunder.sarcous.core.index.SarcousAttachmentTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousDataComponentTypes;
 import xyz.chemthunder.sarcous.core.index.SarcousPlayerTriggers;
-import xyz.chemthunder.sarcous.core.index.data.SarcousDamageTypes;
 import xyz.chemthunder.sarcous.core.util.blockEntity.PoweredBlockEntity;
 import xyz.chemthunder.sarcous.core.util.interfaces.TierHolder;
 

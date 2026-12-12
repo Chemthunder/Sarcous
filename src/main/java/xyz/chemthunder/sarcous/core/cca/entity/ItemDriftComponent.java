@@ -1,6 +1,5 @@
 package xyz.chemthunder.sarcous.core.cca.entity;
 
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;

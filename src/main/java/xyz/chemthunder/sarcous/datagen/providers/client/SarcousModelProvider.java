@@ -96,7 +96,7 @@ public class SarcousModelProvider extends FabricModelProvider {
                 )
         );
 
-        blockStateModelGenerator.createTrivialBlock(SarcousBlocks.RUBBER_BLOCK, TexturedModel.CUBE_TOP);
+        blockStateModelGenerator.createAxisAlignedPillarBlock(SarcousBlocks.RUBBER_BLOCK, TexturedModel.CUBE_TOP);
 
         generateRotationsViaFacing(blockStateModelGenerator, SarcousBlocks.PIPE, false);
 
